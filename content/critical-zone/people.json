@@ -109,12 +109,18 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "nate-abramson",
-    "name": "Nate Abramson",
+    "id": "nathan-abramson",
+    "name": "Nathan Abramson",
+    "orcid": "0000-0001-9417-5810",
+    "openalex_ids": [
+      "A5058410328"
+    ],
     "role": "co-author",
     "products": [
       "https://www.hydroshare.org/resource/ec3d30b72ad243be929286ca63faebd1/",
+      "10.1016/j.geomorph.2015.01.020",
       "https://www.hydroshare.org/resource/5e4873638923480d9272c5dc375d4a03/",
+      "10.1007/s11676-019-01048-y",
       "https://www.hydroshare.org/resource/28cb4a35ab88427aa24194feac9e0e61/",
       "https://www.hydroshare.org/resource/07f313febf5245daa683b315577be923/",
       "https://www.hydroshare.org/resource/04c139d1dab14cacb239e74ff6d65639/",
@@ -136,24 +142,7 @@
       "https://www.hydroshare.org/resource/3df05937abfc4cb59b8be04d674c4b48/",
       "https://www.hydroshare.org/resource/7703d249f062428b8229c03ce072e5c6/",
       "https://www.hydroshare.org/resource/3c1fd54381764e5b8865609cb4127d63/",
-      "https://www.hydroshare.org/resource/9d7dd6ca40984607ad74a00ab0b5121b/"
-    ],
-    "sources": [
-      "hydroshare"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
-    "id": "nathan-abramson",
-    "name": "Nathan Abramson",
-    "orcid": "0000-0001-9417-5810",
-    "openalex_ids": [
-      "A5058410328"
-    ],
-    "role": "co-author",
-    "products": [
-      "10.1016/j.geomorph.2015.01.020",
-      "10.1007/s11676-019-01048-y",
+      "https://www.hydroshare.org/resource/9d7dd6ca40984607ad74a00ab0b5121b/",
       "10.5772/intechopen.72325",
       "10.1029/2019JG005216",
       "10.3390/w12020613",
@@ -161,7 +150,8 @@
       "10.3389/frwa.2022.841144"
     ],
     "sources": [
-      "openalex"
+      "openalex",
+      "hydroshare"
     ],
     "date_added": "2026-11-30"
   },
@@ -3242,8 +3232,7 @@
     "orcid": "0000-0003-0080-6445",
     "openalex_ids": [
       "A5087130372",
-      "A5023425187",
-      "A5109346253"
+      "A5023425187"
     ],
     "role": "pi",
     "awards": [
@@ -3253,7 +3242,6 @@
     ],
     "products": [
       "10.1180/minmag.2008.072.1.7",
-      "10.3354/cr01348",
       "10.1029/2006WR005752",
       "10.1080/13658810802344143",
       "10.1080/13658810903289460",
@@ -3284,7 +3272,6 @@
       "https://www.hydroshare.org/resource/0403737ef5b147c3916ab30d565db79c/",
       "https://www.hydroshare.org/resource/60923e1f1a3d44e39a16260d980db974/",
       "https://www.hydroshare.org/resource/b83ff173b96f48b192c5b73b736ecaa1/",
-      "https://www.hydroshare.org/resource/32438ff42d73487888986c3f49f55862/",
       "https://www.hydroshare.org/resource/fa5e043282894e7e97a663a99f9506ad/",
       "https://www.hydroshare.org/resource/7cad518a0ed9497392349024dbb08b89/",
       "https://www.hydroshare.org/resource/f433e8228c8440a1ba9cd8aaf133a7cb/",
@@ -5177,7 +5164,6 @@
     "products": [
       "10.1139/cjfr-2012-0222",
       "https://www.hydroshare.org/resource/59cda52523844d4abd39873b2be86b2a/",
-      "https://www.hydroshare.org/resource/b7e332f222c4446596c8663d83559841/",
       "https://www.hydroshare.org/resource/1bd22f9415d3461b86f4cf3874e2e1c1/",
       "10.1371/journal.pone.0220176",
       "10.1007/978-1-4614-1818-4_18",
@@ -5891,27 +5877,6 @@
       "10.1002/hyp.70325",
       "10.1029/2024JG008141",
       "10.15485/2283437"
-    ],
-    "sources": [
-      "openalex",
-      "hydroshare"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
-    "id": "jeremy-b-jones",
-    "name": "Jeremy B. Jones",
-    "orcid": "0000-0003-3540-1392",
-    "openalex_ids": [
-      "A5035122464"
-    ],
-    "role": "co-author",
-    "products": [
-      "https://www.hydroshare.org/resource/524c96dcfcad4f2a9148405d2b89190a/",
-      "10.1002/lol2.10372",
-      "10.1029/2022gb007678",
-      "10.1029/2024JG008141",
-      "10.1029/2023WR034484"
     ],
     "sources": [
       "openalex",
@@ -6985,7 +6950,6 @@
     ],
     "role": "co-author",
     "products": [
-      "10.1016/j.agrformet.2014.04.009",
       "10.1007/s00442-006-0510-4",
       "10.1016/j.geoderma.2010.01.008",
       "10.1016/j.geoderma.2011.12.021",
@@ -7788,7 +7752,9 @@
     "name": "William H. McDowell",
     "orcid": "0000-0002-8739-9047",
     "openalex_ids": [
-      "A5040181823"
+      "A5040181823",
+      "A5080601987",
+      "A5044775325"
     ],
     "role": "pi",
     "awards": [
@@ -7797,6 +7763,7 @@
       "nsf-2217532"
     ],
     "products": [
+      "10.1016/B978-0-444-63369-9.00002-1",
       "https://www.hydroshare.org/resource/ec3d30b72ad243be929286ca63faebd1/",
       "10.5194/esurf-5-841-2017",
       "10.1215/21573689-1597669",
@@ -7818,7 +7785,6 @@
       "10.1007/s10533-013-9916-3",
       "https://www.hydroshare.org/resource/deb21d8a58e74502859a1fa1a10e89ed/",
       "https://www.hydroshare.org/resource/5a338710aa6549ddba3d008163e977ee/",
-      "https://www.hydroshare.org/resource/524c96dcfcad4f2a9148405d2b89190a/",
       "https://www.hydroshare.org/resource/59ec9745d51646eb8efda5e4a6b08d5f/",
       "https://www.hydroshare.org/resource/af01319d759e4251b0dd78a718d581f6/",
       "https://www.hydroshare.org/resource/0952e6e9a70e4c42b846870dcf8147e3/",
@@ -8652,7 +8618,6 @@
       "10.1016/j.scitotenv.2020.140635",
       "10.1016/j.agrformet.2017.04.010",
       "https://www.hydroshare.org/resource/d346b889cf764d508940f6f14943e39c/",
-      "https://www.hydroshare.org/resource/717902cd669342dface45d9761490c26/",
       "10.1002/2013WR014413",
       "10.1371/journal.pone.0180987",
       "10.1016/j.apgeochem.2015.03.008",
@@ -9764,7 +9729,7 @@
   },
   {
     "id": "harihar-rajaram",
-    "name": "Harihar RAJARAM",
+    "name": "Harihar Rajaram",
     "orcid": "0000-0003-2040-358X",
     "openalex_ids": [
       "A5008771928"
@@ -10163,7 +10128,6 @@
     "role": "co-author",
     "products": [
       "https://www.hydroshare.org/resource/3ecfe3f27550493683fb32a8f3b6b50c/",
-      "https://www.hydroshare.org/resource/70176872f4c74ee09ddb56d1cc7e8472/",
       "https://www.hydroshare.org/resource/6bf3e44b9de344749d8f665e139e7311/",
       "https://www.hydroshare.org/resource/612334927b484e8da19c15344d517988/",
       "https://www.hydroshare.org/resource/82c980f515ef46a1a3732f78477fcedd/",
