@@ -409,6 +409,27 @@ const criticalZoneProduct = z.strictObject({
   }).optional(),
 }).refine(p => Boolean(p.doi) || Boolean(p.url), { message: 'a product needs a doi or a url' })
 
+// content/critical-zone/people.json : the people drawn in the Critical Zone network diagram (epic ticket T20, CUAHSI/CUAHSI3-website#98).
+// Every PI and co-PI of a Critical Zone award in content/awards/awards.json, from the NSF award records, and every other author who is on
+// at least 5 listed products with at least 2 different PIs (Jordan, 30 November 2026; a product with more than 20 authors is not counted).
+// Public sources only: NSF award records, OpenAlex (authors of a listed DOI) and HydroShare (creators of a listed resource). No email
+// address and no institution. `openalex_ids` keeps every OpenAlex author id found for the person (OpenAlex splits some people in two);
+// `orcid` is the one most of those records carry. `products` names the person's listed products, each by its bare DOI, or by its url when
+// it has none; the co-authorship lines of the diagram come from these. Checked in the cross-reference section.
+const ORCID_RE = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/
+const criticalZonePerson = z.strictObject({
+  id: slug,
+  name: nonEmpty,
+  orcid: z.string().regex(ORCID_RE, 'must be a bare ORCID such as 0000-0002-1825-0097').optional(),
+  openalex_ids: z.array(z.string().regex(/^A\d+$/, 'must be a bare OpenAlex author id such as A5024774960')).optional(),
+  role: z.enum(['pi', 'co-pi', 'co-author']),   // pi if the person led any of the awards, co-pi if only a co-PI, co-author if neither
+  awards: slugs.optional(),                     // the awards the person was PI or co-PI on: required for pi and co-pi, absent for co-author
+  products: z.array(nonEmpty).min(1).optional(),
+  sources: z.array(z.enum(['nsf', 'openalex', 'hydroshare', 'manual'])).min(1),
+  date_added: isoDate,
+}).refine(p => p.role === 'co-author' ? p.awards === undefined : Array.isArray(p.awards) && p.awards.length > 0,
+  { message: 'a pi or co-pi lists the awards; a co-author lists none' })
+
 // ---- what the validator reads ---------------------------------------------------------
 
 // kind "md": every *.md in the folder except README.md, frontmatter validated.
@@ -438,5 +459,10 @@ export const COLLECTIONS = [
     uniqueKeys: [
       { label: 'doi', by: e => (typeof e?.doi === 'string' ? e.doi.toLowerCase() : null) },
       { label: 'hydroshare_id', by: e => (typeof e?.hydroshare_id === 'string' ? e.hydroshare_id.toLowerCase() : null) },
+    ] },
+  { name: 'critical-zone/people.json', kind: 'json', file: 'content/critical-zone/people.json', schema: criticalZonePerson, optional: true,
+    uniqueKeys: [
+      { label: 'id', by: e => (typeof e?.id === 'string' ? e.id : null) },
+      { label: 'orcid', by: e => (typeof e?.orcid === 'string' ? e.orcid : null) },
     ] },
 ]
