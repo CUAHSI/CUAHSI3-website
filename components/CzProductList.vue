@@ -26,7 +26,7 @@ type Award = { id: string; funder?: string; number: string; url?: string; text: 
 type Shown = Row & { i: number; where: string; siteText: string; period: string; periodStart: number; awardList: { title: string; full: string; numbers: string[] }[]; hay: string }
 
 const { data: file } = await useAsyncData(`cz-products-${props.type ?? props.types?.join('+') ?? 'all'}-${props.site ?? 'all'}`, () =>
-  queryContent('critical-zone').where({ _extension: 'json' }).findOne().catch(() => null),
+  queryContent('critical-zone').where({ _path: '/critical-zone/products' }).findOne().catch(() => null),
   {
     transform: (f: any) => {
       const all: Row[] = f?._path === '/critical-zone/products' && Array.isArray(f?.body) ? f.body : []

@@ -15,8 +15,8 @@
 // through ALIASES below. What could not be decided is written to the check file for a person to read; nothing is merged silently.
 //
 // Usage:
-//   OPENALEX_API_KEY=... node scripts/cz-people.mjs [--out content/critical-zone/people.json] [--check .agent/cz-people/cz_people_check.json]
-//        [--cache .agent/cz-people/cache] [--delay 500] [--date YYYY-MM-DD] [--refresh]
+//   OPENALEX_API_KEY=... node scripts/cz_people.mjs [--out content/critical-zone/people.json] [--check .agent/cz_people/cz_people_check.json]
+//        [--cache .agent/cz_people/cache] [--delay 500] [--date YYYY-MM-DD] [--refresh]
 // Every response is cached under --cache, so a second run makes no requests unless --refresh is given. The NSF API returns email
 // addresses (PIs, co-PIs, program officers) whatever fields are asked for: only the PI and co-PI names are kept, before the cache is
 // written. The OpenAlex key is never written to the cache, the output or the console. No dependencies.
@@ -30,8 +30,8 @@ const opt = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0
 const flag = name => args.includes(`--${name}`)
 const today = opt('date', new Date().toISOString().slice(0, 10))
 const OUT = opt('out', 'content/critical-zone/people.json')
-const CHECK = opt('check', '.agent/cz-people/cz_people_check.json')
-const CACHE = opt('cache', '.agent/cz-people/cache')
+const CHECK = opt('check', '.agent/cz_people/cz_people_check.json')
+const CACHE = opt('cache', '.agent/cz_people/cache')
 const DELAY = Number(opt('delay', '500'))
 const KEY = process.env.OPENALEX_API_KEY || ''
 const UA = 'CUAHSI-website-people (help@cuahsi.org)'
@@ -47,6 +47,12 @@ const ALIASES = [
   ['S. McKenzie Skiles', 'Sara M Skiles'],                                                // Dust² (2012091)
   ['Kenneth J. Davis', 'Kenneth Davis', 'K. J. Davis', 'Ken Davis'],                       // Shale Hills (1331726); other K. Davis authors exist
   ['Frederick N. Scatena', 'Frederik N. Scatena', 'F. N. Scatena', 'Scatena, F. N.'],      // Luquillo
+  ['Samantha Clem', 'Sam Clem'],                                                          // Coastal cluster (2012484)
+  ['Daniel J. Bain', 'Daniel J Bain', 'Bain, DAn'],                                       // Urban cluster (2012409); every product on Urban (HydroShare writes 'Bain, DAn')
+  ['Arthur F. White', 'Art F White', 'Art F. White', 'White, Art F.'],                    // co-PI on 0722476; products on Luquillo
+  // Penn State (ORCID 0009-0003-5935-900X), CZO National office. OpenAlex gives 4 of his "Tim White" works the ORCID of a USGS
+  // Timothy White; all 6 of those products are CZO network papers and Shale Hills datasets, so they are his.
+  ['Timothy S. White', 'Timothy S White', 'Tim White'],
 ]
 // ORCIDs of people who share a first name and surname with another person on the list and are not them, checked by hand on
 // 30 November 2026 (their products are on other observatories or clusters): an OpenAlex id carrying one is never joined by name.
@@ -90,11 +96,18 @@ function parts(name) {   // { first, last } from "Susan L. Brantley", "Brantley,
   if (n.includes(',')) { [last, first] = n.split(/,(.*)/s); } else { const t = n.split(/\s+/); last = t.pop() || ''; first = t.join(' ') }
   const l = fold(last).replace(/[^a-z]/g, '')
   const f = fold(first).replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean)
-  return { last: l, first: f[0] || '' }
+  return { last: l, first: f[0] || '', middle: f[1]?.[0] || '' }
 }
+// Two forms can be one person when surname and first initial agree, full first names (when both have one) agree, and middle initials
+// (when both have one) agree: "Mark S. Seyfried" can be "M. S. Seyfried" but not "Mark A. Seyfried".
+const compatible = (a, b) => { const x = parts(a), y = parts(b)
+  return x.last === y.last && x.first[0] === y.first[0] && (x.first.length < 2 || y.first.length < 2 || x.first === y.first) && (!x.middle || !y.middle || x.middle === y.middle) }
 const fullKey = name => { const p = parts(name); return p.last && p.first.length > 1 ? `${p.first}|${p.last}` : null }
 // "Brantley, Susan L." is shown as "Susan L. Brantley"
-const shown = name => { const n = canon.get(name.trim()) ?? name.trim(); const m = n.match(/^([^,]+),\s*(.+)$/); return m ? `${m[2]} ${m[1]}` : n }
+// NSF writes "Jordan S Read": a single letter gets its period. Spaces are collapsed and U+2010 hyphens made plain.
+const shown = name => { let n = (canon.get(name.trim()) ?? name).replace(/\s+/g, ' ').replace(/\u2010/g, '-').trim()
+  const m = n.match(/^([^,]+),\s*(.+)$/); if (m) n = `${m[2]} ${m[1]}`
+  return n.replace(/(^| )([A-Z])(?= )/g, '$1$2.') }
 const initialKey = name => { const p = parts(name); return p.last && p.first ? `${p.last}|${p.first[0]}` : null }
 const slugify = s => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
@@ -104,7 +117,7 @@ const czAwards = registry.filter(a => a.funder === 'NSF' && /critical zone|\bCZO
 const products = JSON.parse(fs.readFileSync('content/critical-zone/products.json', 'utf8'))
 const productKey = p => p.doi || p.url
 const existing = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : []
-const addedOn = new Map(existing.map(e => [e.id, e.date_added]))
+const addedOn = new Map(existing.flatMap(e => [[e.id, e.date_added], ...(e.orcid ? [[`orcid:${e.orcid}`, e.date_added]] : [])]))
 
 const nsf = new Map()   // award id -> { pi, copis }
 for (const a of czAwards) {
@@ -121,7 +134,7 @@ const dois = [...new Set(products.filter(p => p.doi).map(p => p.doi.toLowerCase(
 const byDoi = new Map(products.map((p, i) => [p.doi?.toLowerCase(), i]).filter(([d]) => d))
 for (let i = 0; i < dois.length; i += 50) {
   const filter = 'doi:' + dois.slice(i, i + 50).map(d => `https://doi.org/${d}`).join('|')
-  const j = await get(`https://api.openalex.org/works?filter=${encodeURIComponent(filter)}&per-page=50&select=doi,authorships${KEY ? `&api_key=${KEY}` : ''}`,
+  const j = await get(`https://api.openalex.org/works?filter=${encodeURIComponent(filter)}&per-page=100&select=doi,authorships${KEY ? `&api_key=${KEY}` : ''}`,
     j => ({ results: (j.results || []).map(w => ({ doi: w.doi, authors: (w.authorships || []).map(a => ({ id: a.author?.id, name: a.author?.display_name, orcid: a.author?.orcid })) })) }))
   for (const w of j?.results || []) {
     const idx = byDoi.get((w.doi || '').replace('https://doi.org/', '').toLowerCase())
@@ -149,37 +162,47 @@ for (const list of authorsOf.values()) for (const a of list) if (a.oa) {
   bump(o.names, a.name); bump(o.orcids, a.orcid); o.n++
   add(`oa:${a.oa}`)
 }
-const anchor = new Map()   // 'orcid:..' or 'full:..' -> a node, so everything sharing it is joined
+const anchor = new Map()   // 'orcid:..' or 'alias:..' -> a node, so everything sharing it is joined
 const link = (node, k) => { if (!k) return; if (anchor.has(k)) union(anchor.get(k), node); else anchor.set(k, node) }
+const fullAnchors = new Map()   // full key -> [{ node, name }]: a name joins the first entry it is compatible with
+const linkFull = (node, name) => { const k = fullKey(name); if (!k) return
+  const list = fullAnchors.get(k) || fullAnchors.set(k, []).get(k)
+  const hit = list.find(e => compatible(e.name, name)); if (hit) union(hit.node, node); else list.push({ node, name }) }
+const findFull = name => { const k = fullKey(name); const hit = k && (fullAnchors.get(k) || []).find(e => compatible(e.name, name)); return hit ? find(hit.node) : null }
 for (const [id, o] of oaInfo) {
   for (const orcid of o.orcids.keys()) link(`oa:${id}`, `orcid:${orcid}`)
   if ([...o.orcids.keys()].some(x => DISTINCT_ORCIDS.has(x))) continue
-  for (const name of o.names.keys()) { link(`oa:${id}`, aliasKey(name)); link(`oa:${id}`, fullKey(name) && `full:${fullKey(name)}`) }
+  for (const name of o.names.keys()) { link(`oa:${id}`, aliasKey(name)); linkFull(`oa:${id}`, name) }
 }
-// An id known only by initials (and no ORCID) joins the one full-named person with that surname and initial, if there is one.
-const initials = new Map()   // initialKey -> set of roots that have a full first name
-for (const [id, o] of oaInfo) for (const name of o.names.keys()) if (fullKey(name)) {
-  const k = initialKey(name); (initials.get(k) || initials.set(k, new Set()).get(k)).add(find(`oa:${id}`))
+// Surname and initial -> the OpenAlex ids under that form, with their names. `byInitial(name, full)` gives the one root compatible with
+// the name, or null when there is none or more than one; `full` limits it to roots that have a full first name.
+const initials = new Map()
+for (const [id, o] of oaInfo) for (const name of o.names.keys()) { const k = initialKey(name); if (k) (initials.get(k) || initials.set(k, []).get(k)).push({ id, name }) }
+const byInitial = (name, full) => {
+  const roots = new Set((initials.get(initialKey(name)) || []).filter(e => compatible(e.name, name) && (!full || fullKey(e.name))).map(e => find(`oa:${e.id}`)))
+  return roots.size === 1 ? [...roots][0] : null
 }
-const uniqueByInitial = name => { const s = initials.get(initialKey(name)); return s && s.size === 1 ? [...s][0] : null }
+// An id known only by initials and with no ORCID joins the one full-named person it fits, if there is one.
 for (const [id, o] of oaInfo) if (!o.orcids.size && [...o.names.keys()].every(n => !fullKey(n))) {
-  const r = uniqueByInitial([...o.names.keys()][0]); if (r) union(r, `oa:${id}`)
+  const r = byInitial([...o.names.keys()][0], true); if (r) union(r, `oa:${id}`)
 }
 const resolve = a => {   // an author occurrence -> a node
   if (a.oa) return find(`oa:${a.oa}`)
   if (aliasKey(a.name) && anchor.has(aliasKey(a.name))) return find(anchor.get(aliasKey(a.name)))
   if (a.orcid && anchor.has(`orcid:${a.orcid}`)) return find(anchor.get(`orcid:${a.orcid}`))
-  if (fullKey(a.name) && anchor.has(`full:${fullKey(a.name)}`)) return find(anchor.get(`full:${fullKey(a.name)}`))
-  const r = uniqueByInitial(a.name); if (r) return find(r)
-  const own = add(`name:${fullKey(a.name) || initialKey(a.name) || slugify(a.name)}`)
+  const f = findFull(a.name); if (f) return f
+  // the one OpenAlex person this name fits, even one OpenAlex knows only by initials ("A. K. Aufdenkampe"); the full name is then
+  // registered on that person, so a later form of it (an NSF PI name) finds them
+  const r = byInitial(a.name, false); if (r) { linkFull(r, a.name); return find(r) }
+  const own = add(`name:${fullKey(a.name) || initialKey(a.name) || slugify(a.name)}${a.orcid ? `#${a.orcid}` : ''}`)
   if (a.orcid) link(own, `orcid:${a.orcid}`)
   link(own, aliasKey(a.name))
-  if (fullKey(a.name)) link(own, `full:${fullKey(a.name)}`)
+  linkFull(own, a.name)
   return find(own)
 }
 
 const people = new Map()   // root -> { names, orcids, oaIds, products: Set, from: Set }
-const person = r => people.get(r) || people.set(r, { names: new Map(), orcids: new Map(), oaIds: new Map(), products: new Set(), from: new Set(), awards: new Map() }).get(r)
+const person = r => people.get(r) || people.set(r, { names: new Map(), nsfNames: new Map(), orcids: new Map(), oaIds: new Map(), products: new Set(), from: new Set(), awards: new Map() }).get(r)
 const onProduct = new Map()   // product index -> Set of roots
 for (const [i, list] of authorsOf) for (const a of list) {
   const r = resolve(a), p = person(r)
@@ -187,25 +210,24 @@ for (const [i, list] of authorsOf) for (const a of list) {
   p.products.add(i); p.from.add(a.from)
   ;(onProduct.get(i) || onProduct.set(i, new Set()).get(i)).add(r)
 }
-// roots may have merged after an occurrence was filed (a later HydroShare ORCID link): fold them now
+// a root may have been joined to another after an occurrence was filed under it (a full name registered by linkFull): fold them now
 for (const [r, p] of [...people]) { const t = find(r); if (t !== r) { const q = person(t)
   for (const k of ['names', 'orcids', 'oaIds']) for (const [x, n] of p[k]) q[k].set(x, (q[k].get(x) || 0) + n)
   p.products.forEach(i => q.products.add(i)); p.from.forEach(f => q.from.add(f)); people.delete(r) } }
 for (const [i, s] of onProduct) onProduct.set(i, new Set([...s].map(find)))
 
-const check = { generated: today, pis_unmatched: [], pis_by_initial: [], several_orcids: [], name_only: [] }
+const check = { generated: today, pis_unmatched: [], pis_by_initial: [], several_orcids: [], name_only: [], possibly_same: [] }
 // A PI's name may appear on products only as initials ("C. S. Riebe"): match the one person, of any kind, with that surname and initial.
 const anyInitial = new Map()
-for (const [r, p] of people) for (const n of p.names.keys()) { const k = initialKey(n); if (k) (anyInitial.get(k) || anyInitial.set(k, new Set()).get(k)).add(r) }
+for (const [r, p] of people) for (const n of p.names.keys()) { const k = initialKey(n); if (k) (anyInitial.get(k) || anyInitial.set(k, []).get(k)).push({ r, n }) }
 for (const [awardId, r] of nsf) for (const [name, role] of [[r.pi, 'pi'], ...r.copis.map(c => [c, 'co-pi'])]) {
   if (!name) continue
   const as = name
-  let root = aliasKey(as) && anchor.has(aliasKey(as)) ? find(anchor.get(aliasKey(as)))
-    : fullKey(as) && anchor.has(`full:${fullKey(as)}`) ? find(anchor.get(`full:${fullKey(as)}`)) : null
-  if (!root) { const s = anyInitial.get(initialKey(as)); root = s && s.size === 1 ? [...s][0] : null
+  let root = aliasKey(as) && anchor.has(aliasKey(as)) ? find(anchor.get(aliasKey(as))) : findFull(as)
+  if (!root) { const s = new Set((anyInitial.get(initialKey(as)) || []).filter(e => compatible(e.n, as)).map(e => find(e.r))); root = s.size === 1 ? [...s][0] : null
     if (root) { root = find(root); check.pis_by_initial.push({ nsf_name: name, award: awardId, matched: [...person(root).names.keys()][0] }) } }
-  if (!root) { root = add(`nsf:${fullKey(as) || initialKey(as)}`); link(root, fullKey(as) && `full:${fullKey(as)}`); root = find(root); check.pis_unmatched.push({ nsf_name: name, award: awardId }) }
-  const p = person(root); p.from.add('nsf'); if (!p.names.size) bump(p.names, name)
+  if (!root) { root = add(`nsf:${fullKey(as) || initialKey(as)}`); linkFull(root, as); root = find(root); check.pis_unmatched.push({ nsf_name: name, award: awardId }) }
+  const p = person(root); p.from.add('nsf'); bump(p.nsfNames, name)
   if (p.awards.get(awardId) !== 'pi') p.awards.set(awardId, role)
 }
 
@@ -218,7 +240,10 @@ for (const [r, p] of people) {
   if (piRoots.has(r) || (counted.length >= MIN_PRODUCTS && withPis.size >= MIN_PIS)) chosen.push([r, p])
 }
 const top = m => [...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0]
-const displayName = p => { const full = [...p.names].filter(([n]) => fullKey(n)); return shown(top(new Map(full.length ? full : p.names))) }
+// A PI or co-PI is shown by the name on the award ("Christina Tague", not the "C. Tague" of their papers); anyone else by their most
+// common full name.
+const displayName = p => { if (p.nsfNames.size) return shown(top(p.nsfNames))
+  const full = [...p.names].filter(([n]) => fullKey(n)); return shown(top(new Map(full.length ? full : p.names))) }
 const used = new Set()
 const out = chosen.map(([r, p]) => {
   const name = displayName(p)
@@ -233,17 +258,21 @@ const out = chosen.map(([r, p]) => {
   if (roles.length) e.awards = [...p.awards.keys()].sort()
   if (p.products.size) e.products = [...p.products].sort((a, b) => a - b).map(i => productKey(products[i]))
   e.sources = ['nsf', 'openalex', 'hydroshare'].filter(s => p.from.has(s))
-  e.date_added = addedOn.get(id) || today
+  e.date_added = addedOn.get(id) || (e.orcid && addedOn.get(`orcid:${e.orcid}`)) || today
   if (p.orcids.size > 1) check.several_orcids.push({ id, orcids: [...p.orcids] })
   if (!p.oaIds.size && !p.orcids.size && e.role === 'co-author') check.name_only.push({ id, products: p.products.size })
   return e
 }).sort((a, b) => (parts(a.name).last + a.name < parts(b.name).last + b.name ? -1 : 1))
 
+// Two people on the list whose names could be one person (same surname and first initial, nothing that tells them apart): for a person to read.
+for (let i = 0; i < out.length; i++) for (let j = i + 1; j < out.length; j++)
+  if (compatible(out[i].name, out[j].name) || (parts(out[i].name).last === parts(out[j].name).last && parts(out[i].name).first[0] === parts(out[j].name).first[0] && (parts(out[i].name).first.startsWith(parts(out[j].name).first) || parts(out[j].name).first.startsWith(parts(out[i].name).first))))
+    check.possibly_same.push([out[i].id, out[j].id])
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n')
 fs.mkdirSync(path.dirname(CHECK), { recursive: true })
 fs.writeFileSync(CHECK, JSON.stringify(check, null, 1) + '\n')
 const roleCount = r => out.filter(e => e.role === r).length
 console.log(`${czAwards.length} awards; ${authorsOf.size} of ${products.length} products with authors; ${people.size} people found`)
 console.log(`${out.length} written to ${OUT}: ${roleCount('pi')} pi, ${roleCount('co-pi')} co-pi, ${roleCount('co-author')} co-author`)
-console.log(`check (${CHECK}): ${check.pis_unmatched.length} PI names matched no author, ${check.pis_by_initial.length} matched by surname and initial, ${check.several_orcids.length} people with more than one ORCID, ${check.name_only.length} co-authors known by name only`)
+console.log(`check (${CHECK}): ${check.pis_unmatched.length} PI names matched no author, ${check.pis_by_initial.length} matched by surname and initial, ${check.several_orcids.length} people with more than one ORCID, ${check.name_only.length} co-authors known by name only, ${check.possibly_same.length} pairs that may be one person`)
 console.log(`requests ${stats.requests}, cached ${stats.cached}`)

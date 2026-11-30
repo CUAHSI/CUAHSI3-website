@@ -127,3 +127,14 @@ Every one of these cost real debugging time. Most failed silently; the third is 
     it found 8 lines in 4 files. It does not see a helper that takes the date as an argument, which is how the event page and the home
     page did it (the Community page and the archive had both); the event page's helper for its neighbours' month, `fmtShort`, was
     found by the reviewer, not the check.
+17. **A second file in a content folder empties a page that picked its file by extension.** Found on 30 November 2026 by the reviewer
+    on content/cz-people (epic ticket T20), before the PR was opened. That branch added `content/critical-zone/people.json` beside
+    `products.json`. Three places, `components/CzProductList.vue`, `components/CzHighlights.vue` and `pages/critical-zone-science/index.vue`,
+    asked for `queryContent('critical-zone').where({ _extension: 'json' }).findOne()` and then kept the result only if its `_path` was
+    `/critical-zone/products`. Nuxt Content sorts by `_stem` when no sort is given, so `people` came first, the guard threw it away, and every
+    Critical Zone list, the highlights and the front page's numbers were empty: on the built site the papers page had 0 table rows. The build,
+    `verify.sh --build` and the 408-page smoke test all passed (a page with an empty list is not an error). `pages/critical-zone-science/about.vue`
+    already queried by `_path` and was fine. Fixed in the same branch by querying `_path: '/critical-zone/products'`. `verify.sh` check 8f fails
+    the one-line form when more than one file of that extension sits under `content/<folder>*` (prefix included, as in footgun 1): it found
+    these 3 lines with people.json present and none on `main`. Nine other lines use the same form on folders that hold one JSON file each
+    (documents, awards, team, data-portals, graduate-programs); they pass until a second file arrives there.

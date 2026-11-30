@@ -111,16 +111,10 @@
   {
     "id": "nate-abramson",
     "name": "Nate Abramson",
-    "orcid": "0000-0001-9417-5810",
-    "openalex_ids": [
-      "A5058410328"
-    ],
     "role": "co-author",
     "products": [
       "https://www.hydroshare.org/resource/ec3d30b72ad243be929286ca63faebd1/",
-      "10.1016/j.geomorph.2015.01.020",
       "https://www.hydroshare.org/resource/5e4873638923480d9272c5dc375d4a03/",
-      "10.1007/s11676-019-01048-y",
       "https://www.hydroshare.org/resource/28cb4a35ab88427aa24194feac9e0e61/",
       "https://www.hydroshare.org/resource/07f313febf5245daa683b315577be923/",
       "https://www.hydroshare.org/resource/04c139d1dab14cacb239e74ff6d65639/",
@@ -142,7 +136,24 @@
       "https://www.hydroshare.org/resource/3df05937abfc4cb59b8be04d674c4b48/",
       "https://www.hydroshare.org/resource/7703d249f062428b8229c03ce072e5c6/",
       "https://www.hydroshare.org/resource/3c1fd54381764e5b8865609cb4127d63/",
-      "https://www.hydroshare.org/resource/9d7dd6ca40984607ad74a00ab0b5121b/",
+      "https://www.hydroshare.org/resource/9d7dd6ca40984607ad74a00ab0b5121b/"
+    ],
+    "sources": [
+      "hydroshare"
+    ],
+    "date_added": "2026-11-30"
+  },
+  {
+    "id": "nathan-abramson",
+    "name": "Nathan Abramson",
+    "orcid": "0000-0001-9417-5810",
+    "openalex_ids": [
+      "A5058410328"
+    ],
+    "role": "co-author",
+    "products": [
+      "10.1016/j.geomorph.2015.01.020",
+      "10.1007/s11676-019-01048-y",
       "10.5772/intechopen.72325",
       "10.1029/2019JG005216",
       "10.3390/w12020613",
@@ -150,8 +161,7 @@
       "10.3389/frwa.2022.841144"
     ],
     "sources": [
-      "openalex",
-      "hydroshare"
+      "openalex"
     ],
     "date_added": "2026-11-30"
   },
@@ -393,8 +403,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "suzanne-anderson",
-    "name": "Suzanne Anderson",
+    "id": "suzanne-p-anderson",
+    "name": "Suzanne P. Anderson",
     "orcid": "0000-0002-6796-6649",
     "openalex_ids": [
       "A5022562539",
@@ -529,17 +539,25 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "a-k-aufdenkampe",
-    "name": "A. K. Aufdenkampe",
+    "id": "anthony-k-aufdenkampe",
+    "name": "Anthony K. Aufdenkampe",
     "orcid": "0000-0002-5811-6458",
     "openalex_ids": [
       "A5033265595"
     ],
-    "role": "co-author",
+    "role": "pi",
+    "awards": [
+      "nsf-0724971",
+      "nsf-1153164",
+      "nsf-1331856",
+      "nsf-1332257"
+    ],
     "products": [
       "10.1002/hyp.9811",
       "10.1002/hyp.10571",
       "10.1016/j.apgeochem.2011.03.058",
+      "https://www.hydroshare.org/resource/4e8ecb6c93a64d7284fc76c5aa191885/",
+      "https://www.hydroshare.org/resource/3d25b6d404b3454eb62ce588eceeacd6/",
       "10.1029/2011WR010815",
       "10.1890/100004",
       "10.4319/lom.2013.11.247",
@@ -558,26 +576,8 @@
       "10.4211/hs.ff7435cd22d94914ad3a674c40b229e9"
     ],
     "sources": [
-      "openalex"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
-    "id": "anthony-aufdenkampe",
-    "name": "Anthony Aufdenkampe",
-    "role": "pi",
-    "awards": [
-      "nsf-0724971",
-      "nsf-1153164",
-      "nsf-1331856",
-      "nsf-1332257"
-    ],
-    "products": [
-      "10.4211/hs.b92ad2ea2d434d54a7e82e7379b02dcf",
-      "10.4211/hs.ff7435cd22d94914ad3a674c40b229e9"
-    ],
-    "sources": [
       "nsf",
+      "openalex",
       "hydroshare"
     ],
     "date_added": "2026-11-30"
@@ -839,8 +839,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "holly-barnard",
-    "name": "Holly Barnard",
+    "id": "holly-r-barnard",
+    "name": "Holly R. Barnard",
     "orcid": "0000-0003-1965-8542",
     "openalex_ids": [
       "A5002208496"
@@ -964,7 +964,7 @@
   },
   {
     "id": "greg-a-barron-gafford",
-    "name": "Greg A. Barron‐Gafford",
+    "name": "Greg A. Barron-Gafford",
     "orcid": "0000-0003-1333-3843",
     "openalex_ids": [
       "A5039441274"
@@ -1038,6 +1038,26 @@
     "date_added": "2026-11-30"
   },
   {
+    "id": "tom-j-battin",
+    "name": "Tom J. Battin",
+    "orcid": "0000-0001-5361-2033",
+    "openalex_ids": [
+      "A5008459119"
+    ],
+    "role": "co-author",
+    "products": [
+      "10.1046/j.1365-2427.2003.01062.x",
+      "10.1038/ngeo101",
+      "10.1038/nature02152",
+      "10.1128/AEM.69.9.5443-5452.2003",
+      "10.1038/ngeo618"
+    ],
+    "sources": [
+      "openalex"
+    ],
+    "date_added": "2026-11-30"
+  },
+  {
     "id": "patrick-belmont",
     "name": "Patrick Belmont",
     "orcid": "0000-0002-8244-3854",
@@ -1059,8 +1079,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "shawn-g-benner",
-    "name": "Shawn G. Benner",
+    "id": "shawn-benner",
+    "name": "Shawn Benner",
     "orcid": "0000-0003-4024-5777",
     "openalex_ids": [
       "A5083714165"
@@ -1283,8 +1303,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "sharon-billings",
-    "name": "Sharon Billings",
+    "id": "sharon-a-billings",
+    "name": "Sharon A. Billings",
     "orcid": "0000-0003-1611-526X",
     "openalex_ids": [
       "A5074707367",
@@ -1342,8 +1362,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "jim-bishop",
-    "name": "Jim Bishop",
+    "id": "james-k-bishop",
+    "name": "James K. Bishop",
     "orcid": "0000-0002-8036-3017",
     "openalex_ids": [
       "A5056587292"
@@ -1354,15 +1374,11 @@
     ],
     "products": [
       "10.1021/es3006404",
-      "10.1002/2016WR019722",
-      "https://www.hydroshare.org/resource/ec3d30b72ad243be929286ca63faebd1/",
-      "https://www.hydroshare.org/resource/8ef99543f69643438575e3f740cb2bba/",
       "10.1016/j.gca.2014.05.011"
     ],
     "sources": [
       "nsf",
-      "openalex",
-      "hydroshare"
+      "openalex"
     ],
     "date_added": "2026-11-30"
   },
@@ -1470,8 +1486,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "gabrielle-f-s-boisrame",
-    "name": "Gabrielle F. S. Boisramé",
+    "id": "gabrielle-f-boisrame",
+    "name": "Gabrielle F. Boisrame",
     "orcid": "0000-0002-8637-0058",
     "openalex_ids": [
       "A5080608128"
@@ -1611,8 +1627,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "janice-brahney",
-    "name": "Janice Brahney",
+    "id": "janice-l-brahney",
+    "name": "Janice L. Brahney",
     "orcid": "0000-0001-7614-2855",
     "openalex_ids": [
       "A5044220030"
@@ -1983,8 +1999,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "p-d-broxton",
-    "name": "P. D. Broxton",
+    "id": "patrick-broxton",
+    "name": "Patrick Broxton",
     "orcid": "0000-0002-2665-6820",
     "openalex_ids": [
       "A5037306461"
@@ -1993,12 +2009,14 @@
     "products": [
       "10.1007/s10533-018-0440-3",
       "10.1002/eco.1565",
+      "https://www.hydroshare.org/resource/c0e5094d1de54547a304d4dec3a7b3ff/",
       "10.1029/2008WR007438",
       "10.1002/eco.2580",
       "10.1016/j.jhydrol.2025.133426"
     ],
     "sources": [
-      "openalex"
+      "openalex",
+      "hydroshare"
     ],
     "date_added": "2026-11-30"
   },
@@ -2280,8 +2298,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "stephanie-marie-carlson",
-    "name": "Stephanie Marie Carlson",
+    "id": "stephanie-m-carlson",
+    "name": "Stephanie M. Carlson",
     "orcid": "0000-0003-3055-6483",
     "openalex_ids": [
       "A5083253639"
@@ -2307,8 +2325,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "bradley-j-carr",
-    "name": "Bradley J. Carr",
+    "id": "bradley-carr",
+    "name": "Bradley Carr",
     "orcid": "0000-0002-1378-4911",
     "openalex_ids": [
       "A5074864765",
@@ -2464,7 +2482,7 @@
   },
   {
     "id": "yu-ping-chin",
-    "name": "Yu‐Ping Chin",
+    "name": "Yu-Ping Chin",
     "orcid": "0000-0003-1427-9156",
     "openalex_ids": [
       "A5006565721"
@@ -2483,8 +2501,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "jon-chorover",
-    "name": "Jon Chorover",
+    "id": "jon-d-chorover",
+    "name": "Jon D. Chorover",
     "orcid": "0000-0001-9497-0195",
     "openalex_ids": [
       "A5075412717"
@@ -2627,8 +2645,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "sam-clem",
-    "name": "Sam Clem",
+    "id": "samantha-clem",
+    "name": "Samantha Clem",
     "orcid": "0000-0003-0498-9699",
     "openalex_ids": [
       "A5023081963"
@@ -2649,9 +2667,13 @@
   {
     "id": "katherine-condon",
     "name": "Katherine Condon",
+    "openalex_ids": [
+      "A5014507916"
+    ],
     "role": "co-author",
     "products": [
       "https://www.hydroshare.org/resource/ec3d30b72ad243be929286ca63faebd1/",
+      "10.1007/s10533-018-0440-3",
       "10.1002/eco.1363",
       "https://www.hydroshare.org/resource/5e4873638923480d9272c5dc375d4a03/",
       "https://www.hydroshare.org/resource/38c0e61607e74c329ac798c8001bfa95/",
@@ -2669,8 +2691,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "m-h-conklin",
-    "name": "M. H. Conklin",
+    "id": "martha-h-conklin",
+    "name": "Martha H. Conklin",
     "orcid": "0000-0002-9627-2427",
     "openalex_ids": [
       "A5035774146"
@@ -2753,8 +2775,51 @@
     "date_added": "2026-11-30"
   },
   {
+    "id": "benjamin-t-crosby",
+    "name": "Benjamin T. Crosby",
+    "orcid": "0000-0002-1729-9171",
+    "openalex_ids": [
+      "A5016394723"
+    ],
+    "role": "co-author",
+    "products": [
+      "10.1002/2015GL063413",
+      "10.1038/s41467-018-05743-y",
+      "https://www.hydroshare.org/resource/940903bdae5f4a7eb21e37708f2e8eb5/",
+      "https://www.hydroshare.org/resource/6d3e785feb364ae79f88fa57432a7e92/",
+      "10.1002/2016wr019374"
+    ],
+    "sources": [
+      "openalex",
+      "hydroshare"
+    ],
+    "date_added": "2026-11-30"
+  },
+  {
+    "id": "sara-geleskie-damiano",
+    "name": "Sara Geleskie Damiano",
+    "orcid": "0000-0003-2751-9358",
+    "openalex_ids": [
+      "A5050682388"
+    ],
+    "role": "co-author",
+    "products": [
+      "https://www.hydroshare.org/resource/d841f99381424ebc850842a1dbb5630b/",
+      "https://www.hydroshare.org/resource/54dbaa2fb67646b7b62a5aa47b2bdd7d/",
+      "https://www.hydroshare.org/resource/4e8ecb6c93a64d7284fc76c5aa191885/",
+      "https://www.hydroshare.org/resource/3d25b6d404b3454eb62ce588eceeacd6/",
+      "https://www.hydroshare.org/resource/e9f2ce8da1264a2eb70f643267028955/",
+      "10.4211/hs.b92ad2ea2d434d54a7e82e7379b02dcf"
+    ],
+    "sources": [
+      "openalex",
+      "hydroshare"
+    ],
+    "date_added": "2026-11-30"
+  },
+  {
     "id": "anthony-darrouzet-nardi",
-    "name": "Anthony Darrouzet‐Nardi",
+    "name": "Anthony Darrouzet-Nardi",
     "orcid": "0000-0002-2825-7962",
     "openalex_ids": [
       "A5087498089"
@@ -2876,8 +2941,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "ashlee-laura-denton-dere",
-    "name": "Ashlee Laura Denton Dere",
+    "id": "ashlee-l-dere",
+    "name": "Ashlee L. Dere",
     "orcid": "0000-0003-3931-0893",
     "openalex_ids": [
       "A5067834076"
@@ -3021,8 +3086,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "william-eric-dietrich",
-    "name": "William Eric Dietrich",
+    "id": "william-e-dietrich",
+    "name": "William E. Dietrich",
     "orcid": "0009-0008-3371-6650",
     "openalex_ids": [
       "A5111599024"
@@ -3484,7 +3549,7 @@
   },
   {
     "id": "benjamin-j-eppinger",
-    "name": "Benjamin J Eppinger",
+    "name": "Benjamin J. Eppinger",
     "orcid": "0000-0002-1920-4519",
     "openalex_ids": [
       "A5016997172"
@@ -3719,8 +3784,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "t-r-filley",
-    "name": "T. R. Filley",
+    "id": "timothy-filley",
+    "name": "Timothy Filley",
     "orcid": "0000-0001-7250-5065",
     "openalex_ids": [
       "A5078178162"
@@ -3779,8 +3844,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "g-n-flerchinger",
-    "name": "G. N. Flerchinger",
+    "id": "gerald-flerchinger",
+    "name": "Gerald Flerchinger",
     "orcid": "0000-0002-5156-5090",
     "openalex_ids": [
       "A5036594698"
@@ -3801,6 +3866,12 @@
       "10.1016/j.agrformet.2015.07.007",
       "10.1016/j.agrformet.2013.11.012",
       "10.1007/s10021-017-0218-9",
+      "https://www.hydroshare.org/resource/88aeaff53f7948fcbe5029f6e0308b05/",
+      "https://www.hydroshare.org/resource/a77791b611304b26b40cb51325451a9d/",
+      "https://www.hydroshare.org/resource/a9612d56525f4c3893e992fc23a9e0a5/",
+      "https://www.hydroshare.org/resource/3dc047f40bd749258a1a22e4e29ee2b1/",
+      "https://www.hydroshare.org/resource/f7d5bc8a903a4b4aa01cc1db7cc2f40c/",
+      "https://www.hydroshare.org/resource/bf46fb125550487c84c1b73d3fdf397a/",
       "10.2136/vzj2018.07.0129",
       "10.2136/vzj2015.10.0134",
       "10.1002/hyp.10769",
@@ -3813,23 +3884,7 @@
       "10.1038/s41598-022-14224-8"
     ],
     "sources": [
-      "openalex"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
-    "id": "gerald-flerchinger",
-    "name": "Gerald Flerchinger",
-    "role": "co-author",
-    "products": [
-      "https://www.hydroshare.org/resource/88aeaff53f7948fcbe5029f6e0308b05/",
-      "https://www.hydroshare.org/resource/a77791b611304b26b40cb51325451a9d/",
-      "https://www.hydroshare.org/resource/a9612d56525f4c3893e992fc23a9e0a5/",
-      "https://www.hydroshare.org/resource/3dc047f40bd749258a1a22e4e29ee2b1/",
-      "https://www.hydroshare.org/resource/f7d5bc8a903a4b4aa01cc1db7cc2f40c/",
-      "https://www.hydroshare.org/resource/bf46fb125550487c84c1b73d3fdf397a/"
-    ],
-    "sources": [
+      "openalex",
       "hydroshare"
     ],
     "date_added": "2026-11-30"
@@ -3862,8 +3917,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "alejandro-n-flores",
-    "name": "Alejandro N. Flores",
+    "id": "alejandro-flores",
+    "name": "Alejandro Flores",
     "orcid": "0000-0002-7240-9265",
     "openalex_ids": [
       "A5015773542"
@@ -3932,7 +3987,7 @@
   },
   {
     "id": "efi-foufoula-georgiou",
-    "name": "Efi Foufoula‐Georgiou",
+    "name": "Efi Foufoula-Georgiou",
     "orcid": "0000-0003-1078-231X",
     "openalex_ids": [
       "A5033516261"
@@ -4044,8 +4099,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "rachel-e-gallery",
-    "name": "Rachel E. Gallery",
+    "id": "rachel-gallery",
+    "name": "Rachel Gallery",
     "orcid": "0000-0002-9159-8778",
     "openalex_ids": [
       "A5082408145"
@@ -4099,8 +4154,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "keryn-bromberg-gedan",
-    "name": "Keryn Bromberg Gedan",
+    "id": "keryn-b-gedan",
+    "name": "Keryn B. Gedan",
     "orcid": "0000-0003-4020-5441",
     "openalex_ids": [
       "A5035552437"
@@ -4282,7 +4337,7 @@
   },
   {
     "id": "grizelle-gonzalez",
-    "name": "Grizelle González",
+    "name": "Grizelle Gonzalez",
     "orcid": "0000-0003-3007-5540",
     "openalex_ids": [
       "A5045600214"
@@ -4327,8 +4382,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "allison-eva-goodwell",
-    "name": "Allison Eva Goodwell",
+    "id": "allison-e-goodwell",
+    "name": "Allison E. Goodwell",
     "orcid": "0000-0001-9351-557X",
     "openalex_ids": [
       "A5013878747"
@@ -4433,7 +4488,7 @@
   },
   {
     "id": "dario-grana",
-    "name": "Darío Graña",
+    "name": "Dario Grana",
     "orcid": "0000-0003-4220-053X",
     "openalex_ids": [
       "A5083974016"
@@ -4673,7 +4728,8 @@
       "10.1029/2023JF007254"
     ],
     "sources": [
-      "openalex"
+      "openalex",
+      "hydroshare"
     ],
     "date_added": "2026-11-30"
   },
@@ -4725,7 +4781,6 @@
       "10.1007/s10533-016-0251-3",
       "10.1021/acs.est.9b01834",
       "10.1111/gcb.15867",
-      "10.3390/f13060862",
       "10.1002/saj2.20343",
       "10.6084/m9.figshare.3560601",
       "10.6084/m9.figshare.3560604",
@@ -4761,8 +4816,35 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "ciaran-joseph-harman",
-    "name": "Ciaran Joseph Harman",
+    "id": "stuart-p-hardegree",
+    "name": "Stuart P. Hardegree",
+    "orcid": "0000-0001-9941-3080",
+    "openalex_ids": [
+      "A5033903985"
+    ],
+    "role": "co-author",
+    "products": [
+      "10.2111/REM-D-09-00181.1",
+      "10.1016/j.catena.2016.05.006",
+      "10.1016/j.jaridenv.2010.11.005",
+      "10.1002/eco.1751",
+      "10.1016/j.rama.2016.05.003",
+      "10.1002/jgrg.20088",
+      "10.5194/essd-9-91-2017",
+      "10.1016/j.jaridenv.2015.10.022",
+      "https://www.hydroshare.org/resource/975e21f9e31b430eaae6173c39717058/",
+      "10.1016/j.rama.2015.12.002",
+      "10.1080/01431161.2010.515267"
+    ],
+    "sources": [
+      "openalex",
+      "hydroshare"
+    ],
+    "date_added": "2026-11-30"
+  },
+  {
+    "id": "ciaran-harman",
+    "name": "Ciaran Harman",
     "orcid": "0000-0002-3185-002X",
     "openalex_ids": [
       "A5019794106"
@@ -4799,8 +4881,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "adrian-adam-harpold",
-    "name": "Adrian Adam Harpold",
+    "id": "adrian-a-harpold",
+    "name": "Adrian A. Harpold",
     "orcid": "0000-0002-2566-9574",
     "openalex_ids": [
       "A5031502906"
@@ -5011,8 +5093,7 @@
       "https://www.hydroshare.org/resource/759a4482482647ecbc164f6bcf1eb157/",
       "https://www.hydroshare.org/resource/dde802db7f3b4340a9702870bdc5d7ae/",
       "10.1038/s41561-022-01012-2",
-      "10.1130/G48191.1",
-      "10.1007/978-3-030-95921-0_5"
+      "10.1130/G48191.1"
     ],
     "sources": [
       "nsf",
@@ -5089,23 +5170,17 @@
   {
     "id": "paul-r-heine",
     "name": "Paul R. Heine",
-    "orcid": "0009-0003-9893-0862",
     "openalex_ids": [
-      "A5113651762",
-      "A5054373368"
+      "A5113651762"
     ],
     "role": "co-author",
     "products": [
       "10.1139/cjfr-2012-0222",
-      "https://www.hydroshare.org/resource/c2f67c84dfe14b6d92cf3455ad767f19/",
       "https://www.hydroshare.org/resource/59cda52523844d4abd39873b2be86b2a/",
       "https://www.hydroshare.org/resource/b7e332f222c4446596c8663d83559841/",
       "https://www.hydroshare.org/resource/1bd22f9415d3461b86f4cf3874e2e1c1/",
-      "https://www.hydroshare.org/resource/63cd313bd15b4b77b05b8f34ec9388ee/",
       "10.1371/journal.pone.0220176",
-      "10.1016/j.geoderma.2010.01.008",
       "10.1007/978-1-4614-1818-4_18",
-      "10.1890/07-1381.1",
       "10.2136/sssaj2018.09.0335",
       "10.1016/S0378-1127(00)00399-6",
       "10.1016/j.geomorph.2019.107018",
@@ -5169,7 +5244,7 @@
   },
   {
     "id": "eve-lyn-s-hinckley",
-    "name": "Eve‐Lyn S. Hinckley",
+    "name": "Eve-Lyn S. Hinckley",
     "orcid": "0000-0002-7081-0530",
     "openalex_ids": [
       "A5068287541"
@@ -5308,13 +5383,16 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "j-w-hopmans",
-    "name": "J. W. Hopmans",
+    "id": "jan-w-hopmans",
+    "name": "Jan W. Hopmans",
     "orcid": "0000-0002-4807-2172",
     "openalex_ids": [
       "A5044657187"
     ],
-    "role": "co-author",
+    "role": "co-pi",
+    "awards": [
+      "nsf-1239521"
+    ],
     "products": [
       "10.2136/vzj2011.0084",
       "10.1016/j.jhydrol.2011.03.006",
@@ -5325,21 +5403,7 @@
       "10.1007/978-94-007-1363-5_2",
       "10.2136/sssaj2010.0113",
       "10.2136/vzj2011.0001",
-      "10.2136/vzj2018.04.0081"
-    ],
-    "sources": [
-      "openalex"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
-    "id": "jan-hopmans",
-    "name": "Jan Hopmans",
-    "role": "co-pi",
-    "awards": [
-      "nsf-1239521"
-    ],
-    "products": [
+      "10.2136/vzj2018.04.0081",
       "https://www.hydroshare.org/resource/92754e5cf7974fb3a95a572acadf1380/",
       "https://www.hydroshare.org/resource/7ab75731196d4a01870c6880f7d903de/",
       "https://www.hydroshare.org/resource/29555085fc1341b39fda2fd991b77967/",
@@ -5347,6 +5411,7 @@
     ],
     "sources": [
       "nsf",
+      "openalex",
       "hydroshare"
     ],
     "date_added": "2026-11-30"
@@ -5432,7 +5497,7 @@
   },
   {
     "id": "mong-han-huang",
-    "name": "Mong‐Han Huang",
+    "name": "Mong-Han Huang",
     "orcid": "0000-0003-2331-3766",
     "openalex_ids": [
       "A5033563191"
@@ -5834,6 +5899,27 @@
     "date_added": "2026-11-30"
   },
   {
+    "id": "jeremy-b-jones",
+    "name": "Jeremy B. Jones",
+    "orcid": "0000-0003-3540-1392",
+    "openalex_ids": [
+      "A5035122464"
+    ],
+    "role": "co-author",
+    "products": [
+      "https://www.hydroshare.org/resource/524c96dcfcad4f2a9148405d2b89190a/",
+      "10.1002/lol2.10372",
+      "10.1029/2022gb007678",
+      "10.1029/2024JG008141",
+      "10.1029/2023WR034484"
+    ],
+    "sources": [
+      "openalex",
+      "hydroshare"
+    ],
+    "date_added": "2026-11-30"
+  },
+  {
     "id": "jinjun-kan",
     "name": "Jinjun Kan",
     "orcid": "0000-0001-5331-380X",
@@ -5908,8 +5994,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "d-l-karwan",
-    "name": "D. L. Karwan",
+    "id": "diana-l-karwan",
+    "name": "Diana L. Karwan",
     "orcid": "0000-0002-4529-0369",
     "openalex_ids": [
       "A5002263478"
@@ -5921,13 +6007,18 @@
       "10.1002/hyp.10571",
       "10.1002/2013WR014485",
       "10.1016/j.apgeochem.2011.03.058",
+      "https://www.hydroshare.org/resource/ee2c21941e1e4ba8836bc1814f34fa16/",
+      "https://www.hydroshare.org/resource/db85a1763a5240509c32cb5284b00c92/",
+      "https://www.hydroshare.org/resource/d16b41286d4447d4a6e155dab61f4ef7/",
       "10.1002/hyp.13235",
       "10.4211/hs.ff7435cd22d94914ad3a674c40b229e9",
       "10.1016/j.chemgeo.2016.05.012",
+      "https://www.hydroshare.org/resource/90aafb1028ec43dbb5b10a1302548c28/",
       "10.1016/j.earscirev.2023.104543"
     ],
     "sources": [
-      "openalex"
+      "openalex",
+      "hydroshare"
     ],
     "date_added": "2026-11-30"
   },
@@ -6269,8 +6360,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "matthew-l-kirwan",
-    "name": "Matthew L. Kirwan",
+    "id": "matthew-kirwan",
+    "name": "Matthew Kirwan",
     "orcid": "0000-0002-0658-3038",
     "openalex_ids": [
       "A5060265508"
@@ -6716,8 +6807,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "byung-suk-lee",
-    "name": "Byung Suk Lee",
+    "id": "byung-s-lee",
+    "name": "Byung S. Lee",
     "orcid": "0000-0002-6019-5247",
     "openalex_ids": [
       "A5038390659"
@@ -6761,8 +6852,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "c-lehmeier",
-    "name": "C. Lehmeier",
+    "id": "christoph-lehmeier",
+    "name": "Christoph Lehmeier",
     "orcid": "0000-0002-8567-5802",
     "openalex_ids": [
       "A5037345006"
@@ -6770,19 +6861,22 @@
     "role": "co-author",
     "products": [
       "10.3389/fmicb.2016.02083",
+      "https://www.hydroshare.org/resource/98f23778fae94283a179f1ab242fed96/",
+      "https://www.hydroshare.org/resource/c2f67c84dfe14b6d92cf3455ad767f19/",
       "10.5194/soil-1-313-2015",
       "10.1525/elementa.287",
       "10.5194/bg-13-3319-2016",
       "10.1007/s10533-024-01177-5"
     ],
     "sources": [
-      "openalex"
+      "openalex",
+      "hydroshare"
     ],
     "date_added": "2026-11-30"
   },
   {
-    "id": "kerstin-annette-lehnert",
-    "name": "Kerstin Annette Lehnert",
+    "id": "kerstin-a-lehnert",
+    "name": "Kerstin A. Lehnert",
     "orcid": "0000-0001-7036-1977",
     "openalex_ids": [
       "A5057736062"
@@ -6841,7 +6935,6 @@
     ],
     "role": "co-author",
     "products": [
-      "https://www.hydroshare.org/resource/f0bffd715dbe4b4886ae01410329950d/",
       "10.1127/0372-8854/2013/S-00129",
       "10.1016/j.apgeochem.2011.03.034",
       "10.1127/0372-8854/2008/0052S2-0077",
@@ -6852,8 +6945,7 @@
       "10.1657/1523-0430(06-124)[LEOPOLD]2.0.CO;2"
     ],
     "sources": [
-      "openalex",
-      "hydroshare"
+      "openalex"
     ],
     "date_added": "2026-11-30"
   },
@@ -7120,8 +7212,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "m-e-litvak",
-    "name": "M. E. Litvak",
+    "id": "marcy-litvak",
+    "name": "Marcy Litvak",
     "orcid": "0000-0002-4255-2263",
     "openalex_ids": [
       "A5012762134"
@@ -7136,6 +7228,8 @@
       "10.1002/2017gl076504",
       "10.1007/s10533-013-9929-y",
       "10.1002/ecs2.2905",
+      "https://www.hydroshare.org/resource/5ca1378090884e72a8dcb796d882bb07/",
+      "https://www.hydroshare.org/resource/1db7abcf0eb64ef49000c46a6133949d/",
       "10.2136/vzj2014.10.0142",
       "10.2136/vzj2010.0132",
       "10.3390/rs11131587",
@@ -7146,7 +7240,8 @@
       "10.5194/essd-13-1843-2021"
     ],
     "sources": [
-      "openalex"
+      "openalex",
+      "hydroshare"
     ],
     "date_added": "2026-11-30"
   },
@@ -7169,26 +7264,6 @@
     "sources": [
       "openalex",
       "hydroshare"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
-    "id": "hu-liu",
-    "name": "Hu Liu",
-    "orcid": "0000-0003-4263-7926",
-    "openalex_ids": [
-      "A5101564869"
-    ],
-    "role": "co-author",
-    "products": [
-      "10.1002/eco.1533",
-      "10.1002/2013wr013834",
-      "10.2136/sssaj2014.08.0330",
-      "10.1016/j.geoderma.2025.117169",
-      "10.1016/j.jhydrol.2024.131196"
-    ],
-    "sources": [
-      "openalex"
     ],
     "date_added": "2026-11-30"
   },
@@ -7327,7 +7402,7 @@
   },
   {
     "id": "vanessa-l-lougheed",
-    "name": "Vanessa L Lougheed",
+    "name": "Vanessa L. Lougheed",
     "orcid": "0000-0002-6091-1151",
     "openalex_ids": [
       "A5062027254"
@@ -7455,6 +7530,32 @@
     "date_added": "2026-11-30"
   },
   {
+    "id": "john-mcdevitt-mallard",
+    "name": "John McDevitt Mallard",
+    "orcid": "0000-0002-0494-9024",
+    "openalex_ids": [
+      "A5026375795"
+    ],
+    "role": "co-author",
+    "products": [
+      "https://www.hydroshare.org/resource/80fbaf9cef9745a0ab45a33443912f51/",
+      "https://www.hydroshare.org/resource/df507a2555014e3eb46517c979925317/",
+      "https://www.hydroshare.org/resource/35301f29f15547c884c847ff00eb6220/",
+      "https://www.hydroshare.org/resource/57adb54134834fbebcc52819319b977e/",
+      "https://www.hydroshare.org/resource/9b2a6c9e66c84380b0bfe34e435a0e0f/",
+      "https://www.hydroshare.org/resource/a22295e88b204d5997faeeaebb4dbe09/",
+      "https://www.hydroshare.org/resource/ad719c838a7b44e8bbacb33d2c4dd95f/",
+      "https://www.hydroshare.org/resource/0ed16cef91d2496c92718b7bb5330b77/",
+      "10.1016/j.catena.2019.03.026",
+      "10.1029/2019wr026635"
+    ],
+    "sources": [
+      "openalex",
+      "hydroshare"
+    ],
+    "date_added": "2026-11-30"
+  },
+  {
     "id": "derek-v-mallia",
     "name": "Derek V. Mallia",
     "orcid": "0000-0003-1983-7305",
@@ -7558,7 +7659,6 @@
       "10.5194/essd-9-91-2017",
       "10.1016/j.agrformet.2015.07.007",
       "https://www.hydroshare.org/resource/38ce01eaa877483095608d7df89f46f9/",
-      "https://www.hydroshare.org/resource/f7adcd529a664c70b844c3b58dd672e9/",
       "10.2136/vzj2018.07.0129",
       "10.1002/hyp.9619",
       "10.1002/hyp.10587",
@@ -7568,7 +7668,6 @@
       "10.1016/j.rse.2016.06.018",
       "10.1002/hyp.10905",
       "10.1175/JHM-D-13-038.1",
-      "10.1038/521032c",
       "10.1002/hyp.13397",
       "10.1002/2016WR019619"
     ],
@@ -7580,7 +7679,7 @@
   },
   {
     "id": "hans-peter-marshall",
-    "name": "Hans‐Peter Marshall",
+    "name": "Hans-Peter Marshall",
     "orcid": "0000-0002-4852-5637",
     "openalex_ids": [
       "A5002766492"
@@ -7621,7 +7720,7 @@
   },
   {
     "id": "deanna-h-mccay",
-    "name": "Deanna H McCay",
+    "name": "Deanna H. McCay",
     "role": "co-pi",
     "awards": [
       "nsf-2012893"
@@ -7689,8 +7788,7 @@
     "name": "William H. McDowell",
     "orcid": "0000-0002-8739-9047",
     "openalex_ids": [
-      "A5040181823",
-      "A5080601987"
+      "A5040181823"
     ],
     "role": "pi",
     "awards": [
@@ -7767,19 +7865,28 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "brian-mcglynn",
-    "name": "Brian McGlynn",
+    "id": "brian-l-mcglynn",
+    "name": "Brian L. McGlynn",
+    "orcid": "0000-0001-5266-4894",
+    "openalex_ids": [
+      "A5045939911"
+    ],
     "role": "co-pi",
     "awards": [
       "nsf-1331846"
     ],
     "products": [
+      "10.1139/cjfas-2014-0400",
       "https://www.hydroshare.org/resource/80fbaf9cef9745a0ab45a33443912f51/",
       "https://www.hydroshare.org/resource/35301f29f15547c884c847ff00eb6220/",
-      "https://www.hydroshare.org/resource/0ed16cef91d2496c92718b7bb5330b77/"
+      "https://www.hydroshare.org/resource/0ed16cef91d2496c92718b7bb5330b77/",
+      "10.1002/eco.1525",
+      "10.1002/2014WR016147",
+      "10.1175/JHM-D-14-0044.1"
     ],
     "sources": [
       "nsf",
+      "openalex",
       "hydroshare"
     ],
     "date_added": "2026-11-30"
@@ -7916,6 +8023,7 @@
       "10.1002/wat2.1267",
       "10.1002/2015wr017039",
       "https://www.hydroshare.org/resource/38ce01eaa877483095608d7df89f46f9/",
+      "https://www.hydroshare.org/resource/5b08a09e098444aa8faaa99161244a8e/",
       "10.5194/essd-6-165-2014",
       "10.2136/sssaj2017.06.0196"
     ],
@@ -7954,8 +8062,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "m-w-meadows",
-    "name": "M. W. Meadows",
+    "id": "matthew-meadows",
+    "name": "Matthew Meadows",
     "orcid": "0000-0003-2621-4683",
     "openalex_ids": [
       "A5023778409"
@@ -7972,28 +8080,12 @@
       "10.2136/vzj2012.0004r",
       "10.1002/2013WR014541",
       "10.2136/vzj2011.0001",
-      "10.1097/SS.0b013e31823120a2"
-    ],
-    "sources": [
-      "openalex"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
-    "id": "matthew-meadows",
-    "name": "Matthew Meadows",
-    "openalex_ids": [
-      "A5023341136"
-    ],
-    "role": "co-author",
-    "products": [
-      "10.1007/978-94-007-1363-5_2",
-      "https://www.hydroshare.org/resource/6ea633bbe83240f5906c3eeddfa7c236/",
       "https://www.hydroshare.org/resource/de823cb8f37f46139dd6f06d65f43296/",
       "https://www.hydroshare.org/resource/55766073b69a47f4bcb28ec9d3aade6a/",
       "https://www.hydroshare.org/resource/378376531f1f4d6f8adb121ce7ac5ad2/",
       "https://www.hydroshare.org/resource/aafcc55f646b4207ae975490e6f752ab/",
-      "https://www.hydroshare.org/resource/757ed05854ab430dae99841f44622283/"
+      "https://www.hydroshare.org/resource/757ed05854ab430dae99841f44622283/",
+      "10.1097/SS.0b013e31823120a2"
     ],
     "sources": [
       "openalex",
@@ -8002,17 +8094,19 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "t-meixner",
-    "name": "T. Meixner",
+    "id": "tom-meixner",
+    "name": "Tom Meixner",
     "orcid": "0000-0002-8567-9635",
     "openalex_ids": [
       "A5005589503"
     ],
     "role": "co-author",
     "products": [
+      "10.1007/s10533-018-0440-3",
       "10.1002/2016WR019712",
       "10.1007/s10533-013-9929-y",
       "10.1111/j.1749-8198.2012.00510.x",
+      "10.1002/jgrf.20046",
       "10.2136/vzj2014.10.0142",
       "10.5194/hess-23-4661-2019",
       "10.2136/vzj2010.0132",
@@ -8020,6 +8114,7 @@
       "10.1146/annurev.environ.33.031207.111141",
       "10.1029/2010WR009598",
       "10.3390/w12020613",
+      "10.1002/eco.2167",
       "10.1029/2018JD029159",
       "10.1029/2007WR006587",
       "10.3389/frwa.2023.1148298",
@@ -8161,7 +8256,7 @@
   },
   {
     "id": "jeanette-l-miller",
-    "name": "Jeanette L Miller",
+    "name": "Jeanette L. Miller",
     "role": "co-pi",
     "awards": [
       "nsf-2012484"
@@ -8346,16 +8441,21 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "n-p-molotch",
-    "name": "N. P. Molotch",
+    "id": "noah-p-molotch",
+    "name": "Noah P. Molotch",
     "orcid": "0000-0003-4733-8060",
     "openalex_ids": [
       "A5018284656"
     ],
-    "role": "co-author",
+    "role": "co-pi",
+    "awards": [
+      "nsf-1239281",
+      "nsf-1331828"
+    ],
     "products": [
       "10.5194/hess-19-2881-2015",
       "10.1002/hyp.10400",
+      "https://www.hydroshare.org/resource/82c980f515ef46a1a3732f78477fcedd/",
       "10.1002/eco.48",
       "10.1029/2009WR009060",
       "10.1002/2014WR015442",
@@ -8389,23 +8489,8 @@
       "10.1029/2019wr026634"
     ],
     "sources": [
-      "openalex"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
-    "id": "noah-molotch",
-    "name": "Noah Molotch",
-    "role": "co-pi",
-    "awards": [
-      "nsf-1239281",
-      "nsf-1331828"
-    ],
-    "products": [
-      "https://www.hydroshare.org/resource/82c980f515ef46a1a3732f78477fcedd/"
-    ],
-    "sources": [
       "nsf",
+      "openalex",
       "hydroshare"
     ],
     "date_added": "2026-11-30"
@@ -8611,7 +8696,7 @@
   },
   {
     "id": "alexis-k-navarre-sitchler",
-    "name": "Alexis K. Navarre‐Sitchler",
+    "name": "Alexis K. Navarre-Sitchler",
     "orcid": "0000-0002-0851-0094",
     "openalex_ids": [
       "A5059906860"
@@ -8664,23 +8749,6 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "j-d-newbold",
-    "name": "J. D. Newbold",
-    "role": "co-author",
-    "products": [
-      "https://www.hydroshare.org/resource/d841f99381424ebc850842a1dbb5630b/",
-      "https://www.hydroshare.org/resource/54dbaa2fb67646b7b62a5aa47b2bdd7d/",
-      "https://www.hydroshare.org/resource/4e8ecb6c93a64d7284fc76c5aa191885/",
-      "https://www.hydroshare.org/resource/3d25b6d404b3454eb62ce588eceeacd6/",
-      "https://www.hydroshare.org/resource/e9f2ce8da1264a2eb70f643267028955/",
-      "10.4211/hs.b92ad2ea2d434d54a7e82e7379b02dcf"
-    ],
-    "sources": [
-      "hydroshare"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
     "id": "j-denis-newbold",
     "name": "J. Denis Newbold",
     "openalex_ids": [
@@ -8694,6 +8762,11 @@
       "10.1016/j.apgeochem.2011.03.058",
       "10.1899/0887-3593(2005)024<0048:codoct>2.0.co;2",
       "10.1038/nature02152",
+      "https://www.hydroshare.org/resource/d841f99381424ebc850842a1dbb5630b/",
+      "https://www.hydroshare.org/resource/54dbaa2fb67646b7b62a5aa47b2bdd7d/",
+      "https://www.hydroshare.org/resource/4e8ecb6c93a64d7284fc76c5aa191885/",
+      "https://www.hydroshare.org/resource/3d25b6d404b3454eb62ce588eceeacd6/",
+      "https://www.hydroshare.org/resource/e9f2ce8da1264a2eb70f643267028955/",
       "10.1007/s10021-005-0086-6",
       "10.1128/AEM.69.9.5443-5452.2003",
       "10.1029/2011WR010815",
@@ -8713,13 +8786,14 @@
       "10.4211/hs.b92ad2ea2d434d54a7e82e7379b02dcf"
     ],
     "sources": [
-      "openalex"
+      "openalex",
+      "hydroshare"
     ],
     "date_added": "2026-11-30"
   },
   {
     "id": "guo-yue-niu",
-    "name": "Guo‐Yue Niu",
+    "name": "Guo-Yue Niu",
     "orcid": "0000-0003-2105-7690",
     "openalex_ids": [
       "A5082540817"
@@ -8968,8 +9042,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "s-a-papuga",
-    "name": "S. A. Papuga",
+    "id": "shirley-papuga",
+    "name": "Shirley Papuga",
     "orcid": "0000-0002-7226-0640",
     "openalex_ids": [
       "A5034943751"
@@ -8979,13 +9053,24 @@
       "10.5194/bg-14-5115-2017",
       "10.1002/2013WR014994",
       "10.1007/s11676-019-01048-y",
+      "https://www.hydroshare.org/resource/346cf577d01e4b2b90ff1cef86e789bb/",
+      "https://www.hydroshare.org/resource/07f313febf5245daa683b315577be923/",
+      "https://www.hydroshare.org/resource/0ba983afc62647dc8cfbd91058cfc56d/",
+      "https://www.hydroshare.org/resource/3d621d21b79e465fb994ff699cc9d72e/",
+      "https://www.hydroshare.org/resource/1dc7b0975ae2469a96e3458075d3b75c/",
+      "https://www.hydroshare.org/resource/ae350bc18383499e83d3b1d68d1b1d75/",
+      "https://www.hydroshare.org/resource/d18e071d762c4e888469b687c2850051/",
+      "https://www.hydroshare.org/resource/5cdab0146d08458db3c50a446e9d3510/",
+      "https://www.hydroshare.org/resource/55b9270113554c3da3e04c438b6c80c5/",
+      "https://www.hydroshare.org/resource/434012bea99b4c589231e4169ffdc6a2/",
       "10.1002/jgrf.20046",
       "10.2136/vzj2014.10.0142",
       "10.1002/2013WR014150",
       "10.1002/eco.2167"
     ],
     "sources": [
-      "openalex"
+      "openalex",
+      "hydroshare"
     ],
     "date_added": "2026-11-30"
   },
@@ -9173,8 +9258,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "julia-n-perdrial",
-    "name": "Julia  N. Perdrial",
+    "id": "julia-perdrial",
+    "name": "Julia Perdrial",
     "orcid": "0000-0002-2581-9341",
     "openalex_ids": [
       "A5041409879"
@@ -9371,7 +9456,6 @@
       "10.1002/2013WR014485",
       "10.1016/j.apgeochem.2011.03.058",
       "10.1002/2014GL060722",
-      "10.1029/2012WR011906",
       "10.1306/eg.08151313007"
     ],
     "sources": [
@@ -9418,8 +9502,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "amilcare-m-porporato",
-    "name": "Amilcare M Porporato",
+    "id": "amilcare-porporato",
+    "name": "Amilcare Porporato",
     "orcid": "0000-0001-9378-207X",
     "openalex_ids": [
       "A5010484610"
@@ -9588,13 +9672,18 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "karen-prestegaard",
-    "name": "Karen Prestegaard",
+    "id": "karen-l-prestegaard",
+    "name": "Karen L. Prestegaard",
+    "orcid": "0000-0003-4037-4448",
+    "openalex_ids": [
+      "A5050237324"
+    ],
     "role": "pi",
     "awards": [
       "nsf-2012616"
     ],
     "products": [
+      "10.3389/feart.2019.00036",
       "https://www.hydroshare.org/resource/58d9bfdb4613458c8c3434db10b3af45/",
       "https://www.hydroshare.org/resource/8160fe8ea17d46d783b521ab231236b5/",
       "https://www.hydroshare.org/resource/e61d4c7887864659abe9e5ae6c21f719/",
@@ -9603,6 +9692,7 @@
     ],
     "sources": [
       "nsf",
+      "openalex",
       "hydroshare"
     ],
     "date_added": "2026-11-30"
@@ -9610,6 +9700,10 @@
   {
     "id": "ivan-rabak",
     "name": "Ivan Rabak",
+    "orcid": "0009-0006-1034-1572",
+    "openalex_ids": [
+      "A5006560052"
+    ],
     "role": "co-author",
     "products": [
       "https://www.hydroshare.org/resource/61611563a45b4d678b1947ae3be7da42/",
@@ -9618,9 +9712,11 @@
       "https://www.hydroshare.org/resource/d7ce0646f38e4315ab7338f932e0e07d/",
       "https://www.hydroshare.org/resource/e5b49f03b82e46b3b5a236c1b72be74d/",
       "https://www.hydroshare.org/resource/d0d9c63a7a794129a247b2cfd617ad13/",
-      "https://www.hydroshare.org/resource/2f03002d0d8a426baa33535dec958e31/"
+      "https://www.hydroshare.org/resource/2f03002d0d8a426baa33535dec958e31/",
+      "10.1785/0220260046"
     ],
     "sources": [
+      "openalex",
       "hydroshare"
     ],
     "date_added": "2026-11-30"
@@ -9668,7 +9764,7 @@
   },
   {
     "id": "harihar-rajaram",
-    "name": "Harihar Rajaram",
+    "name": "Harihar RAJARAM",
     "orcid": "0000-0003-2040-358X",
     "openalex_ids": [
       "A5008771928"
@@ -9762,7 +9858,7 @@
   },
   {
     "id": "jordan-s-read",
-    "name": "Jordan S Read",
+    "name": "Jordan S. Read",
     "role": "pi",
     "awards": [
       "nsf-2012893"
@@ -9862,8 +9958,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "daniel-deb-richter",
-    "name": "Daniel deB. Richter",
+    "id": "daniel-d-richter",
+    "name": "Daniel D. Richter",
     "orcid": "0000-0003-3547-433X",
     "openalex_ids": [
       "A5084576239",
@@ -9975,8 +10071,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "c-s-riebe",
-    "name": "C. S. Riebe",
+    "id": "clifford-s-riebe",
+    "name": "Clifford S. Riebe",
     "orcid": "0000-0002-8744-8208",
     "openalex_ids": [
       "A5020308747"
@@ -10028,8 +10124,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "donna-m-rizzo",
-    "name": "Donna M. Rizzo",
+    "id": "donna-rizzo",
+    "name": "Donna Rizzo",
     "orcid": "0000-0003-4123-5028",
     "openalex_ids": [
       "A5074921180"
@@ -10085,7 +10181,7 @@
   },
   {
     "id": "debora-f-rodrigues",
-    "name": "Debora F Rodrigues",
+    "name": "Debora F. Rodrigues",
     "role": "pi",
     "awards": [
       "nsf-2012227"
@@ -10137,14 +10233,21 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "tess-russo",
-    "name": "Tess Russo",
+    "id": "tess-a-russo",
+    "name": "Tess A. Russo",
+    "orcid": "0000-0002-8179-4054",
+    "openalex_ids": [
+      "A5038389093"
+    ],
     "role": "co-pi",
     "awards": [
       "nsf-1331726"
     ],
     "products": [
       "https://www.hydroshare.org/resource/ec3d30b72ad243be929286ca63faebd1/",
+      "10.5194/hess-19-2881-2015",
+      "10.5194/esurf-4-211-2016",
+      "10.1002/2016WR019717",
       "https://www.hydroshare.org/resource/7f56e6d9a5fa4e6e9968cd4bbb4922eb/",
       "https://www.hydroshare.org/resource/e4760f8dfcbe431f8c3d815e70c364e6/",
       "https://www.hydroshare.org/resource/a868f9188e36478db40c02efab920281/",
@@ -10153,10 +10256,12 @@
       "https://www.hydroshare.org/resource/3160f8300bd54f38aafa95aa805ce356/",
       "https://www.hydroshare.org/resource/a51c838198ad4c9c9f9c858ecd5e0721/",
       "https://www.hydroshare.org/resource/2deee39922df49c88eb9224768f43a7c/",
-      "https://www.hydroshare.org/resource/2ecf44a316364998a938c1c0f84fdb67/"
+      "https://www.hydroshare.org/resource/2ecf44a316364998a938c1c0f84fdb67/",
+      "10.2136/vzj2018.03.0063"
     ],
     "sources": [
       "nsf",
+      "openalex",
       "hydroshare"
     ],
     "date_added": "2026-11-30"
@@ -10189,7 +10294,7 @@
   },
   {
     "id": "enrique-p-sanchez-canete",
-    "name": "Enrique P. Sánchez‐Cañete",
+    "name": "Enrique P. Sánchez-Cañete",
     "orcid": "0000-0003-0482-6726",
     "openalex_ids": [
       "A5069353344"
@@ -10420,8 +10525,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "erin-cedar-seybold",
-    "name": "Erin Cedar Seybold",
+    "id": "erin-c-seybold",
+    "name": "Erin C. Seybold",
     "orcid": "0000-0002-0365-2333",
     "openalex_ids": [
       "A5090442658"
@@ -10480,7 +10585,10 @@
     "openalex_ids": [
       "A5059940466"
     ],
-    "role": "co-author",
+    "role": "co-pi",
+    "awards": [
+      "nsf-1331872"
+    ],
     "products": [
       "10.1016/j.jhydrol.2015.03.032",
       "10.1002/hyp.11264",
@@ -10497,6 +10605,18 @@
       "10.1038/s41467-018-05743-y",
       "10.1007/s10021-017-0218-9",
       "https://www.hydroshare.org/resource/38ce01eaa877483095608d7df89f46f9/",
+      "https://www.hydroshare.org/resource/f7adcd529a664c70b844c3b58dd672e9/",
+      "https://www.hydroshare.org/resource/88aeaff53f7948fcbe5029f6e0308b05/",
+      "https://www.hydroshare.org/resource/517d98d852fd430b82b9879714d93f48/",
+      "https://www.hydroshare.org/resource/940903bdae5f4a7eb21e37708f2e8eb5/",
+      "https://www.hydroshare.org/resource/5e40c198c2a447a3ae7bbae424b408ea/",
+      "https://www.hydroshare.org/resource/ae0c50a9a9894d4eb6484e0b67a26648/",
+      "https://www.hydroshare.org/resource/f438da675f6941f2a784c220142aaaef/",
+      "https://www.hydroshare.org/resource/4335ed769cb54172a9539ce698d64654/",
+      "https://www.hydroshare.org/resource/f7d5bc8a903a4b4aa01cc1db7cc2f40c/",
+      "https://www.hydroshare.org/resource/6d3e785feb364ae79f88fa57432a7e92/",
+      "https://www.hydroshare.org/resource/77e913e986574380818b7c9d0d1c0211/",
+      "https://www.hydroshare.org/resource/bf46fb125550487c84c1b73d3fdf397a/",
       "10.2136/vzj2013.09.0169",
       "10.2136/vzj2018.07.0129",
       "10.1029/2017WR021567",
@@ -10517,33 +10637,8 @@
       "10.1038/s41598-022-14224-8"
     ],
     "sources": [
-      "openalex",
-      "hydroshare"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
-    "id": "mark-s-seyfried-2",
-    "name": "Mark S. Seyfried",
-    "role": "co-pi",
-    "awards": [
-      "nsf-1331872"
-    ],
-    "products": [
-      "https://www.hydroshare.org/resource/f7adcd529a664c70b844c3b58dd672e9/",
-      "https://www.hydroshare.org/resource/88aeaff53f7948fcbe5029f6e0308b05/",
-      "https://www.hydroshare.org/resource/5be7528f1d764542af8fda037940c6b9/",
-      "https://www.hydroshare.org/resource/517d98d852fd430b82b9879714d93f48/",
-      "https://www.hydroshare.org/resource/940903bdae5f4a7eb21e37708f2e8eb5/",
-      "https://www.hydroshare.org/resource/ae0c50a9a9894d4eb6484e0b67a26648/",
-      "https://www.hydroshare.org/resource/f438da675f6941f2a784c220142aaaef/",
-      "https://www.hydroshare.org/resource/4335ed769cb54172a9539ce698d64654/",
-      "https://www.hydroshare.org/resource/f7d5bc8a903a4b4aa01cc1db7cc2f40c/",
-      "https://www.hydroshare.org/resource/77e913e986574380818b7c9d0d1c0211/",
-      "https://www.hydroshare.org/resource/bf46fb125550487c84c1b73d3fdf397a/"
-    ],
-    "sources": [
       "nsf",
+      "openalex",
       "hydroshare"
     ],
     "date_added": "2026-11-30"
@@ -10585,8 +10680,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "a-f-sheehan",
-    "name": "A. F. Sheehan",
+    "id": "anne-f-sheehan",
+    "name": "Anne F. Sheehan",
     "orcid": "0000-0002-9629-1687",
     "openalex_ids": [
       "A5035843268"
@@ -10664,8 +10759,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "whendee-l-silver",
-    "name": "Whendee L. Silver",
+    "id": "whendee-silver",
+    "name": "Whendee Silver",
     "orcid": "0000-0003-0372-8745",
     "openalex_ids": [
       "A5058380191"
@@ -10895,8 +10990,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "l-spaete",
-    "name": "L. Spaete",
+    "id": "lucas-p-spaete",
+    "name": "Lucas P. Spaete",
     "orcid": "0000-0002-0809-7615",
     "openalex_ids": [
       "A5079796892"
@@ -10911,17 +11006,21 @@
       "10.1016/j.jaridenv.2010.11.005",
       "10.1080/13658816.2013.767460",
       "10.3390/rs9090903",
+      "https://www.hydroshare.org/resource/2b024ba9fec34a5ea91a202bbc0a36dd/",
+      "https://www.hydroshare.org/resource/325556f92ee14bbb90a2b516b8ffcbaa/",
+      "https://www.hydroshare.org/resource/391d601761ee4b47a18a511f80df27e6/",
       "10.3390/rs11182141",
       "10.1080/01431161.2010.515267"
     ],
     "sources": [
-      "openalex"
+      "openalex",
+      "hydroshare"
     ],
     "date_added": "2026-11-30"
   },
   {
-    "id": "donald-lewis-sparks",
-    "name": "Donald Lewis Sparks",
+    "id": "donald-l-sparks",
+    "name": "Donald L. Sparks",
     "orcid": "0000-0003-3008-5730",
     "openalex_ids": [
       "A5037434079"
@@ -10990,6 +11089,30 @@
     "sources": [
       "openalex",
       "hydroshare"
+    ],
+    "date_added": "2026-11-30"
+  },
+  {
+    "id": "john-t-van-stan",
+    "name": "John T. Van Stan",
+    "orcid": "0000-0002-0692-7064",
+    "openalex_ids": [
+      "A5064310763"
+    ],
+    "role": "co-author",
+    "products": [
+      "10.1016/j.atmosenv.2011.03.022",
+      "10.1016/j.agrformet.2011.05.008",
+      "10.1029/2012WR012666",
+      "10.1139/x11-173",
+      "10.1080/02626667.2011.590811",
+      "10.1016/j.jhydrol.2009.10.028",
+      "10.1002/wrcr.20158",
+      "10.1016/j.scitotenv.2012.04.060",
+      "10.1016/j.ejsobi.2016.02.003"
+    ],
+    "sources": [
+      "openalex"
     ],
     "date_added": "2026-11-30"
   },
@@ -11116,8 +11239,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "pamela-sullivan",
-    "name": "Pamela Sullivan",
+    "id": "pamela-l-sullivan",
+    "name": "Pamela L. Sullivan",
     "orcid": "0000-0001-8780-8501",
     "openalex_ids": [
       "A5074395966",
@@ -11234,8 +11357,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "c-tague",
-    "name": "C. Tague",
+    "id": "christina-tague",
+    "name": "Christina Tague",
     "orcid": "0000-0003-1463-308X",
     "openalex_ids": [
       "A5063640667"
@@ -11307,8 +11430,8 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "david-gavin-tarboton",
-    "name": "David Gavin Tarboton",
+    "id": "david-g-tarboton",
+    "name": "David G. Tarboton",
     "orcid": "0000-0002-1998-3479",
     "openalex_ids": [
       "A5054340462"
@@ -11722,7 +11845,7 @@
   },
   {
     "id": "angelica-vazquez-ortega",
-    "name": "Angélica Vázquez‐Ortega",
+    "name": "Angélica Vázquez-Ortega",
     "orcid": "0000-0002-4042-8314",
     "openalex_ids": [
       "A5059464208"
@@ -11944,7 +12067,6 @@
       "10.1016/j.chemgeo.2016.05.012",
       "10.2475/10.2016.02",
       "10.1002/jgrf.20121",
-      "10.1002/jgrf.20037",
       "10.2136/vzj2018.04.0092"
     ],
     "sources": [
@@ -11974,67 +12096,29 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "art-f-white",
-    "name": "Art F. White",
+    "id": "arthur-f-white",
+    "name": "Arthur F. White",
     "openalex_ids": [
-      "A5109349258",
-      "A5011680851"
+      "A5109528924",
+      "A5109349258"
     ],
     "role": "co-pi",
     "awards": [
       "nsf-0722476"
     ],
     "products": [
-      "10.1029/2004EO280001",
-      "10.1016/s0016-7037(99)00056-3",
-      "https://www.hydroshare.org/resource/70d6eeb63e154f8197467e1f7c91f55b/",
-      "10.1016/j.gca.2016.09.038"
-    ],
-    "sources": [
-      "nsf",
-      "openalex",
-      "hydroshare"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
-    "id": "arthur-f-white",
-    "name": "Arthur F. White",
-    "openalex_ids": [
-      "A5109528924"
-    ],
-    "role": "co-author",
-    "products": [
       "10.2113/gselements.3.5.315",
       "10.1016/j.epsl.2010.11.037",
+      "10.1016/s0016-7037(99)00056-3",
+      "https://www.hydroshare.org/resource/70d6eeb63e154f8197467e1f7c91f55b/",
+      "10.1016/j.gca.2016.09.038",
       "10.1016/B978-0-08-095975-7.00504-0",
       "10.1016/j.chemgeo.2009.08.001",
       "10.1002/esp.3409",
       "10.3133/pp1789"
     ],
     "sources": [
-      "openalex"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
-    "id": "tim-white",
-    "name": "Tim White",
-    "orcid": "0000-0002-3563-0649",
-    "openalex_ids": [
-      "A5000249033",
-      "A5102706439"
-    ],
-    "role": "co-author",
-    "products": [
-      "10.5194/esd-9-593-2018",
-      "10.2136/vzj2018.10.0194",
-      "10.1080/02626667.2014.897406",
-      "https://www.hydroshare.org/resource/28b106cc56ec4271abf8ccc29b4e501e/",
-      "https://www.hydroshare.org/resource/38adc4f9b351487e82f665179f5f8d3c/",
-      "10.2136/vzj2018.04.0092"
-    ],
-    "sources": [
+      "nsf",
       "openalex",
       "hydroshare"
     ],
@@ -12045,7 +12129,9 @@
     "name": "Timothy S. White",
     "orcid": "0009-0003-5935-900X",
     "openalex_ids": [
-      "A5061328616"
+      "A5061328616",
+      "A5000249033",
+      "A5102706439"
     ],
     "role": "pi",
     "awards": [
@@ -12058,13 +12144,17 @@
       "10.1016/B978-0-444-63369-9.00002-1",
       "10.5194/esurf-5-841-2017",
       "10.5194/bg-15-4815-2018",
+      "10.5194/esd-9-593-2018",
+      "10.2136/vzj2018.10.0194",
       "10.1029/2025av002072",
       "10.5408/16-171.1",
       "10.1016/j.gca.2013.08.001",
       "10.1016/j.gca.2010.03.036",
       "10.2136/sssaj2015.05.0202",
+      "10.1080/02626667.2014.897406",
       "10.2475/10.2016.02",
       "10.1016/j.chemgeo.2017.06.024",
+      "10.2136/vzj2018.04.0092",
       "10.1016/j.scitotenv.2015.01.015"
     ],
     "sources": [
@@ -12143,13 +12233,40 @@
     "date_added": "2026-11-30"
   },
   {
-    "id": "j-z-williams",
-    "name": "J. Z. Williams",
+    "id": "christopher-jason-williams",
+    "name": "Christopher Jason Williams",
+    "orcid": "0000-0002-6289-4789",
+    "openalex_ids": [
+      "A5100780916"
+    ],
+    "role": "co-author",
+    "products": [
+      "10.1016/j.catena.2016.05.006",
+      "10.1016/j.catena.2018.02.027",
+      "10.1016/j.rama.2018.02.002",
+      "10.1002/esp.4778",
+      "10.1016/j.rama.2016.05.003",
+      "10.5194/essd-9-91-2017",
+      "10.1016/j.jaridenv.2015.10.022",
+      "10.1029/2017WR021567",
+      "10.5194/essd-6-165-2014",
+      "10.1016/j.jhydrol.2016.11.005",
+      "10.15482/usda.adc/30199954"
+    ],
+    "sources": [
+      "openalex"
+    ],
+    "date_added": "2026-11-30"
+  },
+  {
+    "id": "jennifer-williams",
+    "name": "Jennifer Williams",
     "openalex_ids": [
       "A5101005571"
     ],
     "role": "co-author",
     "products": [
+      "https://www.hydroshare.org/resource/c6ead75a04ce4349b89e112278757edd/",
       "10.1016/j.gca.2017.08.011",
       "10.1016/j.apgeochem.2011.03.042",
       "10.1016/j.chemgeo.2013.07.012",
@@ -12159,7 +12276,8 @@
       "10.2136/vzj2018.03.0063"
     ],
     "sources": [
-      "openalex"
+      "openalex",
+      "hydroshare"
     ],
     "date_added": "2026-11-30"
   },
@@ -12213,7 +12331,6 @@
       "10.1016/j.jhydrol.2017.03.044",
       "10.2136/vzj2010.0131",
       "10.1002/hyp.10526",
-      "10.1007/s10533-007-9172-5",
       "10.1029/2007WR006587"
     ],
     "sources": [
@@ -12225,27 +12342,19 @@
     "id": "christopher-g-wilson",
     "name": "Christopher G. Wilson",
     "orcid": "0000-0001-9762-0481",
-    "openalex_ids": [
-      "A5084511910"
-    ],
     "role": "co-author",
     "products": [
       "10.1016/j.geoderma.2020.114239",
-      "10.1061/(ASCE)HY.1943-7900.0000899",
-      "10.1002/2015WR018030",
       "10.1016/j.geoderma.2018.05.013",
       "10.1016/j.ancene.2018.04.002",
       "10.1111/j.1936-704x.2016.03225.x",
       "10.3844/ajessp.2015.186.198",
-      "10.1111/j.1475-2743.2010.00257.x",
       "10.1002/2015JG003078",
       "10.1002/hyp.11440",
       "https://www.hydroshare.org/resource/f4d8941208db45c1b202872712323961/",
-      "10.2136/sh2008.4.0083",
       "10.5281/zenodo.1091149",
       "10.1007/s11368-012-0504-2",
       "10.5194/npg-24-569-2017",
-      "10.5194/hessd-6-1581-2009",
       "10.1016/j.geoderma.2014.12.010",
       "10.1007/s10533-018-0439-9",
       "10.1002/agg2.20007",
@@ -12254,7 +12363,6 @@
       "10.3390/geosciences8120470",
       "10.1002/esp.4138",
       "10.1016/j.geoderma.2017.11.011",
-      "10.1002/2016WR019739",
       "10.1016/j.earscirev.2023.104543",
       "10.3389/frwa.2021.600649"
     ],
@@ -12491,7 +12599,7 @@
   },
   {
     "id": "xavier-zapata-rios",
-    "name": "Xavier Zapata‐Ríos",
+    "name": "Xavier Zapata-Ríos",
     "orcid": "0000-0002-8458-8598",
     "openalex_ids": [
       "A5020590238"
@@ -12513,27 +12621,6 @@
     "sources": [
       "openalex",
       "hydroshare"
-    ],
-    "date_added": "2026-11-30"
-  },
-  {
-    "id": "zhixiong-zheng",
-    "name": "Zhixiong Zheng",
-    "orcid": "0000-0001-7944-6985",
-    "openalex_ids": [
-      "A5014656525"
-    ],
-    "role": "co-author",
-    "products": [
-      "10.3390/rs10111769",
-      "10.1002/2016WR018896",
-      "10.5194/essd-10-2115-2018",
-      "10.5194/tc-10-257-2016",
-      "10.1029/2018wr023758",
-      "10.1016/j.rse.2018.05.029"
-    ],
-    "sources": [
-      "openalex"
     ],
     "date_added": "2026-11-30"
   },

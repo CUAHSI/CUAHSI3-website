@@ -415,7 +415,8 @@ const criticalZoneProduct = z.strictObject({
 // Public sources only: NSF award records, OpenAlex (authors of a listed DOI) and HydroShare (creators of a listed resource). No email
 // address and no institution. `openalex_ids` keeps every OpenAlex author id found for the person (OpenAlex splits some people in two);
 // `orcid` is the one most of those records carry. `products` names the person's listed products, each by its bare DOI, or by its url when
-// it has none; the co-authorship lines of the diagram come from these. Checked in the cross-reference section.
+// it has none; the co-authorship lines of the diagram come from these. Checked in the cross-reference section. `id` is a key inside this
+// file, not an address: no page URL is built from it.
 const ORCID_RE = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/
 const criticalZonePerson = z.strictObject({
   id: slug,
@@ -425,7 +426,7 @@ const criticalZonePerson = z.strictObject({
   role: z.enum(['pi', 'co-pi', 'co-author']),   // pi if the person led any of the awards, co-pi if only a co-PI, co-author if neither
   awards: slugs.optional(),                     // the awards the person was PI or co-PI on: required for pi and co-pi, absent for co-author
   products: z.array(nonEmpty).min(1).optional(),
-  sources: z.array(z.enum(['nsf', 'openalex', 'hydroshare', 'manual'])).min(1),
+  sources: z.array(z.enum(['nsf', 'openalex', 'hydroshare'])).min(1),   // the file is written whole by scripts/cz_people.mjs: a hand edit is lost on the next run
   date_added: isoDate,
 }).refine(p => p.role === 'co-author' ? p.awards === undefined : Array.isArray(p.awards) && p.awards.length > 0,
   { message: 'a pi or co-pi lists the awards; a co-author lists none' })
