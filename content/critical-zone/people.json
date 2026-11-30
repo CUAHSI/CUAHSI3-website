@@ -1297,8 +1297,7 @@
     "name": "Sharon A. Billings",
     "orcid": "0000-0003-1611-526X",
     "openalex_ids": [
-      "A5074707367",
-      "A5077196585"
+      "A5074707367"
     ],
     "role": "pi",
     "awards": [
@@ -1313,12 +1312,10 @@
       "10.1007/s10533-016-0273-x",
       "10.3389/fmicb.2016.02083",
       "https://www.hydroshare.org/resource/98f23778fae94283a179f1ab242fed96/",
-      "https://www.hydroshare.org/resource/c2f67c84dfe14b6d92cf3455ad767f19/",
       "10.1007/s00442-006-0366-7",
       "10.3389/feart.2019.00036",
       "10.1007/978-1-4614-1818-4_18",
       "10.2136/sssaj2011.0124",
-      "10.5194/soil-1-313-2015",
       "10.1525/elementa.287",
       "10.1007/s10533-020-00641-2",
       "10.1002/saj2.20030",
@@ -3232,7 +3229,8 @@
     "orcid": "0000-0003-0080-6445",
     "openalex_ids": [
       "A5087130372",
-      "A5023425187"
+      "A5023425187",
+      "A5109346253"
     ],
     "role": "pi",
     "awards": [
@@ -3242,6 +3240,7 @@
     ],
     "products": [
       "10.1180/minmag.2008.072.1.7",
+      "10.3354/cr01348",
       "10.1029/2006WR005752",
       "10.1080/13658810802344143",
       "10.1080/13658810903289460",
@@ -4715,8 +4714,7 @@
       "10.1029/2023JF007254"
     ],
     "sources": [
-      "openalex",
-      "hydroshare"
+      "openalex"
     ],
     "date_added": "2026-11-30"
   },
@@ -5885,6 +5883,27 @@
     "date_added": "2026-11-30"
   },
   {
+    "id": "jeremy-b-jones",
+    "name": "Jeremy B. Jones",
+    "orcid": "0000-0003-3540-1392",
+    "openalex_ids": [
+      "A5035122464"
+    ],
+    "role": "co-author",
+    "products": [
+      "https://www.hydroshare.org/resource/524c96dcfcad4f2a9148405d2b89190a/",
+      "10.1002/lol2.10372",
+      "10.1029/2022gb007678",
+      "10.1029/2024JG008141",
+      "10.1029/2023WR034484"
+    ],
+    "sources": [
+      "openalex",
+      "hydroshare"
+    ],
+    "date_added": "2026-11-30"
+  },
+  {
     "id": "jinjun-kan",
     "name": "Jinjun Kan",
     "orcid": "0000-0001-5331-380X",
@@ -6827,7 +6846,6 @@
     "products": [
       "10.3389/fmicb.2016.02083",
       "https://www.hydroshare.org/resource/98f23778fae94283a179f1ab242fed96/",
-      "https://www.hydroshare.org/resource/c2f67c84dfe14b6d92cf3455ad767f19/",
       "10.5194/soil-1-313-2015",
       "10.1525/elementa.287",
       "10.5194/bg-13-3319-2016",
@@ -7785,6 +7803,7 @@
       "10.1007/s10533-013-9916-3",
       "https://www.hydroshare.org/resource/deb21d8a58e74502859a1fa1a10e89ed/",
       "https://www.hydroshare.org/resource/5a338710aa6549ddba3d008163e977ee/",
+      "https://www.hydroshare.org/resource/524c96dcfcad4f2a9148405d2b89190a/",
       "https://www.hydroshare.org/resource/59ec9745d51646eb8efda5e4a6b08d5f/",
       "https://www.hydroshare.org/resource/af01319d759e4251b0dd78a718d581f6/",
       "https://www.hydroshare.org/resource/0952e6e9a70e4c42b846870dcf8147e3/",
@@ -8618,6 +8637,7 @@
       "10.1016/j.scitotenv.2020.140635",
       "10.1016/j.agrformet.2017.04.010",
       "https://www.hydroshare.org/resource/d346b889cf764d508940f6f14943e39c/",
+      "https://www.hydroshare.org/resource/717902cd669342dface45d9761490c26/",
       "10.1002/2013WR014413",
       "10.1371/journal.pone.0180987",
       "10.1016/j.apgeochem.2015.03.008",
@@ -9340,6 +9360,7 @@
     "products": [
       "10.1016/j.atmosenv.2019.116907",
       "https://www.hydroshare.org/resource/c00a9d3c593c4a4aae67eb6bd7e4b049/",
+      "https://www.hydroshare.org/resource/c94a53ec169940cf948e1111c8fe1762/",
       "https://www.hydroshare.org/resource/c646475a6c224f5d838f450ba0947f01/",
       "10.1016/j.geoderma.2015.03.002",
       "10.1130/G45124.1",
@@ -9931,6 +9952,7 @@
       "A5077072418",
       "A5104088353",
       "A5111954419",
+      "A5108662547",
       "A5057773873"
     ],
     "role": "pi",
@@ -9975,6 +9997,7 @@
       "10.1016/b978-0-444-63998-1.00019-7",
       "10.1016/b978-0-444-63998-1.00004-5",
       "10.1177/2053019615587056",
+      "10.2113/gselements.3.5.327",
       "10.1130/G33449.1",
       "10.1371/journal.pone.0220176",
       "10.3389/feart.2019.00036",
@@ -10026,7 +10049,9 @@
       "10.1002/esp.70132",
       "10.1029/2025jf008346",
       "10.1130/B35724.1",
-      "10.1007/978-3-031-69076-1_2"
+      "10.1007/s10533-024-01177-5",
+      "10.1007/978-3-031-69076-1_2",
+      "10.1016/j.earscirev.2021.103873"
     ],
     "sources": [
       "nsf",
@@ -10574,7 +10599,6 @@
       "https://www.hydroshare.org/resource/517d98d852fd430b82b9879714d93f48/",
       "https://www.hydroshare.org/resource/940903bdae5f4a7eb21e37708f2e8eb5/",
       "https://www.hydroshare.org/resource/5e40c198c2a447a3ae7bbae424b408ea/",
-      "https://www.hydroshare.org/resource/ae0c50a9a9894d4eb6484e0b67a26648/",
       "https://www.hydroshare.org/resource/f438da675f6941f2a784c220142aaaef/",
       "https://www.hydroshare.org/resource/4335ed769cb54172a9539ce698d64654/",
       "https://www.hydroshare.org/resource/f7d5bc8a903a4b4aa01cc1db7cc2f40c/",

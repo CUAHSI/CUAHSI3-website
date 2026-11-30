@@ -169,37 +169,44 @@ for (const list of authorsOf.values()) for (const a of list) if (a.oa) {
 }
 const anchor = new Map()   // 'orcid:..' or 'alias:..' -> a node, so everything sharing it is joined
 const link = (node, k) => { if (!k) return; if (anchor.has(k)) union(anchor.get(k), node); else anchor.set(k, node) }
-const check = { generated: today, pis_unmatched: [], pis_by_initial: [], joined_by_initial: [], not_joined_several_fit: [], several_orcids: [], name_only: [], possibly_same: [] }
-// Full key -> [{ node, names }]. A name joins an entry only when it fits every name already on it, and only when exactly one entry fits:
-// "Mark Seyfried" fits both "Mark S." and "Mark A." Seyfried, so it joins neither (and is listed), and the order the names come in
-// cannot join those two through it.
+const check = { generated: today, pis_unmatched: [], pis_by_initial: [], joined_by_initial: [], not_joined_several_fit: [], not_joined_common_surname: [], several_orcids: [], name_only: [], possibly_same: [] }
+// Full key -> [{ node, name }]. A name joins a person only when it fits every name already filed under that person's key, and only when
+// exactly one person fits (entries are grouped by person, so one person's variants count once). "Mark Seyfried" fits both "Mark S." and
+// "Mark A." Seyfried, so it joins neither and is listed. OpenAlex names with a middle initial are filed before bare ones, so a bare name
+// meets every middle-initial form of its key and the order of products cannot decide which person it joins.
 const fullAnchors = new Map()
-const fitting = name => { const k = fullKey(name); return k ? (fullAnchors.get(k) || []).filter(e => e.names.every(n => compatible(n, name))) : [] }
+const fitting = name => { const k = fullKey(name); if (!k) return []
+  const byRoot = new Map()
+  for (const e of fullAnchors.get(k) || []) { const r = find(e.node); (byRoot.get(r) || byRoot.set(r, []).get(r)).push(e.name) }
+  return [...byRoot].filter(([, ns]) => ns.every(n => compatible(n, name))).map(([r]) => r) }
 const linkFull = (node, name) => { const k = fullKey(name); if (!k) return
-  const hits = fitting(name)
-  if (hits.length === 1) { union(hits[0].node, node); hits[0].names.push(name); return }
-  if (hits.length > 1) check.not_joined_several_fit.push(name)
-  ;(fullAnchors.get(k) || fullAnchors.set(k, []).get(k)).push({ node, names: [name] }) }
-const findFull = name => { const hits = fitting(name); return hits.length === 1 ? find(hits[0].node) : null }
-for (const [id, o] of oaInfo) {
+  const roots = fitting(name)
+  if (roots.length > 1) { if (!check.not_joined_several_fit.includes(name)) check.not_joined_several_fit.push(name); return }
+  if (roots.length === 1) union(roots[0], node)
+  ;(fullAnchors.get(k) || fullAnchors.set(k, []).get(k)).push({ node, name }) }
+const findFull = name => { const roots = fitting(name); return roots.length === 1 ? find(roots[0]) : null }
+const hasMiddle = o => [...o.names.keys()].some(n => parts(n).middle)
+for (const [id, o] of [...oaInfo].sort((a, b) => hasMiddle(b[1]) - hasMiddle(a[1]))) {
   for (const orcid of o.orcids.keys()) link(`oa:${id}`, `orcid:${orcid}`)
   if ([...o.orcids.keys()].some(x => DISTINCT_ORCIDS.has(x))) continue
   for (const name of o.names.keys()) { link(`oa:${id}`, aliasKey(name)); linkFull(`oa:${id}`, name) }
 }
-// Surname and initial -> the OpenAlex ids under that form, with their names. `byInitial(name, full)` gives the one root compatible with
-// the name, or null when there is none or more than one; `full` limits it to roots that have a full first name.
+// Surname and initial -> the OpenAlex ids under that form, with their names. `byInitial(name, full)` gives the one person (root) every one
+// of whose names the given name fits, or null when there is none or more than one; `full` limits it to people with a full first name.
 const initials = new Map()
 for (const [id, o] of oaInfo) for (const name of o.names.keys()) { const k = initialKey(name); if (k) (initials.get(k) || initials.set(k, []).get(k)).push({ id, name }) }
-// Surnames that three or more full-named OpenAlex people share (Li, Wang, Smith): an initials-only name there could be anyone, so it
-// joins no one.
-const fullNamed = new Map()
-for (const o of oaInfo.values()) for (const n of o.names.keys()) if (fullKey(n)) (fullNamed.get(parts(n).last) || fullNamed.set(parts(n).last, new Set()).get(parts(n).last)).add(fullKey(n))
-const crowded = name => !fullKey(name) && (fullNamed.get(parts(name).last)?.size || 0) >= 3
-const byInitial = (name, full) => {   // a root fits when the name fits every OpenAlex name under it
-  if (crowded(name)) return null
+// An initials-only name gives little to go on. With a middle initial ("D. D. Richter") it must meet a name with the same middle initial;
+// with none ("J. Li") it joins no one when three or more full-named OpenAlex people (roots, so one person's variants count once) share the
+// surname. Names stopped that way are listed.
+const fullNamedRoots = new Map()
+for (const [id, o] of oaInfo) for (const n of o.names.keys()) if (fullKey(n)) (fullNamedRoots.get(parts(n).last) || fullNamedRoots.set(parts(n).last, new Set()).get(parts(n).last)).add(find(`oa:${id}`))
+const byInitial = (name, full) => {
+  const bare = !fullKey(name), mid = parts(name).middle
+  if (bare && !mid && (fullNamedRoots.get(parts(name).last)?.size || 0) >= 3) { if (!check.not_joined_common_surname.includes(name)) check.not_joined_common_surname.push(name); return null }
   const byRoot = new Map()
   for (const e of initials.get(initialKey(name)) || []) { const r = find(`oa:${e.id}`); (byRoot.get(r) || byRoot.set(r, []).get(r)).push(e.name) }
-  const roots = [...byRoot].filter(([, ns]) => ns.every(n => compatible(n, name)) && (!full || ns.some(n => fullKey(n)))).map(([r]) => r)
+  const roots = [...byRoot].filter(([, ns]) => ns.every(n => compatible(n, name)) && (!full || ns.some(n => fullKey(n)))
+    && (!bare || !mid || ns.some(n => n !== name && parts(n).middle === mid))).map(([r]) => r)
   return roots.length === 1 ? roots[0] : null
 }
 // An id known only by initials and with no ORCID joins the one full-named person it fits, if there is one.
@@ -210,15 +217,17 @@ const resolve = a => {   // an author occurrence -> a node
   if (a.oa) return find(`oa:${a.oa}`)
   if (aliasKey(a.name) && anchor.has(aliasKey(a.name))) return find(anchor.get(aliasKey(a.name)))
   if (a.orcid && anchor.has(`orcid:${a.orcid}`)) return find(anchor.get(`orcid:${a.orcid}`))
-  const f = findFull(a.name); if (f) return f
+  const several = fitting(a.name).length > 1
+  const f = !several && findFull(a.name); if (f) return f
   // the one OpenAlex person this name fits, even one OpenAlex knows only by initials ("A. K. Aufdenkampe"); the full name is then
-  // registered on that person, so a later form of it (an NSF PI name) finds them
-  const r = byInitial(a.name, false)
+  // registered on that person, so a later form of it (an NSF PI name) finds them. Not tried for a name that fits several people.
+  const r = !several && byInitial(a.name, false)
   if (r) { if (!check.joined_by_initial.some(j => j.name === a.name)) check.joined_by_initial.push({ name: a.name, from: a.from, joined: [...oaInfo.get(r.slice(3))?.names.keys() ?? []][0] ?? r }); linkFull(r, a.name); return find(r) }
   const own = add(`name:${fullKey(a.name) || initialKey(a.name) || slugify(a.name)}${a.orcid ? `#${a.orcid}` : ''}`)
   if (a.orcid) link(own, `orcid:${a.orcid}`)
   link(own, aliasKey(a.name))
-  linkFull(own, a.name)
+  if (several) check.not_joined_several_fit.includes(a.name) || check.not_joined_several_fit.push(a.name)
+  else linkFull(own, a.name)
   return find(own)
 }
 
