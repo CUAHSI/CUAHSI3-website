@@ -172,8 +172,9 @@ const link = (node, k) => { if (!k) return; if (anchor.has(k)) union(anchor.get(
 const check = { generated: today, pis_unmatched: [], pis_by_initial: [], joined_by_initial: [], not_joined_several_fit: [], not_joined_common_surname: [], several_orcids: [], name_only: [], possibly_same: [] }
 // Full key -> [{ node, name }]. A name joins a person only when it fits every name already filed under that person's key, and only when
 // exactly one person fits (entries are grouped by person, so one person's variants count once). "Mark Seyfried" fits both "Mark S." and
-// "Mark A." Seyfried, so it joins neither and is listed. OpenAlex names with a middle initial are filed before bare ones, so a bare name
-// meets every middle-initial form of its key and the order of products cannot decide which person it joins.
+// "Mark A." Seyfried, so it joins neither and is listed. In the OpenAlex pass, ids with a middle-initial name are filed before the
+// others, so a bare OpenAlex name meets every OpenAlex middle-initial form of its key. HydroShare and NSF names are filed one at a time in
+// product order: a bare one met before a later middle-initial form can still join the one person it fits at that moment.
 const fullAnchors = new Map()
 const fitting = name => { const k = fullKey(name); if (!k) return []
   const byRoot = new Map()
