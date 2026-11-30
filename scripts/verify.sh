@@ -119,6 +119,20 @@ out=$(grep -rnE --include='*.vue' --include='*.ts' "location\.search\b|location\
 out=$(grep -rnE --include='*.vue' --include='*.ts' "new Date\([^()]*\.(start|end)\)\.(toLocale|getUTC|toISOString)" "${CODE_DIRS[@]}" composables 2>/dev/null)
 [ -n "$out" ] && { fail "an event's day printed from new Date(start); use eventDay(start) (footgun 16, .claude/rules/site-code.md):"; echo "$out" | sed 's/^/      /'; } || ok "event days printed with eventDay()"
 
+# 8f. A content file picked by its extension (footgun 17): findOne() on a query whose only filter is _extension returns the first file
+#     of that kind under the folder, sorted by name, so a second file there silently replaces the one the page wanted. Fails a
+#     queryContent('<folder>').where({ _extension: '<ext>' }).findOne( on one line when more than one <ext> file sits under
+#     content/<folder>* (the prefix match of footgun 1 included). Query such a file by its _path. A folder with one file passes.
+out=""
+while IFS= read -r line; do
+  [ -z "$line" ] && continue
+  folder=$(printf '%s' "$line" | sed -E "s/.*queryContent\('([^']+)'\).*/\1/")
+  ext=$(printf '%s' "$line" | sed -E "s/.*_extension: *'([a-z]+)'.*/\1/")
+  n=$(find content -path "content/${folder}*" -name "*.${ext}" 2>/dev/null | wc -l | tr -d ' ')
+  [ "$n" -gt 1 ] && out="${out}${line} (${n} .${ext} files under content/${folder}*)"$'\n'
+done < <(grep -rnE --include='*.vue' --include='*.ts' "queryContent\('[^']+'\)\.where\(\{ *_extension: *'[a-z]+' *\}\)\.findOne\(" "${CODE_DIRS[@]}" composables 2>/dev/null)
+[ -n "$out" ] && { fail "a content file picked by its extension alone in a folder with several; query it by _path (footgun 17, .claude/rules/site-code.md):"; printf '%s' "$out" | sed 's/^/      /'; } || ok "no content file picked by its extension alone"
+
 # 9-11. Git state
 if git rev-parse --git-dir >/dev/null 2>&1; then
   branch=$(git branch --show-current)

@@ -15,7 +15,7 @@ type Row = { title: string; type: string; doi?: string; url?: string; repository
 type Award = { id: string; text: string }
 
 const { data: file } = await useAsyncData('cz-highlights', () =>
-  queryContent('critical-zone').where({ _extension: 'json' }).findOne().catch(() => null),
+  queryContent('critical-zone').where({ _path: '/critical-zone/products' }).findOne().catch(() => null),
   {
     transform: (f: any) => {
       const all: any[] = f?._path === '/critical-zone/products' && Array.isArray(f?.body) ? f.body : []

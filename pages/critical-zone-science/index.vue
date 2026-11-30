@@ -7,7 +7,7 @@ useHead({
 // The numbers in the band come from content/critical-zone/products.json (a bare array, so Nuxt Content wraps it in `body`; footgun 7).
 // `transform` keeps only the counts in the page payload: the file itself is large and the page does not show its rows.
 const { data: stats } = await useAsyncData('cz-front-stats', () =>
-  queryContent('critical-zone').where({ _extension: 'json' }).findOne().catch(() => null),
+  queryContent('critical-zone').where({ _path: '/critical-zone/products' }).findOne().catch(() => null),
   {
     transform: (file: any) => {
       const rows: any[] = file?._path === '/critical-zone/products' && Array.isArray(file?.body) ? file.body : []

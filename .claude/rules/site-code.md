@@ -96,6 +96,10 @@ what is unverified) in `docs/footguns.md`. Check the changed files against every
     `eventDay(start)` (`composables/useEventDay.ts`); keep `new Date(start)` for upcoming-or-past comparisons. `verify.sh` fails
     `new Date(x.start)` or `new Date(x.end)` followed directly by `.toLocale…`, `.getUTC…` or `.toISOString`; it does not see a
     helper that takes the date as an argument.
+17. **A second file in a content folder empties a page that picked its file by extension.** `queryContent('x').where({ _extension: 'json' }).findOne()`
+    returns the first JSON file under `content/x*`, sorted by name; with a `_path` guard after it, the page gets nothing and shows empty
+    lists, and the build and the smoke test pass. Query the file by its `_path` (`where({ _path: '/x/file' })`). `verify.sh` (check 8f)
+    fails the one-line form when more than one file of that extension sits under `content/<folder>*`.
 
 ## Layout: never put `grid-template-columns` in a `style` attribute
 

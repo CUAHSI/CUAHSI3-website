@@ -148,6 +148,8 @@ const refs = {            // collected for the cross-reference section
   productsNoWhere: [],    // products with no `repository`, so the Where column has nothing to name
   highlightRanks: [],     // { label, kind, highlight, rank }: every product that is highlighted or carries highlight_rank
   productLinks: [],       // { file, doi, url, in_list }: an entry of a product's `related`
+  czPeopleProducts: [],   // { file, value }: a product a person in content/critical-zone/people.json is listed on
+  czPeopleOpenalex: new Map(), // OpenAlex author id -> labels of the people in content/critical-zone/people.json who carry it
   awardsUndecided: [],    // published research files with no `awards` key at all
   awardIds: [],           // ids in content/awards/awards.json
   imageUses: [],          // { file, src }: a research story's image.src
@@ -220,7 +222,7 @@ for (const c of selected) {
     }
     arr.forEach((entry, i) => {
       r.total++
-      const label = `${c.file}[${i}]${typeof entry?.slug === 'string' ? ` (${entry.slug})` : typeof entry?.last_name === 'string' ? ` (${entry.first_name} ${entry.last_name})` : ''}`
+      const label = `${c.file}[${i}]${typeof entry?.slug === 'string' ? ` (${entry.slug})` : typeof entry?.last_name === 'string' ? ` (${entry.first_name} ${entry.last_name})` : c.name === 'critical-zone/people.json' && typeof entry?.id === 'string' ? ` (${entry.id})` : ''}`
       const parsed = c.schema.safeParse(entry)
       if (c.name === 'awards' && typeof entry?.id === 'string') refs.awardIds.push(entry.id)
       if (c.name === 'critical-zone/products.json' && Array.isArray(entry?.awards)) for (const v of entry.awards) refs.awardUses.push({ file: label, value: v })
@@ -231,6 +233,11 @@ for (const c of selected) {
         if (typeof entry?.url === 'string') refs.productKeys.add(`url:${entry.url}`)
         if (!(typeof entry?.repository === 'string' && entry.repository.trim()) && !(typeof entry?.url === 'string' && entry.url.includes('hydroshare.org'))) refs.productsNoWhere.push(label)
         if (Array.isArray(entry?.related)) for (const l of entry.related) refs.productLinks.push({ file: label, doi: typeof l?.doi === 'string' ? l.doi : undefined, url: typeof l?.url === 'string' ? l.url : undefined, in_list: l?.in_list, ownDoi: entry.doi, ownUrl: entry.url })
+      }
+      if (c.name === 'critical-zone/people.json') {
+        if (Array.isArray(entry?.awards)) for (const v of entry.awards) refs.awardUses.push({ file: label, value: v })
+        if (Array.isArray(entry?.products)) for (const v of entry.products) refs.czPeopleProducts.push({ file: label, value: v })
+        if (Array.isArray(entry?.openalex_ids)) for (const v of entry.openalex_ids) (refs.czPeopleOpenalex.get(v) ?? refs.czPeopleOpenalex.set(v, []).get(v)).push(label)
       }
       if (c.name === 'members/institutions.json' && typeof entry?.name === 'string') refs.memberNames.push(entry.name)
       if (c.name === 'members/reps.json' && typeof entry?.institution === 'string') refs.memberUses.push({ file: c.file, where: `${c.file}[${i}]`, value: entry.institution })
@@ -344,16 +351,16 @@ if (refs.memberUses.length) {
 
 // awards: every id a research story lists must be in the registry. Needs research; needs the registry too, which a run
 // limited to one collection may not have read (then this is skipped and said so, not failed).
-if (selected.some(c => c.name === 'research' || c.name === 'critical-zone/products.json')) {
+if (selected.some(c => c.name === 'research' || c.name === 'critical-zone/products.json' || c.name === 'critical-zone/people.json')) {
   const registryRead = selected.some(c => c.name === 'awards')
   const known = new Set(refs.awardIds)
   const bad = new Map()
   for (const u of refs.awardUses) if (!known.has(u.value)) bad.set(u.value, [...(bad.get(u.value) ?? []), u.file])
   if (!registryRead && only.length && refs.awardUses.length) {
-    skippedXref.push('research and product awards ids vs content/awards/awards.json: the registry was not read in this partial run')
+    skippedXref.push('research, product and Critical Zone people awards ids vs content/awards/awards.json: the registry was not read in this partial run')
   } else {
     xref.push({
-      title: 'Every research and product awards id is in content/awards/awards.json',
+      title: 'Every research, product and Critical Zone people awards id is in content/awards/awards.json',
       checked: `${refs.awardUses.length} references in ${new Set(refs.awardUses.map(u => u.file)).size} files, ${new Set(refs.awardUses.map(u => u.value)).size} distinct ids, against ${known.size} registry entries${registryRead ? '' : ' (content/awards/awards.json does not exist yet)'}`,
       problems: [...bad].map(([v, files]) => `"${v}" is not an id in content/awards/awards.json${registryRead ? '' : ' (the file does not exist yet)'}; used in ${files.join(', ')}`),
     })
@@ -361,6 +368,30 @@ if (selected.some(c => c.name === 'research' || c.name === 'critical-zone/produc
   const used = new Set(refs.awardUses.map(u => u.value))
   if (selected.some(c => c.name === 'research')) info.push({ title: 'awards: published research stories with no awards key (not yet decided; [] means checked, none): informational', checked: `${refs.awardsUndecided.length} files`, items: refs.awardsUndecided.length ? [`${refs.awardsUndecided.length} files, for example ${refs.awardsUndecided.slice(0, 3).map(f => path.basename(f)).join(', ')}`] : [] })
   if (registryRead && selected.some(c => c.name === 'research')) info.push({ title: 'awards: registry entries no story uses: informational', checked: `${known.size} entries`, items: [...known].filter(id => !used.has(id)) })
+}
+
+// people: one OpenAlex author id belongs to one person (two entries sharing one is the plainest sign of a person split in two).
+if (selected.some(c => c.name === 'critical-zone/people.json')) {
+  xref.push({
+    title: 'No OpenAlex author id is on two people in content/critical-zone/people.json',
+    checked: `${refs.czPeopleOpenalex.size} OpenAlex ids`,
+    problems: [...refs.czPeopleOpenalex].filter(([, ls]) => ls.length > 1).map(([v, ls]) => `${v} is on ${ls.join(' and ')}`),
+  })
+}
+
+// people: every product a person in content/critical-zone/people.json is listed on is in the products list (a bare DOI, compared without
+// case, or a url exactly as written). Needs the products list, which a partial run may not have read.
+if (refs.czPeopleProducts.length) {
+  if (!selected.some(c => c.name === 'critical-zone/products.json')) {
+    skippedXref.push('critical-zone people products vs content/critical-zone/products.json: the products list was not read in this partial run')
+  } else {
+    const has = v => refs.productKeys.has(`doi:${v.toLowerCase()}`) || refs.productKeys.has(`url:${v}`)
+    xref.push({
+      title: 'Every product a person in content/critical-zone/people.json is listed on is in content/critical-zone/products.json',
+      checked: `${refs.czPeopleProducts.length} references in ${new Set(refs.czPeopleProducts.map(u => u.file)).size} people, against ${refs.productKeys.size} product keys`,
+      problems: refs.czPeopleProducts.filter(u => !has(u.value)).map(u => `${u.file}: "${u.value}" is not a DOI or url in the products list`),
+    })
+  }
 }
 
 // products: every `related` link points to a product in the list, or says `in_list: false`; and says so only when it is not in the list.
