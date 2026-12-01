@@ -33,6 +33,34 @@ const people = JSON.parse(fs.readFileSync('content/critical-zone/people.json', '
 const products = JSON.parse(fs.readFileSync('content/critical-zone/products.json', 'utf8'))
 const sitesOf = new Map(products.map(p => [(p.doi || p.url).toLowerCase(), p.sites || []]))
 
+// ---- who belongs to which observatory or cluster (the diagram's toggles; Jordan, 1 December 2026) ------------------------
+// A PI or co-PI belongs to the observatory or cluster their award's title names: an observatory by name, a CZNet cluster or the Hub by
+// the phrases in composables/useCzLabels.ts (CZ_CLUSTER_TITLES, read from that file so the two lists cannot drift). An award for the
+// whole network (the National Office, data management, the international network, SAVI) names none. Anyone else, and a PI whose awards
+// name none, belongs to each observatory or cluster that at least AFFIL_MIN of their listed products are tagged with ('national' aside).
+const AFFIL_MIN = 2
+const OBSERVATORY_TITLES = [
+  ['boulder', /Boulder Creek/], ['calhoun', /Calhoun/], ['catalina-jemez', /Catalina|Jemez|Water, Energy and Carbon in the Critical Zone|Energy, Water and Carbon in the Critical Zone/],
+  ['christina', /Christina|carbon and mineral fluxes/], ['eel', /Eel River/], ['iml', /Intensively Managed Landscapes \(IML-CZO\)|IML-CZO/],
+  ['luquillo', /Luquillo/], ['reynolds', /Reynolds Creek/], ['shale-hills', /Shale Hills|Shale-Hills/], ['sierra', /Southern Sierra|Sierra Nevada/],
+]
+const labelsTs = fs.readFileSync('composables/useCzLabels.ts', 'utf8')
+const titlesBlock = labelsTs.slice(labelsTs.indexOf('const CZ_CLUSTER_TITLES'), labelsTs.indexOf(']\n', labelsTs.indexOf('const CZ_CLUSTER_TITLES')) + 1)
+const clusterTitles = [...titlesBlock.matchAll(/\['([a-z0-9-]+)', '([^']+)'\]/g)].map(m => [m[1], m[2]])
+const CLUSTERS = ['hub', 'bedrock', 'bigdata', 'cinet', 'coastal', 'drylands', 'dust2', 'dynamic-water', 'geomicrobiology', 'urban']
+if (clusterTitles.map(([k]) => k).sort().join() !== [...CLUSTERS].sort().join())   // stop rather than place people wrongly if that list changes shape
+  throw new Error(`CZ_CLUSTER_TITLES in composables/useCzLabels.ts did not read as the Hub and nine clusters: ${clusterTitles.map(([k]) => k).join(', ')}`)
+const awardText = new Map(JSON.parse(fs.readFileSync('content/awards/awards.json', 'utf8')).map(a => [a.id, a.text]))
+const awardSite = id => { const t = awardText.get(id) || ''
+  return clusterTitles.find(([, pat]) => t.includes(pat))?.[0] ?? OBSERVATORY_TITLES.find(([, re]) => re.test(t))?.[0] ?? null }
+const affiliation = p => {
+  const fromAwards = [...new Set((p.awards || []).map(awardSite).filter(Boolean))]
+  if (fromAwards.length) return fromAwards.sort()
+  const count = new Map()
+  for (const k of p.products || []) for (const s of sitesOf.get(k.toLowerCase()) || []) if (s !== 'national') count.set(s, (count.get(s) || 0) + 1)
+  return [...count].filter(([, n]) => n >= AFFIL_MIN).map(([s]) => s).sort()
+}
+
 // ---- the network ---------------------------------------------------------------------------------------------------------
 const onProduct = new Map()
 people.forEach((p, i) => (p.products || []).forEach(k => { const key = k.toLowerCase(); (onProduct.get(key) || onProduct.set(key, []).get(key)).push(i) }))
@@ -208,7 +236,7 @@ const out = {
   generated: new Date().toISOString().slice(0, 10),
   rule: { max_people_on_product: MAX_ON_PRODUCT, min_group: MIN_GROUP, name_share: SHARE, named_at_full_view: NAMED },
   width: W, height: H,
-  nodes: kept.map((p, i) => ({ id: people[p].id, name: people[p].name, role: people[p].role, x: Math.round(pos[i][0] * 10) / 10, y: Math.round(pos[i][1] * 10) / 10, group: groupOf.has(i) ? groupOf.get(i) : null, named: named.has(i), strength: strength[i] })),
+  nodes: kept.map((p, i) => ({ id: people[p].id, name: people[p].name, role: people[p].role, x: Math.round(pos[i][0] * 10) / 10, y: Math.round(pos[i][1] * 10) / 10, group: groupOf.has(i) ? groupOf.get(i) : null, named: named.has(i), strength: strength[i], sites: affiliation(people[p]) })),
   edges,
   groups: groups.map(g => ({ sites: g.sites, share: g.share, size: g.size, viewBox: g.viewBox })),
 }

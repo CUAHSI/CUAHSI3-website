@@ -6,9 +6,12 @@
 // or another double-click, goes back to the whole network. Names are placed by composables/useNetworkLabels.ts so none overlaps another
 // (widths measured with the loaded font; the built page uses an estimate until then):
 // at the whole view the most connected people, in a group every member who has room.
+// Above it, a button for each observatory, the Hub and each CZNet cluster highlights the people who belong to it (Abner Bogan's suggestion
+// on CUAHSI/CUAHSI3-website#98, taken up by Jordan on 1 December 2026); several can be on at once, and the lines among the highlighted
+// people are drawn strong, so collaboration across clusters shows. Who belongs where is worked out by scripts/cz_network.mjs (`sites`).
 import layout from '~/assets/cz_network_layout.json'
 
-type Node = { id: string; name: string; role: string; x: number; y: number; group: number | null; named: boolean; strength: number }
+type Node = { id: string; name: string; role: string; x: number; y: number; group: number | null; named: boolean; strength: number; sites: string[] }
 type Group = { sites: string[]; share: number; size: number; viewBox: number[] }
 const nodes = layout.nodes as Node[]
 const groups = layout.groups as Group[]
@@ -29,6 +32,20 @@ const paths = (() => {
   return [...buckets].map(([key, d]) => ({ key, inside: key.startsWith('in'), width: Number(key.slice(-1)), d: d.join('') }))
 })()
 
+// The highlight buttons: observatories, then the Hub and the clusters, in the order of CZ_SITE_NAMES, with how many people each covers.
+const siteButtons = Object.keys(CZ_SITE_NAMES).filter(s => s !== 'national')
+  .map(s => ({ site: s, name: CZ_SITE_NAMES[s], count: nodes.filter(n => n.sites.includes(s)).length })).filter(b => b.count > 0)
+const selected = ref<string[]>([])
+const toggle = (s: string) => { selected.value = selected.value.includes(s) ? selected.value.filter(x => x !== s) : [...selected.value, s] }
+const isOn = (n: Node) => !selected.value.length || n.sites.some(s => selected.value.includes(s))
+// the lines among the highlighted people, drawn strong over the rest
+const highlight = computed(() => {
+  if (!selected.value.length) return { d: '', count: 0 }
+  const on = nodes.map(isOn), parts: string[] = []
+  for (const [a, b] of edges) if (on[a] && on[b]) parts.push(`M${nodes[a].x} ${nodes[a].y}L${nodes[b].x} ${nodes[b].y}`)
+  return { d: parts.join(''), count: parts.length }
+})
+
 // The view, as an SVG viewBox. `current` is the group shown, or null for the whole network.
 const view = ref<[number, number, number, number]>([...FULL])
 const current = ref<number | null>(null)
@@ -45,16 +62,28 @@ const measureText = ref<((text: string) => number) | null>(null)
 const labels = computed(() => {
   if (animating.value) return []
   const g = current.value
-  const wants = (g === null ? nodes.map((n, i) => [n, i] as const).filter(([n]) => n.named) : nodes.map((n, i) => [n, i] as const).filter(([n]) => n.group === g))
-    .sort((a, b) => b[0].strength - a[0].strength)
+  // with a highlight on, the most connected highlighted people are named at the whole view, and only highlighted members in a group
+  const all = nodes.map((n, i) => [n, i] as const)
+  const pool = g === null
+    ? (selected.value.length ? all.filter(([n]) => isOn(n)).sort((a, b) => b[0].strength - a[0].strength).slice(0, 30) : all.filter(([n]) => n.named))
+    : all.filter(([n]) => n.group === g && isOn(n))
+  const wants = pool.sort((a, b) => b[0].strength - a[0].strength)
     .map(([n, i]) => ({ i, text: n.name }))
   const u = unit.value, m = measureText.value
   return placeLabels(wants, nodes.map(n => ({ x: n.x, y: n.y, r: dotRadius(n) })), 12 * u, view.value, m ? (t => m(t) * u) : undefined, 1.5 * u)
 })
 
-const caption = computed(() => current.value === null
-  ? `The whole network: ${nf(nodes.length)} people and ${nf(edges.length)} co-authorship lines.`
-  : `${groupName(groups[current.value])}: ${groups[current.value].size} people. Escape returns to the whole network; the arrow keys move to the next group.`)
+// What the caption announces (aria-live): where the view is, and what is highlighted, counted across the whole network. The keyboard
+// help is a separate, silent line, so it is not read out again on every change.
+const caption = computed(() => {
+  const where = current.value === null
+    ? `The whole network: ${nf(nodes.length)} people and ${nf(edges.length)} co-authorship lines.`
+    : `Zoomed to ${groupName(groups[current.value])}: ${groups[current.value].size} people.`
+  if (!selected.value.length) return where
+  const names = siteButtons.filter(b => selected.value.includes(b.site)).map(b => b.name)
+  const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]
+  return `${where} Highlighted across the whole network: ${list}, ${nf(nodes.filter(isOn).length)} people with ${nf(highlight.value.count)} lines among them.`
+})
 
 let frame = 0
 let finish: ReturnType<typeof setTimeout> | undefined
@@ -122,6 +151,23 @@ onBeforeUnmount(() => { resize?.disconnect(); cancelAnimationFrame(frame); clear
 
 <template>
   <figure class="m-0">
+    <div class="mb-[14px]" role="group" aria-label="Highlight the people of an observatory or cluster">
+      <p class="font-['Hanken_Grotesk'] text-[14px] leading-[1.55] text-muted m-[0_0_8px]">Highlight the people of an observatory or cluster (choose several to see how they worked together):</p>
+      <ul class="list-none p-0 m-0 flex flex-wrap gap-[6px]">
+        <li v-for="b in siteButtons" :key="b.site">
+          <button type="button" :aria-pressed="selected.includes(b.site)" :aria-label="`${b.name}, ${b.count} people`" @click="toggle(b.site)"
+            :class="selected.includes(b.site) ? 'bg-water text-white' : 'bg-[rgba(31,111,178,.09)] text-navy'"
+            class="font-['Hanken_Grotesk'] text-[13px] leading-[normal] rounded-[999px] p-[5px_12px] border-0 cursor-pointer">{{ b.name }} <span class="opacity-70">{{ b.count }}</span></button>
+        </li>
+        <li>
+          <!-- always present, and marked unavailable (aria-disabled, not disabled) when nothing is highlighted: a disabled button loses
+               keyboard focus, so pressing it would drop the reader's place -->
+          <button type="button" :aria-disabled="!selected.length" @click="selected = []"
+            :class="selected.length ? 'cursor-pointer' : 'opacity-40 cursor-default'"
+            class="font-['Hanken_Grotesk'] text-[13px] leading-[normal] rounded-[999px] p-[5px_12px] border border-[rgba(15,33,43,.2)] bg-white text-navy">Show everyone</button>
+        </li>
+      </ul>
+    </div>
     <div tabindex="0" role="application" aria-roledescription="network diagram"
       :aria-label="`Co-authorship network of ${nodes.length} Critical Zone researchers. Press Enter to zoom to a group, the arrow keys to move between groups, Escape to return.`"
       class="rounded-[10px] border border-[rgba(15,33,43,.1)] bg-white overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-water"
@@ -130,9 +176,10 @@ onBeforeUnmount(() => { resize?.disconnect(); cancelAnimationFrame(frame); clear
         @dblclick="onDblClick" @pointerup="onPointerUp">
         <rect :x="view[0]" :y="view[1]" :width="view[2]" :height="view[3]" fill="#fff" />
         <path v-for="p in paths" :key="p.key" :d="p.d" fill="none" vector-effect="non-scaling-stroke"
-          :stroke="p.inside ? '#1F6FB2' : '#7FC0EE'" :stroke-opacity="p.inside ? 0.28 : 0.08" :stroke-width="0.5 + 0.6 * p.width" />
+          :stroke="p.inside ? '#1F6FB2' : '#7FC0EE'" :stroke-opacity="(p.inside ? 0.28 : 0.08) * (selected.length ? 0.35 : 1)" :stroke-width="0.5 + 0.6 * p.width" />
+        <path v-if="highlight.d" :d="highlight.d" fill="none" vector-effect="non-scaling-stroke" stroke="#1F6FB2" stroke-opacity="0.45" stroke-width="1.1" />
         <circle v-for="n in nodes" :key="n.id" :cx="n.x" :cy="n.y" :r="dotRadius(n)" :fill="colour(n)"
-          :fill-opacity="current === null || n.group === current ? 1 : 0.35" />
+          :fill-opacity="(current === null || n.group === current ? 1 : 0.35) * (isOn(n) ? 1 : 0.15)" />
         <text v-for="l in labels" :key="`${current}-${l.i}`" :x="l.x" :y="l.y" :text-anchor="l.anchor" :font-size="12 * unit"
           font-family="Hanken Grotesk, sans-serif" font-weight="600" fill="#15212B" :stroke="'#fff'" :stroke-width="3 * unit"
           paint-order="stroke">{{ l.text }}</text>
@@ -140,6 +187,7 @@ onBeforeUnmount(() => { resize?.disconnect(); cancelAnimationFrame(frame); clear
     </div>
     <figcaption class="mt-[12px] font-['Hanken_Grotesk'] text-[14px] leading-[1.55] text-muted max-w-[720px]">
       <span aria-live="polite">{{ caption }}</span>
+      <span v-if="current !== null" class="block">Escape returns to the whole network; the arrow keys move to the next group.</span>
       <span class="block mt-[6px]">
         <span class="inline-block w-[10px] h-[10px] rounded-full bg-[#0F2E44] align-middle mr-[4px]"></span>PI
         <span class="inline-block w-[10px] h-[10px] rounded-full bg-[#1F6FB2] align-middle ml-[12px] mr-[4px]"></span>co-PI
