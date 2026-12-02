@@ -127,6 +127,21 @@ const places = [
       </div>
     </div>
 
+    <!-- The people (ticket T20): the co-authorship network of content/critical-zone/people.json, laid out by scripts/cz_network.mjs -->
+    <div class="mx-auto site-container max-w-site pt-[48px]">
+      <h2 class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_8px]">The people</h2>
+      <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] max-w-[640px] m-[0_0_8px]">
+        Each dot is a researcher: a PI or co-PI of a Critical Zone award, or one of the co-authors who worked most often with them. A line
+        joins two people who are authors of the same paper, dataset or software on the list. Groups that co-authored with each other tend to
+        sit near each other; the distances are not to scale, and the few people with no co-author on the list are not shown.
+      </p>
+      <p class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[1.55] text-muted max-w-[640px] m-[0_0_20px]">
+        Double-click (on a phone, double-tap) a group to zoom in, and again to zoom out. With the keyboard, select the diagram and press Enter; the arrow keys move
+        between groups and Escape returns to the whole network.
+      </p>
+      <CzNetwork />
+    </div>
+
     <!-- The full lists -->
     <div class="mx-auto site-container max-w-site pt-[48px]">
       <h2 class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_8px]">The full list</h2>
