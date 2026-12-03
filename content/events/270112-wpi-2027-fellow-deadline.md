@@ -18,6 +18,6 @@ registration:
   url: https://www.cuahsi.org/summer-institute/student-fellow-applications
   cost: null
 tags: [deadline, summer-institute, fellowship, students]
-newsletter_source: ["2026-november"]
+newsletter_source: ["2026-november", "2026-december"]
 published: true
 ---

@@ -26,6 +26,6 @@ description: >
   (Steven Burian, Martyn Clark, Katie van Werkhoven, Jordan Read and Louise
   Arnal). Staff presentation times will be announced closer to the meeting.
 tags: [conference, AGU, community, exhibit]
-newsletter_source: ["2026-october", "2026-november"]
+newsletter_source: ["2026-october", "2026-november", "2026-december"]
 published: true
 ---
