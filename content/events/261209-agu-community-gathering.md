@@ -8,7 +8,7 @@ end: "2026-12-09T20:00:00-08:00"
 timezone: America/Los_Angeles
 location:
   mode: in-person
-  city: San Francisco
+  city: "Underdogs Cantina, 128 King Street, San Francisco, CA"
   url: https://www.cuahsi.org/events/2026-american-geophysical-union-annual-meeting
 description: >
   Join us for appetizers, activities, and a brief presentation from CUAHSI

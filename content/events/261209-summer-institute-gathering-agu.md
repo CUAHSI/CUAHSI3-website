@@ -8,7 +8,7 @@ end: "2026-12-09T21:00:00-08:00"
 timezone: America/Los_Angeles
 location:
   mode: in-person
-  city: San Francisco
+  city: "Underdogs Cantina, 128 King Street, San Francisco, CA"
   url: https://underdogscantina.com/
 description: >
   Summer Institute alumni, and students and Theme Leaders interested in

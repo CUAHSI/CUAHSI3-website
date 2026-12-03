@@ -8,7 +8,7 @@ end: "2026-12-08T12:00:00-08:00"
 timezone: America/Los_Angeles
 location:
   mode: in-person
-  city: San Francisco
+  city: "Exhibit Hall, CUAHSI booth #636, San Francisco"
   url: https://www.cuahsi.org/events/2026-american-geophysical-union-annual-meeting
 description: >
   An informal demonstration of two of CUAHSI's virtual learning resources at

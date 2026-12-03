@@ -8,7 +8,7 @@ end: "2026-12-09T14:00:00-08:00"
 timezone: America/Los_Angeles
 location:
   mode: in-person
-  city: San Francisco
+  city: "MC, Room 2007 - West, San Francisco"
   url: https://www.cuahsi.org/events/2026-american-geophysical-union-annual-meeting
 description: >
   CUAHSI's Town Hall at the AGU Annual Meeting (December 7 to 11, 2026),

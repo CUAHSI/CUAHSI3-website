@@ -8,7 +8,7 @@ end: "2026-12-08T11:30:00-08:00"
 timezone: America/Los_Angeles
 location:
   mode: in-person
-  city: San Francisco
+  city: "AGU Central Open Science Booth, Hall F North, Exhibit Hall, San Francisco"
   url: https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Session/286166
 description: >
   CUAHSI joins partner organizations at the AGU Open Science Data and Software
