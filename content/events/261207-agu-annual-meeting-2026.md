@@ -8,7 +8,7 @@ end: "2026-12-11"
 timezone: America/Los_Angeles
 location:
   mode: in-person
-  city: San Francisco
+  city: "San Francisco (CUAHSI booth #636)"
   url: https://www.cuahsi.org/events/2026-american-geophysical-union-annual-meeting
 description: >
   CUAHSI at the AGU Annual Meeting, December 7 to 11, 2026, in San Francisco.
@@ -26,6 +26,7 @@ description: >
   (Steven Burian, Martyn Clark, Katie van Werkhoven, Jordan Read and Louise
   Arnal). Staff presentation times will be announced closer to the meeting.
 tags: [conference, AGU, community, exhibit]
-newsletter_source: ["2026-october", "2026-november"]
+newsletter_source: ["2026-october", "2026-november", "2026-december"]
+related_events: [agu-2026-virtual-learning-demo, agu-2026-open-science-help-desk, cuahsi-turns-25-town-hall-2026, cuahsi-agu-gathering-2026, summer-institute-gathering-agu-2026, agu-2026-instructor-lunch]
 published: true
 ---

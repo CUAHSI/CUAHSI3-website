@@ -19,9 +19,8 @@ description: >
   load. Lunch is provided. Instructors who attend and complete a post-event survey
   are eligible for up to $500 in travel support, reimbursed after the event.
   Space and travel support are limited: sign up through the interest form with a
-  short note on why you want to come. Submissions are reviewed on a rolling basis
-  from November 23 and invitations are sent by December 2; later submissions are
-  reviewed as timing and capacity allow. Priority goes to instructors new to
+  short note on why you want to come. Submission review has begun and will
+  continue as timing and capacity allow. Priority goes to instructors new to
   HydroLearn or CVU and to instructors from institutions new to these programs.
   Questions, or interested but not going to AGU: Julia Masterman,
   jmasterman@cuahsi.org.
@@ -30,6 +29,7 @@ registration:
   url: https://cuahsi.jotform.com/263128184532052
   cost: null
 tags: [AGU, HydroLearn, virtual-university, teaching, travel-support]
-newsletter_source: ["2026-november"]
+newsletter_source: ["2026-november", "2026-december"]
+related_events: [agu-annual-meeting-2026]
 published: true
 ---
