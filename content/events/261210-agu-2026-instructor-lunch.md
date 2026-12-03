@@ -30,5 +30,6 @@ registration:
   cost: null
 tags: [AGU, HydroLearn, virtual-university, teaching, travel-support]
 newsletter_source: ["2026-november", "2026-december"]
+related_events: [agu-annual-meeting-2026]
 published: true
 ---

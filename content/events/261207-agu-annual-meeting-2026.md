@@ -27,5 +27,6 @@ description: >
   Arnal). Staff presentation times will be announced closer to the meeting.
 tags: [conference, AGU, community, exhibit]
 newsletter_source: ["2026-october", "2026-november", "2026-december"]
+related_events: [agu-2026-virtual-learning-demo, agu-2026-open-science-help-desk, cuahsi-turns-25-town-hall-2026, cuahsi-agu-gathering-2026, summer-institute-gathering-agu-2026, agu-2026-instructor-lunch]
 published: true
 ---

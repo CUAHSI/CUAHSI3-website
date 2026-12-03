@@ -20,5 +20,6 @@ description: >
   and apps are due December 10.
 tags: [AGU, open-science, data, software]
 newsletter_source: ["2026-december"]
+related_events: [agu-annual-meeting-2026]
 published: true
 ---

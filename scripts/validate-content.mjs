@@ -141,6 +141,7 @@ const refs = {            // collected for the cross-reference section
   slugs: new Map(),       // collection name -> [{ id, slug }]
   people: [],             // { file, value, yamlFailed }
   newsletterSource: [],   // { file, value }
+  relatedEvents: [],      // { file, value, own }: a slug in an event's related_events
   teamMdSlugs: [],        // { file, slug }
   awardUses: [],          // { file, value }: an id in a research story's `awards`
   productKeys: new Set(), // 'doi:<lowercase doi>' and 'url:<url>' of every product in the list
@@ -186,6 +187,7 @@ for (const c of selected) {
       if (c.name === 'events') {
         if (typeof data.image?.src === 'string') refs.eventImageUses.push({ file, src: data.image.src })
         for (const v of Array.isArray(data.newsletter_source) ? data.newsletter_source : []) refs.newsletterSource.push({ file, value: v })
+        for (const v of Array.isArray(data.related_events) ? data.related_events : []) refs.relatedEvents.push({ file, value: v, own: data.slug })
       }
       if (problems.length) {
         r.yamlFail.push({ file, problems, siteSees: parsed.success ? [] : lines(parsed.error) })
@@ -332,6 +334,17 @@ if (nlSlugs.size && refs.newsletterSource.length) {
   })
 } else {
   skippedXref.push('events newsletter_source values vs newsletter slugs: needs both newsletter and events, and found none of one or the other')
+}
+
+// events: every related_events slug is another event's slug
+if (refs.relatedEvents.length) {
+  const evSlugs = new Set((refs.slugs.get('events') ?? []).map(x => x.slug))
+  xref.push({
+    title: 'Every events related_events value is the slug of another event',
+    checked: `${refs.relatedEvents.length} references in ${new Set(refs.relatedEvents.map(p => p.file)).size} files, against ${evSlugs.size} event slugs`,
+    problems: refs.relatedEvents.filter(p => p.value === p.own || !evSlugs.has(p.value))
+      .map(p => p.value === p.own ? `${p.file}: related_events names the event itself ("${p.value}")` : `${p.file}: "${p.value}" is not an event slug`),
+  })
 }
 
 // the member registry: a rep's institution and every member_institution value (jobs, graduate programs) must be a name in

@@ -182,7 +182,9 @@ impact story (C7), no mirrored articles (C8)); follow both.
 4. **Entries.** Every item becomes an entry (C9): duplicate check (C4), then new items, or updates to existing
    ones with the issue added to `newsletter_source`. An event's `description` is plain text on its page, so it
    carries no URLs. A sign-up or RSVP link goes in `registration.url` (shown only until the event is past, labelled
-   "Register"); a recording gets a cyberseminar entry; any other link stays in the issue file or goes in a news item.
+   "Register"); a recording gets a cyberseminar entry; any other link stays in the issue file or goes in a news item. An event
+   that names another (a meeting and its sessions, a gathering after another) lists it in `related_events`, which the page
+   shows as links. `location.city` carries the venue when the issue gives one, not only the city (Jordan, 3 December 2026).
 
 **Add a Critical Zone product.** For a dataset, paper, software or model that someone suggests for
 `content/critical-zone/products.json` (the public route is an email to help@cuahsi.org with the title, a DOI or

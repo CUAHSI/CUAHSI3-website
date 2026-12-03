@@ -108,6 +108,10 @@ const events = z.strictObject({
   featured: z.boolean().optional(),       // 13 of 27
   // Optional: one photo, or one graphic such as a flyer or slide (fit: contain shows it whole), at the top of the event's page. Not on cards.
   image: picture('event-images').optional(),
+  // Optional: other events this one belongs with (the sessions of a meeting, a gathering that follows another), by slug. The event page
+  // lists them as links under "Related events"; descriptions stay plain text. Each slug must be another event (cross-reference
+  // section), listed once; an unpublished one passes here but is not shown on the page.
+  related_events: slugs.refine(a => new Set(a).size === a.length, 'lists the same event twice').optional(),
   published: z.boolean(),
 })
 

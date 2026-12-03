@@ -21,5 +21,6 @@ description: >
   heard will be shared with attendees after the meeting.
 tags: [conference, AGU, town-hall, community]
 newsletter_source: ["2026-october", "2026-november", "2026-december"]
+related_events: [agu-annual-meeting-2026]
 published: true
 ---

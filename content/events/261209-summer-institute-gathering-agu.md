@@ -22,5 +22,6 @@ registration:
   cost: free
 tags: [AGU, summer-institute, community]
 newsletter_source: ["2026-november", "2026-december"]
+related_events: [cuahsi-agu-gathering-2026, agu-annual-meeting-2026]
 published: true
 ---

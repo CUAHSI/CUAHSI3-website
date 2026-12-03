@@ -1,17 +1,17 @@
 ---
-title: "Synthesis Workshop: Guidelines for Generative AI Use in Graduate Research Training"
+title: "Synthesis Workshop: Guidelines for Generative AI Use in Graduate Research Training (Session 1)"
 slug: synthesis-workshop-generative-ai-2027
 type: workshop
 audience: [faculty, researchers]
 start: "2027-01-07T12:00:00-05:00"
-end: "2027-01-14T15:00:00-05:00"
+end: "2027-01-07T15:00:00-05:00"
 timezone: America/New_York
 location:
   mode: virtual
   url: https://www.cuahsi.org/workshops/synthesis-workshop-guidelines-for-generative-ai-use-in-graduate-research-training
 description: >
-  A virtual workshop in two sessions, January 7 and January 14, 2027, each
-  12:00 to 3:00 pm ET. AI capabilities are changing rapidly, and department
+  The first of two sessions of a virtual workshop (January 7 and January 14,
+  2027, each 12:00 to 3:00 pm ET). AI capabilities are changing rapidly, and department
   and institutional policies can quickly become dated or may not exist. The
   workshop is a community conversation on effective use of AI in graduate
   education, to co-create a framework for faculty and mentors to navigate
@@ -28,5 +28,6 @@ registration:
   cost: null
 tags: [workshop, AI, graduate-education, synthesis]
 newsletter_source: ["2026-december"]
+related_events: [synthesis-workshop-generative-ai-2027-session-2]
 published: true
 ---

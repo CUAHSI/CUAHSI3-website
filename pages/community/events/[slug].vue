@@ -21,6 +21,10 @@ const { data: allEvents } = await useAsyncData('all-events-nav', () =>
 const idx = computed(() => allEvents.value?.findIndex(e => e.slug === route.params.slug) ?? -1)
 const prevEvent = computed(() => allEvents.value?.[idx.value - 1] ?? null)
 const nextEvent = computed(() => allEvents.value?.[idx.value + 1] ?? null)
+// Events this one belongs with (related_events, by slug), in the order the file gives; a slug with no published event is skipped
+const relatedEvents = computed(() => (event.value?.related_events ?? [])
+  .map((s: string) => allEvents.value?.find(e => e.slug === s))
+  .filter(Boolean))
 
 // Newsletters that mentioned this event
 const { data: relatedNewsletters } = await useAsyncData(`event-newsletters-${route.params.slug}`, () =>
@@ -138,6 +142,17 @@ function fmtShort(d: string) {
             <p>{{ event.description }}</p>
           </div>
 
+          <!-- Related events -->
+          <div v-if="relatedEvents.length" class="mb-[24px]">
+            <p class="text-[12px] font-medium mb-[8px]">Related events</p>
+            <ul class="list-none p-0 m-0 flex flex-col gap-[6px]">
+              <li v-for="r in relatedEvents" :key="r.slug">
+                <NuxtLink :to="`/community/events/${r.slug}`" class="text-[13px] text-[#0F7A57] no-underline">{{ r.title }}</NuxtLink>
+                <span class="text-[12px] text-muted"> · {{ fmtDate(r.start, r.end) }}</span>
+              </li>
+            </ul>
+          </div>
+
           <!-- Audience -->
           <div v-if="event.audience?.length" class="mb-[24px]">
             <p class="text-[12px] font-medium mb-[8px]">Who should attend</p>
@@ -207,7 +222,7 @@ function fmtShort(d: string) {
                 <p class="text-[12px] font-medium capitalize">{{ event.location.mode }}</p>
               </div>
               <div v-if="event.location?.city">
-                <p class="text-[11px] text-muted mb-[1px]">City</p>
+                <p class="text-[11px] text-muted mb-[1px]">Location</p>
                 <p class="text-[12px] font-medium">{{ event.location.city }}</p>
               </div>
             </div>

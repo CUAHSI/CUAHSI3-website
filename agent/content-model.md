@@ -83,7 +83,7 @@ end: 2026-07-31
 timezone: America/New_York       # an Area/City name, not ET (an abbreviation shows no time); or null
 location:
   mode: virtual                  # virtual | in-person | hybrid
-  city: Salt Lake City, UT       # omit/null if virtual
+  city: Salt Lake City, UT       # omit/null if virtual. Shown as "Location": the venue when the issue gives one (Underdogs Cantina, 128 King Street, San Francisco, CA)
   url: https://...
 description: "Prose description"
 registration:
@@ -98,6 +98,7 @@ image:                           # optional: one photo, or one graphic such as a
   alt: "what the picture shows, for a screen reader"
   fit: contain                   # optional: shows a flyer or slide whole; the default, cover, crops to fill the box
                                  # caption, credit and position as for a story's image (below)
+related_events: [agu-annual-meeting-2026]   # optional: other events by slug (a meeting's sessions, a gathering that follows another); listed as links on the page
 published: true
 ```
 > `type` matters functionally: `/learn-train/archive` filters to `workshop` and `field`

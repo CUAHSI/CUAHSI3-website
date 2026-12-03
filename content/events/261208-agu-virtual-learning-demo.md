@@ -21,5 +21,6 @@ description: >
   authors get credit and can see how their work is used.
 tags: [AGU, HydroLearn, teaching, open-educational-resources]
 newsletter_source: ["2026-december"]
+related_events: [agu-annual-meeting-2026]
 published: true
 ---
