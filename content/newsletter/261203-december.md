@@ -33,7 +33,7 @@ published: true
 
 Join CUAHSI at the [American Geophysical Union (AGU) Annual Meeting](https://www.agu.org/annual-meeting) Dec 7-11 in San Francisco. Visit us at booth **#636** to talk with staff about CUAHSI programs and tell us how we can better support your work. Visit our [website](https://www.cuahsi.org/events/2026-american-geophysical-union-annual-meeting) for the most up-to-date information on our AGU activities.
 
-**CUAHSI at AGU at a glance (all times PT)**
+#### CUAHSI at AGU at a glance (all times PT)
 
 - **Tue Dec 8, 10:00–12:00:** [Virtual learning programs live demo](/community/events/agu-2026-virtual-learning-demo), booth #636
 - **Tue Dec 8, 11:00–11:30:** [Open Science Help Desk session](/community/events/agu-2026-open-science-help-desk), Hall F North
@@ -42,7 +42,7 @@ Join CUAHSI at the [American Geophysical Union (AGU) Annual Meeting](https://www
 - **Wed Dec 9, 8:00–9:00 pm:** [Summer Institute Gathering](/community/events/summer-institute-gathering-agu-2026), Underdogs Cantina
 - **Thu Dec 10, 12:00–1:00 pm:** [Instructor lunch: HydroLearn and CVU](/community/events/agu-2026-instructor-lunch)
 
-**CUAHSI Virtual Learning Programs Live Demonstration**
+#### CUAHSI Virtual Learning Programs Live Demonstration
 
 **Date:** Dec 8 | **Time:** 10:00 am to 12:00 pm PT | **Location:** Exhibit Hall, CUAHSI booth **#636**
 
@@ -51,13 +51,15 @@ Join us at booth #636 for an informal demo of two of CUAHSI's virtual learning r
 - [HydroLearn](https://www.hydrolearn.org/) with Courtney Di Vittorio, Visiting Education Scholar: water science modules instructors can use in their courses, built around authentic problems.
 - [CUAHSI Water Learning Commons](https://water-learning-commons.cuahsi.org) with Abner Bogan, Research Analyst: a free, open collection of community made courses, code notebooks, and workshop activities. Use or adapt the materials; authors get credit and can see how their work is used.
 
-**CUAHSI Town Hall:** [CUAHSI Turns 25: Shaping the Future of Water Science Infrastructure and Education](https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Session/282197)
+#### CUAHSI Town Hall
+
+[CUAHSI Turns 25: Shaping the Future of Water Science Infrastructure and Education](https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Session/282197)
 
 **Date:** Dec 9 | **Time:** 1:00 pm to 2:00 pm PT | **Location:** MC, Room 2007 - West
 
 Join our Town Hall to hear what CUAHSI offers today and help us shape what comes next. Your input will inform CUAHSI's decisions on data and cyberinfrastructure, training the next generation of water scientists, and shared access to infrastructure. Everyone who uses CUAHSI programs or wants to learn more is invited to attend. We'll share a summary of what we heard with attendees after the meeting.
 
-**CUAHSI Community Gathering**
+#### CUAHSI Community Gathering
 
 ![Ten people standing in a line in a bar, posing under a TV monitor that says Welcome to AGU25.](/newsletter-images/2026-december/community-gathering-2025.jpg)
 
@@ -69,7 +71,7 @@ Join us for appetizers, activities, and a brief presentation from CUAHSI CEO Jor
 
 [RSVP for the gathering](https://cuahsi.jotform.com/262926724395872)
 
-**Teach water science? Join us for lunch at AGU, with up to $500 in travel support.**
+#### Teach water science? Join us for lunch at AGU, with up to $500 in travel support.
 
 Join CUAHSI staff for a one-hour lunch session at AGU. Use free [HydroLearn](https://www.hydrolearn.org/) modules in your own courses, or learn how teaching a [CUAHSI Virtual University (CVU)](https://www.cuahsi.org/virtual-university) course can widen your department's course offerings without adding to your teaching load. Lunch will be provided. Instructors who attend and complete a post-event survey are eligible for up to $500 in travel support, reimbursed after the event.
 
@@ -79,7 +81,7 @@ Space and travel support are limited. Submission review has begun and will conti
 
 [Submit your interest](https://cuahsi.jotform.com/263128184532052)
 
-**Meet CUAHSI at the AGU Open Science Help Desk**
+#### Meet CUAHSI at the AGU Open Science Help Desk
 
 CUAHSI will join partner organizations at the AGU Open Science Data and Software Help Desk, located at the AGU Pavilion in the Exhibit Hall. Stop by to discuss your data and software ideas with CUAHSI staff. The session, [Strengthening Open Water Science Through Community, Tools, and Training at CUAHSI](https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Session/286166), will be on Dec 8 from 11:00 am to 11:30 am PT in Hall F North, AGU Central Open Science Booth.
 
@@ -105,7 +107,7 @@ Are you a student or researcher interested in advancing water prediction? The Wa
 
 [Apply as a Student Fellow](https://www.cuahsi.org/summer-institute/student-fellow-applications)
 
-**Water Prediction Innovators Summer Institute Impact and Overview Webinar with the NOAA-NWS Office of Water Prediction and Program Organizers**
+#### Water Prediction Innovators Summer Institute Impact and Overview Webinar with the NOAA-NWS Office of Water Prediction and Program Organizers
 
 **Date:** Dec 3 | **Time:** 12:00 pm - 1:00 pm ET
 
@@ -113,7 +115,7 @@ Join researchers from the NOAA-NWS Office of Water Prediction to learn about the
 
 [Register for the webinar](https://us06web.zoom.us/webinar/register/WN_lbCQRYbtR0yThJpQVQ4T2A)
 
-**Summer Institute Gathering at AGU**
+#### Summer Institute Gathering at AGU
 
 Summer Institute alumni, and students and Theme Leaders interested in participating in 2027 are invited to a gathering on Dec 9, 8:00 pm – 9:00 pm PT, at [Underdogs Cantina](https://underdogscantina.com/), following the CUAHSI Community Gathering.
 

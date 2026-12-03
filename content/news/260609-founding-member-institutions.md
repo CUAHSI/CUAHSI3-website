@@ -5,6 +5,7 @@ date: 2026-06-09
 excerpt: "CUAHSI was incorporated in 2001 by 33 universities whose representatives made up its first Board of Directors. Twenty-five years on, membership has more than tripled and bylaw changes have opened it to a wider range of organizations."
 tags: [25th-anniversary, membership, governance]
 source_url: https://www.cuahsi.org/community/news/as-cuahsi-celebrates-25-years-meet-the-33-universities-that-started-it-all
+full_text: true
 published: true
 ---
 

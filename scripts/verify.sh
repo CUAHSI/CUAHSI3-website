@@ -133,6 +133,12 @@ while IFS= read -r line; do
 done < <(grep -rnE --include='*.vue' --include='*.ts' "queryContent\('[^']+'\)\.where\(\{ *_extension: *'[a-z]+' *\}\)\.findOne\(" "${CODE_DIRS[@]}" composables 2>/dev/null)
 [ -n "$out" ] && { fail "a content file picked by its extension alone in a folder with several; query it by _path (footgun 17, .claude/rules/site-code.md):"; printf '%s' "$out" | sed 's/^/      /'; } || ok "no content file picked by its extension alone"
 
+# 8g. A link inside a markdown heading (footgun 18): the content renderer wraps an h2 to h4 in its own anchor link, so a link in
+#     the heading nests one <a> in another, the browser splits them, and the page hydrates with a mismatch. Fails a ## to #### line
+#     in content/ that holds a markdown link, a reference link, a bare URL or a raw <a>. Put the link on the line under the heading.
+out=$(grep -rnE --include='*.md' '^#{2,4} .*(\]\(|\]\[|https?://|<a )' content 2>/dev/null)
+[ -n "$out" ] && { fail "a link inside a markdown heading; move it under the heading (footgun 18, .claude/rules/site-code.md):"; echo "$out" | sed 's/^/      /'; } || ok "no links inside markdown headings"
+
 # 9-11. Git state
 if git rev-parse --git-dir >/dev/null 2>&1; then
   branch=$(git branch --show-current)

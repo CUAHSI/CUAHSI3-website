@@ -138,3 +138,11 @@ Every one of these cost real debugging time. Most failed silently; the third is 
     the one-line form when more than one file of that extension sits under `content/<folder>*` (prefix included, as in footgun 1): it found
     these 3 lines with people.json present and none on `main`. Nine other lines use the same form on folders that hold one JSON file each
     (documents, awards, team, data-portals, graduate-programs); they pass until a second file arrives there.
+18. **A link inside a markdown heading breaks hydration, and the build passes.** Found on 3 December 2026 on content/prose-formatting
+    by the smoke test (`npm run test:e2e`). Turning the December 2026 issue's bold lead lines into `####` sub-headings (staff
+    feedback on the newsletter's headings) made `#### CUAHSI Town Hall: [CUAHSI Turns 25: …](url)`. The renderer's anchor links
+    (`##` to `####`) wrapped that heading in `<a href="#…">`, so the session link sat inside another link; the browser's HTML parser
+    does not allow that and split them, the DOM no longer matched what Vue rendered, and the page logged "Hydration completed but
+    contains mismatches" at both widths. `verify.sh --build` passed. Fixed by putting the link on its own bold line under
+    `#### CUAHSI Town Hall`; the smoke test then passed 434 of 434. `verify.sh` check 8g fails a `##` to `####` line in `content/`
+    with a markdown link (none on `main`, none after the fix); it also fails a bare URL, a reference link `][` or a raw `<a ` in such a heading, which should nest the same way (not tried).

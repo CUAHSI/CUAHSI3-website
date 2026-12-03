@@ -100,6 +100,10 @@ what is unverified) in `docs/footguns.md`. Check the changed files against every
     returns the first JSON file under `content/x*`, sorted by name; with a `_path` guard after it, the page gets nothing and shows empty
     lists, and the build and the smoke test pass. Query the file by its `_path` (`where({ _path: '/x/file' })`). `verify.sh` (check 8f)
     fails the one-line form when more than one file of that extension sits under `content/<folder>*`.
+18. **A link inside a markdown heading breaks hydration, and the build passes.** The content renderer wraps every `##` to `####`
+    heading in its own anchor link, so `#### Town Hall: [Session](url)` nests one `<a>` in another; the browser splits them and the
+    page logs "Hydration completed but contains mismatches". Put the link on the line under the heading. `verify.sh` (check 8g)
+    fails a `##` to `####` line in `content/` that holds a markdown link, a reference link, a bare URL or a raw `<a>`; the smoke test catches the hydration error.
 
 ## Layout: never put `grid-template-columns` in a `style` attribute
 

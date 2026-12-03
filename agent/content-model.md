@@ -137,6 +137,7 @@ date: 2026-06-01
 excerpt: "Card summary"
 tags: [announcements, new-staff]
 source_url: https://www.cuahsi.org/...   # optional — renders "Read full article ↗"
+full_text: true                          # optional — the body is the whole piece; hides the "Read full article" box (Jordan, 3 December 2026)
 published: true
 ```
 

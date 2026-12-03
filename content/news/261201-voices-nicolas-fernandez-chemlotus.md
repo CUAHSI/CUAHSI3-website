@@ -5,6 +5,7 @@ date: 2026-12-01
 excerpt: "Nicolas Fernandez, Data Scientist at the University of Florida Water Institute, on how a small database for his PhD led to ChemLotUS, a curated set of more than 30 million US river water quality records in HydroShare, now in AGU's collection of impactful datasets."
 tags: [voices-from-the-community, community-spotlight, HydroShare, data, water-quality]
 source_url: https://www.cuahsi.org/community/news/voices-from-the-community-with-nicolas-fernandez-chemlotus-a-benchmark-data-set-of-lotic-chemistry-across-us-river-networks
+full_text: true
 published: true
 ---
 
