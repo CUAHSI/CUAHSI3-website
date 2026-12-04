@@ -12,7 +12,7 @@ source_id: "https://www.joshswaterjobs.com/jobs/395676"
 source_url: https://www.joshswaterjobs.com/jobs/395676
 tags: [hydrology, water-quality, watershed, data]
 sector: academic
-published: true
+published: false
 ---
 
 The University of Missouri's Missouri Water Center is hiring a full-time scientist to support water and environmental research. The role involves maintaining and managing research instruments, training students and researchers, and participating in research projects and proposal development. A bachelor's degree in a relevant field with at least 3 years of experience is required; a PhD in Civil, Environmental Engineering, or Natural Resources is preferred.
