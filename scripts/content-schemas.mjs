@@ -50,6 +50,7 @@ const news = z.strictObject({
   tags: strings,
   published: z.boolean(),
   source_url: url.optional(),   // 6 of 12
+  full_text: z.boolean().optional(), // true: the body is the whole piece, so the page shows no "Read full article" box for source_url
   author: nonEmpty.optional(),  // 1 of 12; not in content-model.md
 })
 

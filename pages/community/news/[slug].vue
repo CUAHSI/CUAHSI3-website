@@ -60,8 +60,8 @@ function fmtDate(d: string) {
         <p class="text-[15px] text-[#374151] leading-[1.75]">{{ item.excerpt }}</p>
       </div>
 
-      <!-- External link if present -->
-      <div v-if="item.source_url" class="mb-[48px] p-[16px_20px] bg-[#f9fafb] rounded-[10px] flex items-center justify-between gap-[16px]">
+      <!-- External link, unless the item carries the whole piece (full_text) -->
+      <div v-if="item.source_url && !item.full_text" class="mb-[48px] p-[16px_20px] bg-[#f9fafb] rounded-[10px] flex items-center justify-between gap-[16px]">
         <p class="text-[13px] text-[#6b7280]">Originally published on cuahsi.org</p>
         <a :href="item.source_url" target="_blank" rel="noopener"
           class="text-[13px] font-medium text-[#0F7A57] no-underline whitespace-nowrap">

@@ -5,6 +5,7 @@ date: 2026-09-08
 excerpt: "A timeline of the milestones from CUAHSI's incorporation in 2001, with 33 founding universities, to the programs and data services that now serve researchers across the country."
 tags: [25th-anniversary, history]
 source_url: https://www.cuahsi.org/community/news/cuahsi-25th-anniversary-milestones
+full_text: true
 published: true
 ---
 

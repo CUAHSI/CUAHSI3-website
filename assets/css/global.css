@@ -28,6 +28,17 @@ a { color: inherit; text-decoration: none; }
 .program-prose li, .newsletter-prose li, .profile-prose li { font: 400 15px/1.65 'Hanken Grotesk'; color: #3a4d57; margin-bottom: 5px; list-style: disc; }
 .program-prose strong, .newsletter-prose strong, .profile-prose strong { font-weight: 600; color: #15212B; }
 
+/* Newsletter issues: larger section (h2) and item (h3) headings, a rule above each section, and the text under
+   the headings indented, so the sections can be told apart at a glance (staff feedback, December 2026). */
+.newsletter-prose h2 { font-size: 22px; margin: 44px 0 14px; padding-top: 22px; border-top: 1px solid rgba(15,33,43,.15); }
+.newsletter-prose h3 { font: 600 18px/1.3 'Schibsted Grotesk'; color: #0F2E44; margin: 28px 0 10px; }
+.newsletter-prose h2 + h3 { margin-top: 18px; }
+.newsletter-prose h4 { font: 600 16px/1.35 'Hanken Grotesk'; color: #15212B; margin: 22px 0 8px; }
+.newsletter-prose :is(h2, h3, h4) > a[href^="#"] { color: inherit; }
+.newsletter-prose h2 ~ :not(h2):not(h3) { margin-left: 18px; }
+/* An h4 and what follows it are grouped in .nl-sub by the issue page; the text under the h4 is indented once more. */
+.newsletter-prose .nl-sub > :not(h4) { margin-left: 18px; }
+
 /* Research data management guide: the profile prose rules plus what a long guide needs (numbered lists, tables, h4, images). */
 .guide-prose h2 { font: 700 18px/1.3 'Schibsted Grotesk'; color: #0F2E44; margin: 28px 0 10px; letter-spacing: -.008em; }
 .guide-prose h3 { font: 600 15px/1.3 'Hanken Grotesk'; color: #15212B; margin: 18px 0 6px; }
@@ -56,7 +67,7 @@ a { color: inherit; text-decoration: none; }
 .news-prose li { font-style: normal; font-family: 'Hanken Grotesk'; font-size: 15px; font-weight: 400; line-height: 1.7; color: #374151; margin-bottom: 6px; list-style: disc; }
 .news-prose strong { font-weight: 600; color: #111827; }
 .news-prose em { font-style: italic; color: #6b7280; }
-.news-prose hr { border: none; border-top: 0.5px solid #f3f4f6; margin: 24px 0; }
+.news-prose hr { border: none; border-top: 1px solid rgba(15,33,43,.15); margin: 32px 0; }
 
 /* Container padding shrinks on small screens */
 .site-container { padding-left: 40px; padding-right: 40px; }

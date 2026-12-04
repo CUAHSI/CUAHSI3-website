@@ -164,7 +164,9 @@ impact story (C7), no mirrored articles (C8)); follow both.
    is in the issue's links to itself (`campaign-archive.com/?u=...&id=<id>`); it goes into `mailchimp_id` and
    `mailchimp_url`. Ask the requester for the send date if the issue does not print it.
 2. **The issue file** (`content/newsletter/YYMMDD-<month>.md`, slug `YYYY-<month>`) follows the issue as printed:
-   its wording, its order, its links, one heading per section. The file name and `date` use the send date,
+   its wording, its order, its links, one heading per section: `##` for a section, `###` for an item, and `####` for
+   a bold lead line that heads a part of an item (the page indents the text under each; Jordan, 3 December 2026). Keep links out of a heading: put a link on the line under it
+   (footgun 18). The file name and `date` use the send date,
    normally the second Thursday of the month (December 2026: the first Thursday, because of AGU); take it from the
    Mailchimp archive, not from the rule (Jordan, 16 November 2026).
    For a link to a PDF on the legacy site, prefer a copy hosted here (C14): link it if one exists or the PR hosts
@@ -173,7 +175,7 @@ impact story (C7), no mirrored articles (C8)); follow both.
    the heading of the section they belong to: the CEO or contributor photo, banners, logos, photos, with the issue's
    own captions. Leave out the masthead and the social icons. Write alt text that says what the image shows
    (a banner's text, the people in a photo). Wrap an image in a link only if the issue links it. A newsletter image
-   shows at its natural width, capped at 708px on desktop and 342px on a phone (the Noticed line of 5 October 2026),
+   shows at its natural width, capped at 708px on desktop and 342px on a phone, less 18px under a section heading and 36px under a `####` sub-heading (the indents) (the Noticed line of 5 October 2026),
    so resize each to the size it should show at, as the issues already do: headshots 200 to 240px wide, logos 140 to
    420px (or the source's own size if smaller), banners and photos 900 to 1100px, each under about 200 KB. From a
    PDF, `pdfimages -png` extracts them, with any transparency in a separate mask file; from the archive page,

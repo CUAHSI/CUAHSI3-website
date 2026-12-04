@@ -5,6 +5,7 @@ date: 2026-07-07
 excerpt: "CUAHSI staff are available to bring a talk, workshop, panel or consultation to your campus or classroom, in person or virtual, for member institutions, prospective members and the wider water science community."
 tags: [engagement, training, campus-visits]
 source_url: https://www.cuahsi.org/community/news/cuahsi-engagement-offerings
+full_text: true
 published: true
 ---
 

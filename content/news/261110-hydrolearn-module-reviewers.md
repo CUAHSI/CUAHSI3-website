@@ -5,6 +5,7 @@ date: 2026-11-10
 excerpt: "CUAHSI is hiring two remote, part-time reviewers to review and document HydroLearn modules, through March 30, 2027. Apply by November 30, 2026; open to applicants in 14 states."
 tags: [jobs, HydroLearn, education, students]
 source_url: https://www.cuahsi.org/job-board/hydrolearn-module-reviewers-part-time
+full_text: true
 published: true
 ---
 

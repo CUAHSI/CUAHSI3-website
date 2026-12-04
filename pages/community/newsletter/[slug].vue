@@ -44,6 +44,28 @@ const idx = computed(() => allIssues.value?.findIndex(i => i.slug === route.para
 const prevIssue = computed(() => allIssues.value?.[idx.value + 1] ?? null)
 const nextIssue = computed(() => allIssues.value?.[idx.value - 1] ?? null)
 
+// Each h4 and the blocks after it, up to the next heading, go in one <div class="nl-sub"> so the CSS can indent
+// what sits under a sub-heading (global.css); the issue file stays plain markdown.
+const issueGrouped = computed(() => {
+  const doc = issue.value
+  const children: any[] = doc?.body?.children ?? []
+  if (!children.some(c => c.tag === 'h4')) return doc
+  const out: any[] = []
+  let group: any = null
+  for (const c of children) {
+    if (c.tag === 'h4') {
+      group = { type: 'element', tag: 'div', props: { class: 'nl-sub' }, children: [c] }
+      out.push(group)
+    } else if (group && !/^h[1-3]$/.test(c.tag ?? '')) {
+      group.children.push(c)
+    } else {
+      group = null
+      out.push(c)
+    }
+  }
+  return { ...doc, body: { ...doc.body, children: out } }
+})
+
 function fmtDate(d: string) {
   return new Date(d).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 }
@@ -80,7 +102,7 @@ function fmtDate(d: string) {
 
           <!-- Rendered markdown body -->
           <div class="text-[14px] leading-[1.75] text-[#374151]">
-            <ContentRenderer :value="issue" class="newsletter-prose" />
+            <ContentRenderer :value="issueGrouped" class="newsletter-prose" />
           </div>
 
           <!-- Prev/next -->
