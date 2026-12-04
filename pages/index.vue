@@ -6,9 +6,11 @@ useHead({
 
 const { useCategoryColor } = await import('~/composables/useCategoryColor')
 
-// Latest highlights
+// Latest highlights: the featured card takes the newest story with a picture among the 12 newest, else the newest
+// (Jordan, 4 December 2026); the side cards the next three newest. Only the fields the cards print are loaded.
 const { data: highlights } = await useAsyncData('home-highlights', () =>
-  queryContent('research').where({ published: true }).sort({ date: -1 }).limit(4).find()
+  queryContent('research').where({ published: true }).sort({ date: -1 }).limit(12)
+    .only(['slug', 'title', 'date', 'category', 'excerpt', 'image']).find()
 )
 
 // Upcoming events
@@ -52,8 +54,8 @@ const homeTools = [
 
 // the member count, from the registry (content/members/institutions.json)
 const { names: memberNames } = await useMembers()
-const featured = computed(() => highlights.value?.[0])
-const sideHighlights = computed(() => highlights.value?.slice(1, 4) ?? [])
+const featured = computed(() => highlights.value?.find(h => h.image) ?? highlights.value?.[0])
+const sideHighlights = computed(() => (highlights.value ?? []).filter(h => h !== featured.value).slice(0, 3))
 </script>
 
 <template>
