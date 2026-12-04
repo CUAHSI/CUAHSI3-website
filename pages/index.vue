@@ -30,6 +30,16 @@ const upcomingEvents = computed(() => {
 const { data: latestSeminar } = await useAsyncData('home-seminar', () =>
   queryContent('cyberseminars').where({ published: true }).sort({ date: -1 }).findOne().catch(() => null)
 )
+// Its thumbnail: YouTube's 1280px maxresdefault, else the 480px hqdefault. Some uploads have no maxresdefault, and YouTube then
+// answers with a 120x90 grey placeholder that fires load, not error, so the test is the image's width. A load or error that
+// happens before hydration reaches no handler, so onMounted checks the image too.
+const seminarThumb = ref<HTMLImageElement | null>(null)
+const seminarThumbFallback = ref(false)
+function checkSeminarThumb() {
+  const img = seminarThumb.value
+  if (img?.complete && img.naturalWidth < 200) seminarThumbFallback.value = true
+}
+onMounted(checkSeminarThumb)
 
 function fmtEventDay(d: string) { return eventDay(d).toLocaleDateString('en-US', { day: '2-digit', timeZone: 'UTC' }) }
 function fmtEventMon(d: string) { return eventDay(d).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase() }
@@ -240,10 +250,11 @@ const sideHighlights = computed(() => (highlights.value ?? []).filter(h => h !==
           <h2 class="font-['Schibsted_Grotesk'] font-bold text-[clamp(22px,2.4vw,32px)] leading-[1.1] text-navy tracking-[-.016em] m-[14px_0_24px]">Cyberseminar archive.</h2>
           <NuxtLink to="/learn-train/cyberseminars" class="card-lift block bg-white rounded-card overflow-hidden border border-[rgba(15,33,43,.1)] no-underline">
             <div class="relative flex items-center justify-center bg-[linear-gradient(155deg,#10324c,#1F6FB2)]" :class="latestSeminar.youtube_id ? 'aspect-video' : 'h-[180px]'">
-              <!-- The video's YouTube thumbnail, as on the cyberseminar cards (components/CyberseminarCard.vue), whole at 16:9 so a title
-                   slide is not cut; hqdefault is 4:3 with bars, which the 16:9 box crops off. The title follows in the card, so alt is empty. -->
+              <!-- The video's YouTube thumbnail (larger than the archive cards' mqdefault, see the script), whole at 16:9 so a title
+                   slide is not cut; the hqdefault fallback is 4:3 with bars, which the 16:9 box crops off. The title follows in the card, so alt is empty. -->
               <template v-if="latestSeminar.youtube_id">
-                <img :src="`https://img.youtube.com/vi/${latestSeminar.youtube_id}/hqdefault.jpg`" alt="" class="absolute inset-0 w-full h-full object-cover">
+                <img ref="seminarThumb" :src="`https://img.youtube.com/vi/${latestSeminar.youtube_id}/${seminarThumbFallback ? 'hqdefault' : 'maxresdefault'}.jpg`"
+                  alt="" class="absolute inset-0 w-full h-full object-cover" @error="seminarThumbFallback = true" @load="checkSeminarThumb">
                 <div class="absolute inset-0 bg-[rgba(0,0,0,.25)]"></div>
               </template>
               <div class="relative rounded-full bg-white flex items-center justify-center w-[52px] h-[52px] opacity-[.9]">
