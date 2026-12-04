@@ -118,7 +118,7 @@ Short forms. The full text of each, with reasons and how `verify.sh` enforces it
    say you did not check.
 8. **Ask Jordan before these.** Adding, removing or upgrading a dependency. Changing
    `nuxt.config.ts`, `tailwind.config.*`, `netlify.toml` or `package.json` scripts.
-   Deleting a page or route. Changing any URL. Anything in `public/` that is linked
+   Deleting a page or route. Changing any URL (a redirect of a content page: a content reviewer may say yes). Anything in `public/` that is linked
    from outside the site. State what you want to change and why, then wait.
 9. **Refactors preserve behaviour.** Component extraction and the Tailwind migration
    must not change what a visitor sees. If a refactor changes rendered output on
