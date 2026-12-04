@@ -51,6 +51,7 @@ const tools = [
   {
     name: 'MATLAB Online',
     impactTag: 'matlab',
+    image: { src: '/site-images/tool-matlab-online.jpg', alt: 'A MATLAB live script that downloads a HydroShare resource, reads its GeoTIFF (Logan.tf), resamples it and draws a 3D surface plot of elevation, open in MATLAB Online.' },
     kicker: 'SOFTWARE ACCESS',
     tagline: 'Free browser-based access to MATLAB — no install, toolboxes included.',
     points: ['Browser-based, nothing to install', 'Common toolboxes included', 'Free to use'],
