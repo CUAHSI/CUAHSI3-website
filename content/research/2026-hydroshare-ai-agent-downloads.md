@@ -9,6 +9,11 @@ people_mentioned: []
 partners: []
 funding: "NSF EAR-2535162"
 awards: [nsf-2535162]
+image:
+  src: /story-images/2026-hydroshare-ai-agent-downloads.png
+  alt: "Two bar charts of HydroShare downloads by self-identified AI agents, March 2025 to September 2026. Monthly downloads stay near zero through February 2026, rise to 61 in April, peak at 649 in July (573 of them from one burst of Codex-named scripts), then 141 in August and 84 in September. Below, the number of distinct agents each month rises from 1 to a high of 7 in August, 13 in all."
+  caption: AI agents retrieving HydroShare data each month, from CUAHSI's analysis of HydroShare download records. September 2026 is a partial month (to the 29th) from a separate, filtered export, so it is not counted in the story's totals.
+  fit: contain
 published: true
 excerpt: "Downloads of HydroShare data by self-identified AI agents rose from 29 between March and December 2025 to 936 between January and August 2026, and the number of agent families active each month grew from one to seven, shaping where CUAHSI invests."
 ---

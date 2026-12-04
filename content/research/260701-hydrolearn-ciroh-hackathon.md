@@ -9,6 +9,11 @@ people_mentioned: []
 partners: [CIROH, HydroLearn]
 funding: NOAA Cooperative Institute Program (NA22NWS4320003)
 awards: [ciroh-a25-0364-s006]
+image:
+  src: /story-images/260701-hydrolearn-ciroh-hackathon.jpg
+  alt: "Participants with laptops talk around round tables in a meeting room with tall window shades."
+  caption: The in-person workshop at the CIROH Developers Conference in Salt Lake City, May 2026.
+  position: 50% 70%
 published: true
 excerpt: Twenty-two fellows from across the US and Canada (research scientists, postdocs, and graduate students) produced 11 new HydroLearn modules during a combined three-day in-person workshop and eight-day virtual hackathon, translating CIROH-developed research tools into peer-reviewed learning resources.
 ---

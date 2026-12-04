@@ -9,6 +9,11 @@ people_mentioned: [julia-masterman]
 partners: ["University of Nevada, Reno", University of Arizona, University of Washington, University of Idaho, University of Wisconsin-Madison, "University of Nevada, Las Vegas", University of Zurich, Utah State University]
 funding: "NSF EAR-2535162"
 awards: [nsf-2535162]
+image:
+  src: /story-images/2026-fall-virtual-university.png
+  alt: "A table of the eight Fall 2026 CUAHSI Virtual University modules with their instructors and institutions, the same list as in the story."
+  caption: The Fall 2026 modules, instructors and institutions.
+  fit: contain
 published: true
 excerpt: "The Fall 2026 CUAHSI Virtual University runs September 8 to December 3 with eight four-week modules taught by instructors at eight institutions, seven of them with a data competency component, and 48 students enrolled at the time of the report."
 ---

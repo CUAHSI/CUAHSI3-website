@@ -6,9 +6,11 @@ useHead({
 
 const { useCategoryColor } = await import('~/composables/useCategoryColor')
 
-// Latest highlights
+// Latest highlights: the featured card takes the newest story with a picture among the 12 newest, else the newest
+// (Jordan, 4 December 2026); the side cards the next three newest. Only the fields the cards print are loaded.
 const { data: highlights } = await useAsyncData('home-highlights', () =>
-  queryContent('research').where({ published: true }).sort({ date: -1 }).limit(4).find()
+  queryContent('research').where({ published: true }).sort({ date: -1 }).limit(12)
+    .only(['slug', 'title', 'date', 'category', 'excerpt', 'image']).find()
 )
 
 // Upcoming events
@@ -45,15 +47,15 @@ const pathways = [
 ]
 
 const homeTools = [
-  { name: 'HydroShare', kicker: 'DATA REPOSITORY', tagline: 'Publish, share, and collaborate on water data and models with a citable DOI.', tags: ['Repository', 'DOI', 'Open data'], cta: 'Open HydroShare', href: 'https://www.hydroshare.org' },
-  { name: 'CUAHSI JupyterHub', kicker: 'CLOUD COMPUTE', tagline: 'Cloud notebooks for water science analysis — no local setup, ready in seconds.', tags: ['Python', 'R', 'Cloud'], cta: 'Launch compute', href: 'https://jupyterhub.cuahsi.org' },
-  { name: 'Hydrologic Information System', kicker: 'TIME-SERIES DATA', tagline: 'Discover and access national time-series water data — map-based search plus standardized WaterOneFlow/WaterML services.', tags: ['WaterML', 'Time series', 'Map'], cta: 'Explore HIS', href: 'https://data.cuahsi.org/' },
+  { name: 'HydroShare', image: { src: '/site-images/tool-hydroshare-home.jpg', alt: 'The HydroShare home page: "HydroShare is CUAHSI\'s online collaboration environment for sharing data, models, and code", above a photo of a rainbow over forested hills and the heading "Fulfill your Data Management Plan and Formally Publish your Data".' }, kicker: 'DATA REPOSITORY', tagline: 'Publish, share, and collaborate on water data and models with a citable DOI.', tags: ['Repository', 'DOI', 'Open data'], cta: 'Open HydroShare', href: 'https://www.hydroshare.org' },
+  { name: 'CUAHSI JupyterHub', image: { src: '/site-images/tool-jupyterhub-notebook.jpg', alt: "A notebook open in CUAHSI JupyterHub: Accessing USGS water data using the dataRetrieval R package, with a photo of a USGS streamgage and a diagram of the package, and the notebook's outline in the side panel." }, kicker: 'CLOUD COMPUTE', tagline: 'Cloud notebooks for water science analysis — no local setup, ready in seconds.', tags: ['Python', 'R', 'Cloud'], cta: 'Launch compute', href: 'https://jupyterhub.cuahsi.org' },
+  { name: 'Hydrologic Information System', image: { src: '/site-images/tool-his-hydroclient.jpg', alt: 'The HydroClient map after a search around Logan, Utah: clusters of monitoring sites across the valley and mountains.' }, kicker: 'TIME-SERIES DATA', tagline: 'Discover and access national time-series water data — map-based search plus standardized WaterOneFlow/WaterML services.', tags: ['WaterML', 'Time series', 'Map'], cta: 'Explore HIS', href: 'https://data.cuahsi.org/' },
 ]
 
 // the member count, from the registry (content/members/institutions.json)
 const { names: memberNames } = await useMembers()
-const featured = computed(() => highlights.value?.[0])
-const sideHighlights = computed(() => highlights.value?.slice(1, 4) ?? [])
+const featured = computed(() => highlights.value?.find(h => h.image) ?? highlights.value?.[0])
+const sideHighlights = computed(() => (highlights.value ?? []).filter(h => h !== featured.value).slice(0, 3))
 </script>
 
 <template>
@@ -97,8 +99,9 @@ const sideHighlights = computed(() => highlights.value?.slice(1, 4) ?? [])
         <!-- Hero image + live data card -->
         <div class="relative">
           <div class="relative rounded-[16px] overflow-hidden min-h-[480px] bg-[linear-gradient(155deg,#10324c,#236193_70%)] [box-shadow:0_30px_60px_-30px_rgba(15,46,68,.5)]">
-            <div class="absolute inset-0 bg-[repeating-linear-gradient(135deg,rgba(255,255,255,.05)_0_2px,transparent_2px_22px)]"></div>
-            <span class="absolute left-5 top-5 font-mono font-bold tracking-[.1em] uppercase text-[11px] text-[rgba(255,255,255,.8)] bg-[rgba(0,0,0,.22)] p-[7px_11px] rounded-[6px]">PHOTO — FIELD TEAM GAUGING A RIVER</span>
+            <img src="/site-images/home-hero-field-course.jpg" width="1600" height="1200"
+              alt="A field course group at the edge of a mountain stream prepares a dye tracer measurement, mixing the tracer in two barrels while others look on."
+              class="absolute inset-0 w-full h-full object-cover">
           </div>
           <!-- Live gauge card: a real USGS reading, see components/GageCard.vue -->
           <GageCard />
@@ -144,7 +147,9 @@ const sideHighlights = computed(() => highlights.value?.slice(1, 4) ?? [])
       <div class="grid grid-cols-[1fr] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)] gap-[18px]">
         <div v-for="t in homeTools" :key="t.name" class="card-lift bg-white flex flex-col rounded-card overflow-hidden border border-[rgba(15,33,43,.1)]">
           <div class="relative h-[158px] bg-[repeating-linear-gradient(135deg,#e7eef3_0_14px,#dfe8ee_14px_28px)] border-b border-b-[rgba(15,33,43,.08)]">
-            <span class="absolute font-mono tracking-[.06em] left-[14px] bottom-[12px] text-[10px] text-[#43657c] bg-[rgba(255,255,255,.85)] p-[5px_9px] rounded-[5px]">SCREENSHOT — {{ t.name.toUpperCase() }}</span>
+            <!-- A screenshot of the service, top left (logo and heading) kept in view; the placeholder label until one exists -->
+            <img v-if="t.image" :src="t.image.src" :alt="t.image.alt" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-left-top">
+            <span v-else class="absolute font-mono tracking-[.06em] left-[14px] bottom-[12px] text-[10px] text-[#43657c] bg-[rgba(255,255,255,.85)] p-[5px_9px] rounded-[5px]">SCREENSHOT — {{ t.name.toUpperCase() }}</span>
           </div>
           <div class="flex flex-col flex-1 p-[22px]">
             <h3 class="font-['Schibsted_Grotesk'] font-bold text-[20px] leading-[normal] text-navy m-[0]">{{ t.name }}</h3>
@@ -236,12 +241,19 @@ const sideHighlights = computed(() => highlights.value?.slice(1, 4) ?? [])
           <span class="font-mono font-bold tracking-[.14em] uppercase text-clay text-[12px]">Latest recording</span>
           <h2 class="font-['Schibsted_Grotesk'] font-bold text-[clamp(22px,2.4vw,32px)] leading-[1.1] text-navy tracking-[-.016em] m-[14px_0_24px]">Cyberseminar archive.</h2>
           <NuxtLink to="/learn-train/cyberseminars" class="card-lift block bg-white rounded-card overflow-hidden border border-[rgba(15,33,43,.1)] no-underline">
-            <div class="relative flex items-center justify-center h-[180px] bg-[linear-gradient(155deg,#10324c,#1F6FB2)]">
-              <div class="rounded-full bg-white flex items-center justify-center w-[52px] h-[52px] opacity-[.9]">
+            <div class="relative flex items-center justify-center bg-[linear-gradient(155deg,#10324c,#1F6FB2)]" :class="latestSeminar.youtube_id ? 'aspect-video' : 'h-[180px]'">
+              <!-- The video's YouTube thumbnail (components/YouTubeThumb.vue), whole at 16:9 so a title slide is not cut. The card is
+                   half the 1240px site less padding and gap from 900px, else the width less 80px. The title follows in the card, so alt is empty. -->
+              <template v-if="latestSeminar.youtube_id">
+                <YouTubeThumb :id="latestSeminar.youtube_id" alt="" wide class="absolute inset-0"
+                  sizes="(min-width: 1240px) 556px, (min-width: 900px) calc((100vw - 128px) / 2), calc(100vw - 80px)" />
+                <div class="absolute inset-0 bg-[rgba(0,0,0,.25)]"></div>
+              </template>
+              <div class="relative rounded-full bg-white flex items-center justify-center w-[52px] h-[52px] opacity-[.9]">
                 <svg width="20" height="20" viewBox="0 0 20 20"><polygon points="7,4 17,10 7,16" fill="#0F2E44"/></svg>
               </div>
               <span v-if="latestSeminar.has_transcript" class="absolute font-mono font-bold text-[10px] tracking-[.06em] rounded-[4px] right-[14px] top-[14px] bg-[#1B7F46] text-white p-[4px_8px]">TRANSCRIPT ✓</span>
-              <span class="absolute font-mono text-[10px] rounded-[5px] left-[14px] bottom-[12px] text-[rgba(255,255,255,.85)] bg-[rgba(0,0,0,.25)] p-[5px_9px]">{{ latestSeminar.series }}</span>
+              <span class="absolute font-mono text-[10px] rounded-[5px] left-[14px] bottom-[12px] text-[rgba(255,255,255,.85)] bg-[rgba(0,0,0,.55)] p-[5px_9px]">{{ latestSeminar.series }}</span>
             </div>
             <div class="p-[18px_20px]">
               <div class="font-mono text-[10px] tracking-[.06em] text-muted mb-2">{{ fmtFullDate(latestSeminar.date) }}</div>
