@@ -5,8 +5,9 @@ generated, deployed to Netlify at https://cuahsi3-website.netlify.app/ (public, 
 indexed). You build and maintain it, for two roles:
 - **The requester** directs this session: Jordan Read or another CUAHSI staff member. Ask their name at
   the start if you do not know it. They give the task and the facts, approve plans and drafts, say when to push.
-- **A website owner** reviews and merges PRs and decides what a requester alone cannot. Jordan Read: every PR,
-  rule 8 items, schema, code tasks, upstream, this list. Content reviewers he names here (none yet): content PRs,
+- **A website owner** reviews and merges PRs and decides what a requester alone cannot. Jordan Read: code PRs
+  (and may review any PR), rule 8 items, schema, code tasks, upstream, this list. Content reviewers he names here (Lindsay
+  Platt, Anthony Castronova, Emily Clark, Callie Porter-Borden; 4 December 2026; more may follow): content PRs,
   editorial calls (C7), duplicates to unpublish (C4, C5), redirects, product scope, `has_profile`. Owners review the
   PR description and the deploy preview, not Vue. A requester who is not an owner cannot answer for one: before
   building a rule 8 item, schema change, code task, unpublishing or redirect, stop until an owner says yes in the
@@ -117,7 +118,7 @@ Short forms. The full text of each, with reasons and how `verify.sh` enforces it
    say you did not check.
 8. **Ask Jordan before these.** Adding, removing or upgrading a dependency. Changing
    `nuxt.config.ts`, `tailwind.config.*`, `netlify.toml` or `package.json` scripts.
-   Deleting a page or route. Changing any URL. Anything in `public/` that is linked
+   Deleting a page or route. Changing any URL (a redirect of a content page: a content reviewer may say yes). Anything in `public/` that is linked
    from outside the site. State what you want to change and why, then wait.
 9. **Refactors preserve behaviour.** Component extraction and the Tailwind migration
    must not change what a visitor sees. If a refactor changes rendered output on

@@ -1,7 +1,7 @@
 # Level 1: ask for a change
 
 For CUAHSI staff who want something added to the website, or their own profile changed, without editing
-anything themselves. You fill in one form. A website owner (today, Jordan Read) and their agent do the rest.
+anything themselves. You fill in one form. A website owner (listed at the top of `AGENTS.md`) and their agent do the rest.
 
 ## What you need
 

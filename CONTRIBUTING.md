@@ -21,7 +21,7 @@ It is the only way to ask. **Everything in it is public** once you submit it, so
 the item can be announced. [docs/contribute/ask.md](docs/contribute/ask.md) walks you through it, and has a
 Claude prompt that interviews you and writes the request for you.
 
-A website owner (today, Jordan) and their agent turn the request into a change. If a fact cannot be
+A website owner (listed at the top of `AGENTS.md`) and their agent turn the request into a change. If a fact cannot be
 confirmed, the owner asks you in a comment on your request. The request closes when the change goes live, and the
 owner adds the page's address to it.
 
