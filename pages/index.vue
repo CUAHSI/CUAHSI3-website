@@ -47,9 +47,9 @@ const pathways = [
 ]
 
 const homeTools = [
-  { name: 'HydroShare', kicker: 'DATA REPOSITORY', tagline: 'Publish, share, and collaborate on water data and models with a citable DOI.', tags: ['Repository', 'DOI', 'Open data'], cta: 'Open HydroShare', href: 'https://www.hydroshare.org' },
-  { name: 'CUAHSI JupyterHub', kicker: 'CLOUD COMPUTE', tagline: 'Cloud notebooks for water science analysis — no local setup, ready in seconds.', tags: ['Python', 'R', 'Cloud'], cta: 'Launch compute', href: 'https://jupyterhub.cuahsi.org' },
-  { name: 'Hydrologic Information System', kicker: 'TIME-SERIES DATA', tagline: 'Discover and access national time-series water data — map-based search plus standardized WaterOneFlow/WaterML services.', tags: ['WaterML', 'Time series', 'Map'], cta: 'Explore HIS', href: 'https://data.cuahsi.org/' },
+  { name: 'HydroShare', image: { src: '/site-images/tool-hydroshare-resource.jpg', alt: 'A HydroShare resource page: the NEON Hydrologic Data Products collection, with its authors, DOI and abstract.' }, kicker: 'DATA REPOSITORY', tagline: 'Publish, share, and collaborate on water data and models with a citable DOI.', tags: ['Repository', 'DOI', 'Open data'], cta: 'Open HydroShare', href: 'https://www.hydroshare.org' },
+  { name: 'CUAHSI JupyterHub', image: { src: '/site-images/tool-jupyterhub-notebook.jpg', alt: "A notebook open in CUAHSI JupyterHub: Accessing USGS water data using the dataRetrieval R package, with a photo of a USGS streamgage and a diagram of the package, and the notebook's outline in the side panel." }, kicker: 'CLOUD COMPUTE', tagline: 'Cloud notebooks for water science analysis — no local setup, ready in seconds.', tags: ['Python', 'R', 'Cloud'], cta: 'Launch compute', href: 'https://jupyterhub.cuahsi.org' },
+  { name: 'Hydrologic Information System', image: { src: '/site-images/tool-his-hydroclient.jpg', alt: 'The HydroClient map after a search around Logan, Utah: clusters of monitoring sites across the valley and mountains.' }, kicker: 'TIME-SERIES DATA', tagline: 'Discover and access national time-series water data — map-based search plus standardized WaterOneFlow/WaterML services.', tags: ['WaterML', 'Time series', 'Map'], cta: 'Explore HIS', href: 'https://data.cuahsi.org/' },
 ]
 
 // the member count, from the registry (content/members/institutions.json)
@@ -147,7 +147,9 @@ const sideHighlights = computed(() => (highlights.value ?? []).filter(h => h !==
       <div class="grid grid-cols-[1fr] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)] gap-[18px]">
         <div v-for="t in homeTools" :key="t.name" class="card-lift bg-white flex flex-col rounded-card overflow-hidden border border-[rgba(15,33,43,.1)]">
           <div class="relative h-[158px] bg-[repeating-linear-gradient(135deg,#e7eef3_0_14px,#dfe8ee_14px_28px)] border-b border-b-[rgba(15,33,43,.08)]">
-            <span class="absolute font-mono tracking-[.06em] left-[14px] bottom-[12px] text-[10px] text-[#43657c] bg-[rgba(255,255,255,.85)] p-[5px_9px] rounded-[5px]">SCREENSHOT — {{ t.name.toUpperCase() }}</span>
+            <!-- A screenshot of the service, top left (logo and heading) kept in view; the placeholder label until one exists -->
+            <img v-if="t.image" :src="t.image.src" :alt="t.image.alt" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-left-top">
+            <span v-else class="absolute font-mono tracking-[.06em] left-[14px] bottom-[12px] text-[10px] text-[#43657c] bg-[rgba(255,255,255,.85)] p-[5px_9px] rounded-[5px]">SCREENSHOT — {{ t.name.toUpperCase() }}</span>
           </div>
           <div class="flex flex-col flex-1 p-[22px]">
             <h3 class="font-['Schibsted_Grotesk'] font-bold text-[20px] leading-[normal] text-navy m-[0]">{{ t.name }}</h3>

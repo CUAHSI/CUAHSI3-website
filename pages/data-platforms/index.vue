@@ -17,6 +17,7 @@ const tools = [
   {
     name: 'HydroShare',
     impactTag: 'hydroshare',
+    image: { src: '/site-images/tool-hydroshare-resource.jpg', alt: 'A HydroShare resource page: the NEON Hydrologic Data Products collection, with its authors, DOI and abstract.' },
     kicker: 'DATA REPOSITORY',
     tagline: 'Publish, share, and collaborate on water data and models with a citable DOI.',
     points: ['Mint DOIs for datasets and models', 'Group spaces for labs and courses', 'Versioning and granular access control'],
@@ -27,6 +28,7 @@ const tools = [
   {
     name: 'CUAHSI JupyterHub',
     impactTag: 'jupyterhub',
+    image: { src: '/site-images/tool-jupyterhub-notebook.jpg', alt: "A notebook open in CUAHSI JupyterHub: Accessing USGS water data using the dataRetrieval R package, with a photo of a USGS streamgage and a diagram of the package, and the notebook's outline in the side panel." },
     kicker: 'CLOUD COMPUTE',
     tagline: 'Cloud notebooks for water science analysis — no local setup, ready in seconds.',
     points: ['Pre-built water science environments', 'Large-memory options for big runs', 'Share notebooks as HydroShare resources'],
@@ -37,6 +39,7 @@ const tools = [
   {
     name: 'Hydrologic Information System',
     impactTag: 'water-data-services',
+    image: { src: '/site-images/tool-his-hydroclient.jpg', alt: 'The HydroClient map after a search around Logan, Utah: clusters of monitoring sites across the valley and mountains.' },
     kicker: 'TIME-SERIES DATA',
     tagline: 'Discover and access national time-series water data — map-based search, standardized WaterOneFlow/WaterML services, and export to common formats.',
     points: ['Map-based discovery by location, variable, and date range', 'WaterOneFlow web services with standardized WaterML output', 'Connects to national observation networks'],
@@ -105,7 +108,9 @@ const tools = [
         <!-- Right: screenshot placeholder -->
         <div :class="i % 2 === 1 ? 'order-1' : ''">
           <div class="relative rounded-[12px] overflow-hidden h-[330px] bg-[repeating-linear-gradient(135deg,#e7eef3_0_14px,#dfe8ee_14px_28px)] [box-shadow:0_20px_48px_-24px_rgba(15,46,68,.22)] border border-[rgba(15,33,43,.08)]">
-            <span class="absolute font-mono tracking-[.06em] left-[14px] bottom-[14px] text-[10px] text-[#43657c] bg-[rgba(255,255,255,.9)] p-[6px_10px] rounded-[5px]">SCREENSHOT — {{ t.name.toUpperCase() }}</span>
+            <!-- A screenshot of the service, top left (logo and heading) kept in view; the placeholder label until one exists -->
+            <img v-if="t.image" :src="t.image.src" :alt="t.image.alt" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-left-top">
+            <span v-else class="absolute font-mono tracking-[.06em] left-[14px] bottom-[14px] text-[10px] text-[#43657c] bg-[rgba(255,255,255,.9)] p-[6px_10px] rounded-[5px]">SCREENSHOT — {{ t.name.toUpperCase() }}</span>
           </div>
           <!-- Related impact -->
           <div v-if="relatedImpact(t.impactTag).length" class="grid grid-cols-[1fr] gap-[18px] min-[641px]:grid-cols-[1fr_1fr] mt-[16px]">
