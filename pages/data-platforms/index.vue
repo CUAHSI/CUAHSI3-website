@@ -17,7 +17,7 @@ const tools = [
   {
     name: 'HydroShare',
     impactTag: 'hydroshare',
-    image: { src: '/site-images/tool-hydroshare-resource.jpg', alt: 'A HydroShare resource page: the NEON Hydrologic Data Products collection, with its authors, DOI and abstract.' },
+    image: { src: '/site-images/tool-hydroshare-home.jpg', alt: 'The HydroShare home page: "HydroShare is CUAHSI\'s online collaboration environment for sharing data, models, and code", above a photo of a rainbow over forested hills and the heading "Fulfill your Data Management Plan and Formally Publish your Data".' },
     kicker: 'DATA REPOSITORY',
     tagline: 'Publish, share, and collaborate on water data and models with a citable DOI.',
     points: ['Mint DOIs for datasets and models', 'Group spaces for labs and courses', 'Versioning and granular access control'],
