@@ -6,6 +6,12 @@ year: 2026
 category: research
 tags: [summer-institute, machine-learning, water-prediction, award, alumni]
 awards: [nsf-1849458, ciroh-a23-0190-s001]
+image:
+  src: /story-images/2026-lanfear-award-summer-institute-paper.jpg
+  alt: "A group of fellows, theme leaders and staff pose in a lecture hall in front of a projected slide reading Water Prediction Innovators Summer Institute, Capstone Event, July 22, 2026."
+  caption: The 2026 Summer Institute capstone, July 22, 2026.
+  credit: B. Parker
+  position: 50% 70%
 published: true
 excerpt: "\"Machine Learning for a Heterogeneous Water Modeling Framework,\" research that grew across three Water Prediction Innovators Summer Institutes, received the American Water Resources Association's 2026 Kenneth J. Lanfear Award for Outstanding Technology Paper."
 ---

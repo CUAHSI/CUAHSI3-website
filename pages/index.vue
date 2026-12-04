@@ -97,8 +97,9 @@ const sideHighlights = computed(() => highlights.value?.slice(1, 4) ?? [])
         <!-- Hero image + live data card -->
         <div class="relative">
           <div class="relative rounded-[16px] overflow-hidden min-h-[480px] bg-[linear-gradient(155deg,#10324c,#236193_70%)] [box-shadow:0_30px_60px_-30px_rgba(15,46,68,.5)]">
-            <div class="absolute inset-0 bg-[repeating-linear-gradient(135deg,rgba(255,255,255,.05)_0_2px,transparent_2px_22px)]"></div>
-            <span class="absolute left-5 top-5 font-mono font-bold tracking-[.1em] uppercase text-[11px] text-[rgba(255,255,255,.8)] bg-[rgba(0,0,0,.22)] p-[7px_11px] rounded-[6px]">PHOTO — FIELD TEAM GAUGING A RIVER</span>
+            <img src="/site-images/home-hero-field-course.jpg" width="1600" height="1200"
+              alt="A field course group in caps gathers around two large barrels of purple liquid at the edge of a mountain stream, working at the barrels while others look on."
+              class="absolute inset-0 w-full h-full object-cover">
           </div>
           <!-- Live gauge card: a real USGS reading, see components/GageCard.vue -->
           <GageCard />

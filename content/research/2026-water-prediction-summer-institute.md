@@ -9,6 +9,12 @@ people_mentioned: [jordan-read, julia-masterman]
 partners: [University of Alabama, CIROH, NOAA]
 funding: NOAA Cooperative Institute Program (NA22NWS4320003)
 awards: [ciroh-a25-0364-s008]
+image:
+  src: /story-images/2026-water-prediction-summer-institute.jpg
+  alt: "About forty people wearing name badges stand together on a wooden museum floor, photographed from a balcony above, with round tables to one side and a large skeleton hanging overhead."
+  caption: Summer Institute participants on the opening day, June 8, 2026.
+  credit: Julia Masterman
+  position: 50% 65%
 published: true
 excerpt: "The 2026 Water Prediction Innovators Summer Institute ran June 8 to July 22: 24 graduate student fellows from 21 U.S. institutions formed research teams under seven Theme Leaders, from precipitation forecasting to flood risk communication, and presented at a capstone event at the University of Alabama on July 22. Supported by CIROH with NOAA funding."
 ---

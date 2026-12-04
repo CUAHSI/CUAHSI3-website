@@ -9,6 +9,10 @@ people_mentioned: [abner-bogan, kimmy-wong, jordan-read]
 partners: [Hamilton College, University of Florida, University of Iowa, Iowa State University, University of Nebraska-Lincoln]
 funding: "NSF EAR-2535162"
 awards: [nsf-2535162]
+image:
+  src: /story-images/2026-campus-outreach-engagement-summit.jpg
+  alt: "A speaker stands at the front of a curved lecture hall beside a projected slide, while students with laptops listen from the tiered desks."
+  caption: Abner Bogan's open science talk at Hamilton College, February 10, 2026.
 published: true
 excerpt: "After an April engagement summit in Madison, CUAHSI staff identified about 15 targeted outreach efforts and 25 priority institutions with water programs but little engagement, and made campus visits to Hamilton College, the University of Florida, Iowa and Nebraska."
 ---
