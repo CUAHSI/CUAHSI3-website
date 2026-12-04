@@ -37,6 +37,10 @@ month on the same subject. Show the requester each match.
 - **Body.** In the requester's words, or your own summary of an outside article (C8): never the article's text.
   Link the thing the item is about in the body, by its name (C14). A news item summarising an article also
   sets `source_url` to it; an impact story has no `source_url` and carries the link in its body only.
+- **`full_text: true`** applies only with `source_url`: it hides the "Read full article" box when the body is
+  the whole of the page `source_url` points to. Set it only after comparing the body with that page. A body
+  shorter than its source, whoever published it (CUAHSI's own pages included), leaves it out, so the box keeps
+  the link to the full piece.
 - **`excerpt`** is one or two sentences for the lists; it is your call (C7) unless the requester wrote it.
 - **An impact story** also needs `category`, `people_mentioned` (C6: only slugs that match a profile in
   `content/team/full-team.json`, `content/board/` or `content/community/`), and `awards` (C15): the ids from
