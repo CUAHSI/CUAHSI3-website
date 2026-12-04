@@ -239,12 +239,18 @@ const sideHighlights = computed(() => (highlights.value ?? []).filter(h => h !==
           <span class="font-mono font-bold tracking-[.14em] uppercase text-clay text-[12px]">Latest recording</span>
           <h2 class="font-['Schibsted_Grotesk'] font-bold text-[clamp(22px,2.4vw,32px)] leading-[1.1] text-navy tracking-[-.016em] m-[14px_0_24px]">Cyberseminar archive.</h2>
           <NuxtLink to="/learn-train/cyberseminars" class="card-lift block bg-white rounded-card overflow-hidden border border-[rgba(15,33,43,.1)] no-underline">
-            <div class="relative flex items-center justify-center h-[180px] bg-[linear-gradient(155deg,#10324c,#1F6FB2)]">
-              <div class="rounded-full bg-white flex items-center justify-center w-[52px] h-[52px] opacity-[.9]">
+            <div class="relative flex items-center justify-center bg-[linear-gradient(155deg,#10324c,#1F6FB2)]" :class="latestSeminar.youtube_id ? 'aspect-video' : 'h-[180px]'">
+              <!-- The video's YouTube thumbnail, as on the cyberseminar cards (components/CyberseminarCard.vue), whole at 16:9 so a title
+                   slide is not cut; hqdefault is 4:3 with bars, which the 16:9 box crops off. The title follows in the card, so alt is empty. -->
+              <template v-if="latestSeminar.youtube_id">
+                <img :src="`https://img.youtube.com/vi/${latestSeminar.youtube_id}/hqdefault.jpg`" alt="" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-[rgba(0,0,0,.25)]"></div>
+              </template>
+              <div class="relative rounded-full bg-white flex items-center justify-center w-[52px] h-[52px] opacity-[.9]">
                 <svg width="20" height="20" viewBox="0 0 20 20"><polygon points="7,4 17,10 7,16" fill="#0F2E44"/></svg>
               </div>
               <span v-if="latestSeminar.has_transcript" class="absolute font-mono font-bold text-[10px] tracking-[.06em] rounded-[4px] right-[14px] top-[14px] bg-[#1B7F46] text-white p-[4px_8px]">TRANSCRIPT ✓</span>
-              <span class="absolute font-mono text-[10px] rounded-[5px] left-[14px] bottom-[12px] text-[rgba(255,255,255,.85)] bg-[rgba(0,0,0,.25)] p-[5px_9px]">{{ latestSeminar.series }}</span>
+              <span class="absolute font-mono text-[10px] rounded-[5px] left-[14px] bottom-[12px] text-[rgba(255,255,255,.85)] bg-[rgba(0,0,0,.55)] p-[5px_9px]">{{ latestSeminar.series }}</span>
             </div>
             <div class="p-[18px_20px]">
               <div class="font-mono text-[10px] tracking-[.06em] text-muted mb-2">{{ fmtFullDate(latestSeminar.date) }}</div>
