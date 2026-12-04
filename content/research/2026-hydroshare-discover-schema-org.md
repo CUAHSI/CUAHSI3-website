@@ -9,6 +9,11 @@ people_mentioned: []
 partners: [DataONE]
 funding: "NSF EAR-2535162"
 awards: [nsf-2535162]
+image:
+  src: /story-images/2026-hydroshare-discover-schema-org.jpg
+  alt: "The HydroShare Discover page: a search box and filters for keywords, author, funder, coverage, content type and availability beside a list of published resources, one opened to show its authors, keywords, abstract and a map of its coverage across the United States."
+  caption: The new HydroShare Discover page, as shown at CUAHSI's annual membership meeting, December 1, 2026.
+  fit: contain
 published: true
 excerpt: "CUAHSI released a new HydroShare Discover interface in the second quarter of 2026, built on schema.org metadata that is generated automatically for each resource, and extended that metadata toward a DataCite-based profile ahead of a new FAIRness baseline scan."
 ---
