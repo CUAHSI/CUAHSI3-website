@@ -18,8 +18,6 @@ const dateLabel = computed(() => {
   return d && !isNaN(d.getTime()) ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : ''
 })
 
-function ytThumb(id: string) { return `https://img.youtube.com/vi/${id}/mqdefault.jpg` }
-
 // When a card opens it can move to a row of its own, so bring it to the top of the screen
 // (below the sticky header, see scroll-mt on the root). Client only; never runs during the build.
 const root = ref<HTMLElement | null>(null)
@@ -67,7 +65,9 @@ watch(isOpen, (open) => {
     <div v-if="!isOpen" ref="thumbEl" class="relative cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-water h-[160px]" @click="$emit('toggle')"
       :role="seminar.youtube_id ? 'button' : undefined" :tabindex="seminar.youtube_id ? 0 : undefined" :aria-label="seminar.youtube_id ? `Play video: ${seminar.title}` : undefined"
       @keydown.enter.prevent="onThumbKey" @keydown.space.prevent="onThumbKey">
-      <img v-if="seminar.youtube_id" :src="ytThumb(seminar.youtube_id)" :alt="seminar.title" class="w-full h-full object-cover" />
+      <!-- Three columns of the 1240px site from 900px, two from 640px, else one (pages/learn-train/cyberseminars/index.vue) -->
+      <YouTubeThumb v-if="seminar.youtube_id" :id="seminar.youtube_id" :alt="seminar.title" class="block w-full h-full"
+        sizes="(min-width: 1240px) 375px, (min-width: 900px) calc((100vw - 116px) / 3), (min-width: 640px) calc((100vw - 98px) / 2), calc(100vw - 80px)" />
       <div v-else class="w-full h-full flex items-center justify-center bg-[linear-gradient(150deg,#10324c,#1F6FB2)]">
         <span class="font-mono font-bold tracking-[.1em] text-[11px] text-[rgba(255,255,255,.7)]">NO VIDEO YET</span>
       </div>
