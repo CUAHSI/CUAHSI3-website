@@ -131,7 +131,8 @@ and report both counts with denominators. In the PR, list every page
 whose visible content changes and what changes on it, as a visual review list.
 
 **New content item.** The requester gives a draft (theirs or a colleague's): an event, a news item, a job,
-an impact story. Run the duplicate check (C4). Choose the collection and say why (C7). Write
+an impact story. For an event, a news item, an impact story or a profile update, the skills in `.claude/skills/`
+(add-event, add-news-item, update-team-profile, then contribute) carry these steps for that type. Run the duplicate check (C4). Choose the collection and say why (C7). Write
 the file from the collection's schema, named by the pattern in C13. Fill only what the draft
 supports (C3), and link the item's primary source (C14). Show the requester the frontmatter and the
 "To verify" list before committing, unless rule 4's standing yes covers the PR (the PR then shows them). Then "Content PR". An event supplied directly by a staff member, with no newsletter,

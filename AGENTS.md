@@ -53,7 +53,8 @@ agent/reports/     dated reports you produce (reconcile, audits, the Phase 1 eva
 docs/              rules, footguns and procedures in full (see "Where the rest lives")
 .agent/            scratch space, gitignored. Diffs for the reviewer, build baselines.
 .claude/           Claude Code: rules/ (path-scoped rule files), agents/reviewer.md, hooks/guard.mjs,
-                   settings.json (see CLAUDE.md)
+                   settings.json (see CLAUDE.md), skills/ (staff contributions: contribute, add-event,
+                   add-news-item, update-team-profile; other tools: open the SKILL.md by hand)
 .github/pull_request_template.md  the PR description format
 ```
 

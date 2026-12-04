@@ -130,8 +130,8 @@ can ask to change your own entry only.
   - lists added for you: up to 4 impact stories and 4 newsletter issues that name you, and cyberseminars
     you spoke in.
 
-**Only some people have a profile page.** 6 of the 22 people on the team page have one; for everyone else
-the page does not exist yet. Your bio, fun fact and links are kept, but they show nowhere until it is turned
+**Only some people have a profile page** (the team page links them); for everyone else the page does not
+exist yet. Your bio, fun fact and links are kept, but they show nowhere until it is turned
 on. Whether yours is turned on is a website owner's decision: ask in your request.
 
 **Facts it needs.** The new text or links, exactly as you want them; for a photo, the image file. Leave out
