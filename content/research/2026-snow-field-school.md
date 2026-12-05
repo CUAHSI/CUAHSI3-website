@@ -18,7 +18,7 @@ published: true
 excerpt: Julia Masterman facilitated the 2026 Snow Measurement Field School at Snow Mountain Ranch in Granby, CO (January 5–9), bringing together 25 students and 7 instructors for a week-long progression from snow pit fundamentals to student-designed mini field campaigns, with visits to a SNOTEL site and Fraser Experimental Forest.
 ---
 
-The 2026 Snow Measurement Field School took place January 5–9 at the YMCA of the Rockies, Snow Mountain Ranch in Granby, Colorado, facilitated by CUAHSI Science Education and Outreach Specialist Julia Masterman.
+The 2026 Snow Measurement Field School took place January 5–9 at the YMCA of the Rockies, Snow Mountain Ranch in Granby, Colorado, facilitated by CUAHSI Science Education and Outreach Specialist [Julia Masterman](/about/team/julia-masterman).
 
 Twenty-five students and seven instructors participated in a structured week-long curriculum that progressed from fundamental snow pit digging and measurement techniques on day one through to student-designed mini field campaigns by week's end. The program provided training in methods for high-quality field snow measurements alongside greater context for remote sensing approaches.
 

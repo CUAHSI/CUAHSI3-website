@@ -21,7 +21,7 @@ In June 2024 and January 2025, virtual and in-person workshops brought together 
 
 Fellows designed modules centered on real-world problems of practice, bridging the gap between theoretical knowledge and applied water prediction research across a wide range of CIROH-aligned topics:
 
-**Sushant Mehan and Ryan Wallace** developed a module on managing harmful algal blooms. **Pawan Thapa** applied his background in geoinformatics to design a module on climate change and culvert analysis. **Ryan Johnson and Irene Garousi-Nejad** drew on their experiences in hydroinformatics and snow modeling to contribute a new module. **Wouter Knoben and Diana Spieler** adapted their open-access teaching materials for HydroLearn, making them more accessible and sustainable for instructors worldwide. **Laura Rosales Lagarde** partnered with **Rachel Housego** to create a module exploring hurricanes, groundwater, and floods, while simultaneously building their own skills in Python and instructional design.
+**Sushant Mehan and Ryan Wallace** developed a module on managing harmful algal blooms. **Pawan Thapa** applied his background in geoinformatics to design a module on climate change and culvert analysis. **Ryan Johnson and [Irene Garousi-Nejad](/about/team/irene-garousi-nejad)** drew on their experiences in hydroinformatics and snow modeling to contribute a new module. **Wouter Knoben and Diana Spieler** adapted their open-access teaching materials for HydroLearn, making them more accessible and sustainable for instructors worldwide. **Laura Rosales Lagarde** partnered with **Rachel Housego** to create a module exploring hurricanes, groundwater, and floods, while simultaneously building their own skills in Python and instructional design.
 
 ## What Fellows said
 

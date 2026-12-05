@@ -10,15 +10,24 @@ const person = computed(() => {
 })
 const notFound = computed(() => !person.value)
 useHead({ title: computed(() => person.value ? person.value.name : 'Not found') })
-const { data: extendedProfile } = await useAsyncData(`team-md-${slug}`, () =>
-  queryContent('team').where({ slug, _extension: 'md' }).findOne().catch(() => null)
+// A list, not a single document: with no content/team/<slug>.md a single-document query gives null, which the page
+// reads as "not fetched" when it hydrates, so the browser re-runs the query against a file the build never wrote
+// (a 404). An empty list is kept.
+const { data: profileDocs } = await useAsyncData(`team-md-${slug}`, () =>
+  queryContent('team').where({ slug, _extension: 'md' }).find().catch(() => [])
 )
+const extendedProfile = computed(() => profileDocs.value?.[0] ?? null)
 const { data: relatedHighlights } = await useAsyncData(`team-hi-${slug}`, () =>
   queryContent('research').where({ published: true, people_mentioned: { $contains: slug } }).sort({ date: -1 }).limit(4).find().catch(() => [])
 )
 const { data: relatedNewsletters } = await useAsyncData(`team-nl-${slug}`, () =>
   queryContent('newsletter').where({ published: true, people_mentioned: { $contains: slug } }).sort({ date: -1 }).limit(4).find().catch(() => [])
 )
+const { data: newsMentions } = await useAsyncData(`team-news-${slug}`, () =>
+  queryContent('news').where({ published: true, people_mentioned: { $contains: slug } }).sort({ date: -1 }).only(['_path', 'slug', 'title', 'date']).find().catch(() => [])
+)
+// queryContent('news') also matches /newsletter/ (footgun 1), whose issues name staff too: filter, then take four
+const relatedNews = computed(() => (newsMentions.value ?? []).filter(n => n._path?.startsWith('/news/')).slice(0, 4))
 const { data: seminars } = await useAsyncData('team-seminars', () =>
   queryContent('cyberseminars').where({ published: true }).find().catch(() => [])
 )
@@ -80,6 +89,13 @@ function fmtDate(d: string) { return new Date(d).toLocaleDateString('en-US', { m
         </div>
         <!-- Sidebar -->
         <div>
+          <div v-if="relatedNews.length" class="rounded-[10px] mb-4 border border-[rgba(15,33,43,.1)] p-[16px]">
+            <p class="font-mono font-bold tracking-[.08em] uppercase text-muted mb-3 text-[10px]">News</p>
+            <NuxtLink v-for="n in relatedNews" :key="n.slug" :to="`/community/news/${n.slug}`"
+              class="block py-2 arrow-row font-['Hanken_Grotesk'] font-normal text-[12.5px] leading-[normal] text-water no-underline border-b border-b-[rgba(15,33,43,.06)]">
+              {{ n.title }}
+            </NuxtLink>
+          </div>
           <div v-if="relatedNewsletters?.length" class="rounded-[10px] mb-4 border border-[rgba(15,33,43,.1)] p-[16px]">
             <p class="font-mono font-bold tracking-[.08em] uppercase text-muted mb-3 text-[10px]">Newsletter appearances</p>
             <NuxtLink v-for="n in relatedNewsletters" :key="n.slug" :to="`/community/newsletter/${n.slug}`"

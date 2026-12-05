@@ -4,6 +4,7 @@ slug: water-science-exchange-2026
 date: 2026-12-03
 excerpt: "CUAHSI's first Water Science Exchange, Water in Working Landscapes, drew 68 attendees to the University of Missouri on November 12 to 14, 2026, for plenaries, a panel, an AI forum, posters, 13 workshops and three tours. The full program is here."
 tags: [water-science-exchange, community, workshops, Midwest]
+people_mentioned: [jordan-read, kimmy-wong, lindsay-platt, abner-bogan, tony-castronova, julia-masterman]
 published: true
 ---
 
@@ -74,10 +75,10 @@ The University of Missouri has metered visitor parking lots attendees can use. P
 *Location: Christopher S. Bond Life Sciences Center. Note: Lunch is not provided on Thursday; plan to eat before registration.*
 
 - **1:00 – 1:30 pm:** Registration opens. Monsanto Lobby, Bond Life Sciences Center
-- **1:30 – 2:00 pm:** Welcome and opening remarks. Dr. Jordan Read, CEO, CUAHSI; Dr. Patrick Market, Director, School of Natural Resources, University of Missouri. Monsanto Auditorium, Bond Life Sciences Center
+- **1:30 – 2:00 pm:** Welcome and opening remarks. Dr. [Jordan Read](/about/team/jordan-read), CEO, CUAHSI; Dr. Patrick Market, Director, School of Natural Resources, University of Missouri. Monsanto Auditorium, Bond Life Sciences Center
 - **2:00 – 3:00 pm:** Panel Discussion: Water In Working Landscapes. Sherry Hunt, USDA - Agricultural Research Service; Mike Stambaugh, University of Missouri; Rebecca North, University of Missouri; Sushant Mehan, South Dakota State University; Moderator: Robin M. Rotman, University of Missouri. Monsanto Auditorium, Bond Life Sciences Center
 - **3:00 – 3:30 pm:** Break
-- **3:30 – 5:30 pm, choose one:** Leveraging HydroShare for Collaborative Research Data Management. Instructor: Kimberlee Wong, CUAHSI. Conf. Room 107, Bond Life Sciences Center
+- **3:30 – 5:30 pm, choose one:** Leveraging HydroShare for Collaborative Research Data Management. Instructor: [Kimberlee Wong](/about/team/kimmy-wong), CUAHSI. Conf. Room 107, Bond Life Sciences Center
 - **3:30 – 5:30 pm, choose one:** Human-Centered AI in Water Science. Instructor: Sushant Mehan, South Dakota State University. Conf. Room 171, Bond Life Sciences Center
 - **3:30 – 5:30 pm, choose one:** Agricultural Remote Sensing with Cloud Platforms and Geospatial Foundation Models. Instructor: Mohamed Abdelkader and Humberto Vergara, University of Iowa. Conf. Room 572, Bond Life Sciences Center
 - **6:00 – 8:00 pm:** Welcome Dinner\*. Hosted by the University of Missouri. Talk by Dr. Robert Myers, Director, Center for Regenerative Agriculture, University of Missouri. Stotler Lounge, Memorial Union, 518 Hitt St
@@ -91,7 +92,7 @@ The University of Missouri has metered visitor parking lots attendees can use. P
 - **8:00 – 11:00 am:** Registration open. Monsanto Lobby
 - **8:30 – 9:15 am:** Keynote: From Research to Impact: USDA-ARS Hydraulic Engineering Innovations since 1940. Sherry Hunt, USDA - Agricultural Research Service. Monsanto Auditorium, Bond Life Sciences Center
 - **9:15 – 9:50 am:** Community Capacity for Water Science. Jordan Read, CUAHSI. Monsanto Auditorium, Bond Life Sciences Center
-- **9:50 – 10:30 am:** Community Spotlight on Data Publishing. Lindsay Platt, CUAHSI. Monsanto Auditorium, Bond Life Sciences Center
+- **9:50 – 10:30 am:** Community Spotlight on Data Publishing. [Lindsay Platt](/about/team/lindsay-platt), CUAHSI. Monsanto Auditorium, Bond Life Sciences Center
 - **10:30 – 10:40 am:** Break
 - **10:40 am – 12:10 pm:** Special Topics Forum: AI in the Water Sciences. Jordan Read, CUAHSI. Monsanto Auditorium then Atrium, Bond Life Sciences Center
 - **12:10 – 1:00 pm:** Lunch and poster setup. Atrium, Bond Life Sciences Center
@@ -110,13 +111,13 @@ The University of Missouri has metered visitor parking lots attendees can use. P
 
 *Location: Lafferre Hall. Reminder: Bring a laptop.*
 
-- **8:30 – 10:30 am:** Essential Geospatial Data and Coding Skills for Water Science Researchers. Instructors: Abner Bogan and Tony Castronova, CUAHSI. Lafferre Hall E3510
+- **8:30 – 10:30 am:** Essential Geospatial Data and Coding Skills for Water Science Researchers. Instructors: [Abner Bogan](/about/team/abner-bogan) and [Tony Castronova](/about/team/tony-castronova), CUAHSI. Lafferre Hall E3510
 - **8:30 am – 12:00 pm:** Using GRIME AI Software for Your Camera-based Water Research Projects. Instructors: Troy Gilmore, University of Nebraska–Lincoln; Mary Harner, University of Nebraska at Kearney. Lafferre Hall E3508
 - **8:30 – 10:30 am:** Predicting Flash Floods in Working Landscapes, Module 1: Quantitative Precipitation Estimation from Radar and Satellite. Instructors: Santiago Henao Gomez, Mohamed Abdelkader, and Humberto Vergara, University of Iowa. Lafferre Hall E3509
 - **10:40 am – 12:30 pm:** Using Participatory GIS for Stakeholder Engagement in Environmental Restoration. Instructors: Aidan David-Pennington, Melissa Jones, and Robin M. Rotman, University of Missouri. Lafferre Hall E3510
 - **10:40 am – 12:30 pm:** Predicting Flash Floods in Working Landscapes, Module 2: Distributed Hydrologic Simulation of Flash Flood Events. Instructors: Santiago Henao Gomez, Mohamed Abdelkader, and Humberto Vergara, University of Iowa. Lafferre Hall E3509
 - **12:30 – 1:30 pm:** Lunch provided. Lafferre Hall
-- **12:30 – 1:30 pm:** Lunch and Learn: CUAHSI in the Classroom: Expanding Instructor Capacity with CVU and HydroLearn. Instructor: Julia Masterman, CUAHSI. Lafferre Hall E3508
+- **12:30 – 1:30 pm:** Lunch and Learn: CUAHSI in the Classroom: Expanding Instructor Capacity with CVU and HydroLearn. Instructor: [Julia Masterman](/about/team/julia-masterman), CUAHSI. Lafferre Hall E3508
 - **12:30 – 1:30 pm:** Data Bites Lunch: Discuss data highlights & challenges with colleagues during lunch. Lafferre Hall E3511
 - **1:30 – 3:00 pm:** From Images to Insights: AI, Machine Learning, and Computer Vision for Water Resources Monitoring. Instructor: Masoumeh Hashemi, Utah State University. Lafferre Hall E3508
 - **1:30 – 3:30 pm:** Overview of Federal Open Water Data: NASA, NOAA, USGS River Data. Instructor: Kimberlee Wong, CUAHSI. Lafferre Hall E3510

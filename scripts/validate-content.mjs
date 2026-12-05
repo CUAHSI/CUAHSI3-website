@@ -175,7 +175,7 @@ for (const c of selected) {
       const slugOf = typeof data.slug === 'string' ? data.slug : null
       if (slugOf) (refs.slugs.get(c.name) ?? refs.slugs.set(c.name, []).get(c.name)).push({ id: file, slug: slugOf })
       if (c.name === 'team (.md)' && slugOf) refs.teamMdSlugs.push({ file, slug: slugOf })
-      if (c.name === 'newsletter' || c.name === 'research') {
+      if (c.name === 'newsletter' || c.name === 'research' || c.name === 'news') {
         for (const v of Array.isArray(data.people_mentioned) ? data.people_mentioned : []) refs.people.push({ file, value: v, yamlFailed: problems.length > 0 })
       }
       if (c.name === 'research') {
@@ -300,7 +300,7 @@ if (teamSlugs.size && refs.people.length) {
   }
   const checkedText = `${refs.people.length} references in ${new Set(refs.people.map(p => p.file)).size} files, ${new Set(refs.people.map(p => p.value)).size} distinct values, against ${teamSlugs.size} staff slugs`
   xref.push({
-    title: 'No people_mentioned value is a probable typo of a staff slug (newsletter and research)',
+    title: 'No people_mentioned value is a probable typo of a staff slug (news, newsletter and research)',
     checked: `${bad.size} non-staff values compared with ${teamSlugs.size} staff slugs; ${checkedText}`,
     problems: typos,
   })
@@ -311,7 +311,7 @@ if (teamSlugs.size && refs.people.length) {
     info.push({ title: 'people_mentioned: not a staff slug; not compared with profiles because board and community were not both selected: unresolved, informational', checked: checkedText, items: unchecked })
   }
 } else {
-  skippedXref.push('people_mentioned values vs staff slugs: needs team/full-team.json and newsletter or research, and found none of one or the other')
+  skippedXref.push('people_mentioned values vs staff slugs: needs team/full-team.json and news, newsletter or research, and found none of one or the other')
 }
 if (teamSlugs.size && refs.teamMdSlugs.length) {
   const mdBad = refs.teamMdSlugs.filter(t => !teamSlugs.has(t.slug))
