@@ -7,6 +7,11 @@ category: training
 tags: [CyberWater, modeling, workflows, training]
 partners: [University of Pittsburgh, Indiana University Indianapolis]
 awards: [nsf-2209833-pitt-subaward]
+image:
+  src: /story-images/2026-cyberwater2-training-recap.png
+  alt: "A CyberWater workflow open in the VisTrails editor: modules for time range, space range, daily VIC forcing, unit conversions, a French Creek elevation model, a VIC agent, a routing agent and a USGS agent, wired together and ending in a chart module whose settings are outlined in red."
+  caption: A workflow that couples the VIC model with a routing agent and compares the simulated streamflow with USGS measurements, from the training's slides.
+  fit: contain
 published: true
 excerpt: "CUAHSI and the CyberWater2 project team ran a virtual training on CyberWater, a framework for linking models, data and computing into reproducible workflows, for 47 participants from at least 24 institutions in five countries."
 ---

@@ -9,6 +9,11 @@ people_mentioned: [lindsay-platt]
 partners: [DataONE]
 funding: NSF EAR-1849458
 awards: [nsf-1849458]
+image:
+  src: /story-images/2025-hydrofair-assessment.png
+  alt: "Box plots of the share of 52 FAIR checks passed by published HydroShare resources, from 2016 to 2026: the medians rise from about 40 percent to about 48 percent, and a shaded band at the end of 2022 is labelled Introduced human in the loop metadata review."
+  caption: Published HydroShare resources against DataONE's 52 FAIR checks in a later evaluation, November 2026, from a CUAHSI poster for the December 2026 AGU meeting.
+  fit: contain
 published: true
 excerpt: CUAHSI and DataONE completed the first systematic FAIR assessment of HydroShare resources using the MetaDig framework, evaluating all public and published datasets against 52 criteria across Findability, Accessibility, Interoperability, and Reusability. Published resources pass 38–48% of criteria; public resources pass 25–40%, establishing a measurable baseline for future improvement.
 ---

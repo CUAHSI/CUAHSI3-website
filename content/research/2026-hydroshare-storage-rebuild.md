@@ -9,6 +9,11 @@ people_mentioned: []
 partners: [Utah State University]
 funding: "NSF EAR-2535162"
 awards: [nsf-2535162]
+image:
+  src: /story-images/hydroshare-ci-architecture-2024.png
+  alt: "A diagram of CUAHSI's cyberinfrastructure: authentication and authorization, and cloud monitoring and backup, above the HydroShare ecosystem (Publish, Workflows, Timeseries and Discover), which rests on cloud storage (a timeseries database, object-based storage and a metadata catalog) and links to third-party storage."
+  caption: CUAHSI's 2024 diagram of HydroShare's cloud architecture. The object-based storage at the bottom is the layer rebuilt in 2026.
+  fit: contain
 published: true
 excerpt: "When MinIO ended development of its community edition, the object storage software under HydroShare, CUAHSI rebuilt quota management, external storage and direct S3 access on Google Cloud Storage, removing a component that accounted for roughly a quarter of HydroShare's compute costs, and the effect on costs is still being measured."
 ---

@@ -8,6 +8,11 @@ tags: [national-water-model, parflow, cloud-computing, hydrologic-modeling, cybe
 people_mentioned: [tony-castronova]
 funding: "NSF award 1835818"
 awards: [nsf-1835818]
+image:
+  src: /story-images/2024-data-subsetter.jpg
+  alt: "The CUAHSI Domain Subsetter's welcome page: a paragraph of introduction above two maps of the United States, one of National Water Model streams and one of the ParFlow-CONUS domain."
+  caption: The Domain Subsetter's welcome page, December 2026.
+  fit: contain
 published: true
 excerpt: CUAHSI upgraded and expanded its Data Subsetter service, enabling researchers to work with broader geographic regions and multiple versions of the National Water Model and ParFlow-CONUS without requiring extensive local computational resources.
 ---

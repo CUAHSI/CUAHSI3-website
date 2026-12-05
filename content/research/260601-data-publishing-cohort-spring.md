@@ -9,6 +9,11 @@ people_mentioned: []
 partners: []
 funding: NSF EAR-2535162
 awards: [nsf-2535162]
+image:
+  src: /story-images/260601-data-publishing-cohort-spring.png
+  alt: "HydroShare's Submit resource for permanent publication dialog: a warning that the content, title and authorship cannot be edited once the resource is published, a list of missing recommended elements (funding agency, coverage), and Cancel and Continue buttons."
+  caption: The last step in publishing a HydroShare resource, from the cohort's slides.
+  fit: contain
 published: true
 excerpt: CUAHSI's second Data Publishing Program cohort, Get Your Data Across the Finish Line, brought together 20 participants from 20 institutions across career stages to build out HydroShare resources over six sessions, with peer review and one-on-one coaching support.
 ---

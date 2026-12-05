@@ -9,6 +9,11 @@ people_mentioned: [julia-masterman]
 partners: [University of Wisconsin-Madison, Utah State University, Virginia Tech, University of Washington, University of Kansas]
 funding: NSF EAR-1849458
 awards: [nsf-1849458]
+image:
+  src: /story-images/2025-virtual-university-74-students.png
+  alt: "The 2025 CVU Course Catalogue: a grid of nine modules in three four-week blocks from September 3 to December 9, in four weekly time slots, each with its title, instructor and university logo."
+  caption: The Fall 2025 modules and their instructors.
+  fit: contain
 published: true
 excerpt: The Fall 2025 CUAHSI Virtual University enrolled 74 students across nine modules at nine institutions, adding three new instructors and two new institutions to the program, and introducing a new Data Competency talk delivered to six of nine modules to strengthen foundational data literacy across the cohort.
 ---
