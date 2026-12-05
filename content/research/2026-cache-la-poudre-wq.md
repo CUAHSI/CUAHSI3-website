@@ -9,6 +9,11 @@ people_mentioned: []
 partners: [Colorado State University, Radical Open Science Syndicate]
 funding: null
 awards: []
+image:
+  src: /story-images/2026-cache-la-poudre-wq.jpg
+  alt: "The coverage section of the dataset's HydroShare page: a box over the Cache la Poudre watershed on a map reaching east to Fort Collins, Colorado, beside its coordinates and a start date of March 1, 2025 and end date of November 17, 2025."
+  caption: The dataset's coverage on HydroShare, December 2026.
+  fit: contain
 published: true
 excerpt: A new HydroShare resource from Colorado State's Radical Open Science Syndicate aggregates 15-minute water quality observations from monitoring stations across the Cache la Poudre River watershed, including raw and quality-controlled data, detailed metadata, QA/QC documentation, and reproducible data workflow code.
 ---

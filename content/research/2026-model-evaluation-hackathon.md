@@ -9,6 +9,11 @@ people_mentioned: [danielle-tijerina-kreuzer, irene-garousi-nejad, tony-castrono
 partners: [Princeton University, University of Arizona]
 funding: null
 awards: [nsf-2410992-princeton-subaward]
+image:
+  src: /story-images/2026-model-evaluation-hackathon.jpg
+  alt: "A map of the contiguous United States with a dot at each streamgage, coloured by the relative bias of simulated streamflow on a scale from minus 1 (red) to 1 (blue); many gages in the central plains are dark blue."
+  caption: Relative bias of ParFlow-CONUS2 streamflow at gages across the United States, water year 2003, from the hackathon's slides.
+  fit: contain
 published: true
 excerpt: A three-day hackathon co-organized by CUAHSI brought together hydrologic modelers to co-design an open, community-driven model evaluation framework, successfully evaluating ParFlow-CONUS, NWM, VIC, SUMMA, and iSnowbal outputs against USGS and SNOTEL observations using shared Jupyter workflows.
 ---

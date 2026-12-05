@@ -9,6 +9,11 @@ people_mentioned: [tony-castronova]
 partners: [Northeastern University, NOAA, CIROH]
 funding: "NOAA NA22NWS4320003 via CIROH"
 awards: [ciroh-a22-0357-s001]
+image:
+  src: /story-images/2025-floodsavvy.jpg
+  alt: "The FloodSavvy home page: the heading Translating NOAA's National Water Model data into easy-to-understand flood risk insights, over a map with areas outlined in purple and a chart of historical streamflow for the Roaring River."
+  caption: FloodSavvy's home page, December 2026.
+  fit: contain
 published: true
 excerpt: CUAHSI and the Global Resilience Institute at Northeastern University released FloodSavvy, a web application combining National Water Model predictions with Flood Inundation Mapping to support local resilience planning across six communities in Vermont and Missouri.
 ---
