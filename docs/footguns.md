@@ -38,7 +38,8 @@ Every one of these cost real debugging time. Most failed silently; the third is 
    rendered children. Symptom: the right content flashes, then a neighbour's replaces
    it. Use one stable keyed element per iteration. Do not switch element types
    mid-list.
-5. **`findOne()` throws when nothing matches.** Always `.findOne().catch(() => null)`. `npm run lint` fails a `findOne()` not directly followed by `.catch`.
+5. **`findOne()` throws when nothing matches.** Always `.findOne().catch(() => null)`. `npm run lint` fails a `findOne()` not directly followed by `.catch`. A `null` kept
+   on a built page has its own problem: footgun 19.
 6. **`throw createError()` inside `setup()` breaks client-side navigation in dev.**
    Use a `notFound` computed that the template renders conditionally (as in
    `pages/community/news/[slug].vue`); `verify.sh` fails a `throw createError` in `pages/` or `components/`.
@@ -146,3 +147,26 @@ Every one of these cost real debugging time. Most failed silently; the third is 
     contains mismatches" at both widths. `verify.sh --build` passed. Fixed by putting the link on its own bold line under
     `#### CUAHSI Town Hall`; the smoke test then passed 434 of 434. `verify.sh` check 8g fails a `##` to `####` line in `content/`
     with a markdown link (none on `main`, none after the fix); it also fails a bare URL, a reference link `][` or a raw `<a ` in such a heading, which should nest the same way (not tried).
+19. **A `useAsyncData` that returns `null` on a built page makes the browser fetch again, and a 404 follows.** Found on 5 December 2026
+    by CI's smoke test on content/staff-profile-links (CUAHSI/CUAHSI3-website#185), after the PR was opened. It should not have got that
+    far: the local smoke run before the PR had shown the same 10 failures and I read only its last line as a pass, and the reviewer had
+    predicted exactly this failure, a prediction I dismissed with that misread count. That branch gave five staff with no
+    `content/team/<slug>.md` a profile page. `pages/about/team/[slug].vue` asked for the `.md` with `findOne().catch(() => null)`
+    (footgun 5's form), so the build stored `null`. In Nuxt 3.21.11 (`node_modules/nuxt/dist/app/composables/asyncData.js`) a value from
+    the build is used during hydration only `if (cachedData != null)`, so the browser re-ran the query against
+    `/api/_content/query/<hash>.<integrity>.json`, a file the build never wrote, and logged "Failed to load resource: 404" at both
+    widths. The same cause had sat in `tests/e2e/known-failures.txt` since 15 November 2026 (found the day before) for two older
+    profiles, with the reading "the null profile query is re-run in the browser". `verify.sh --build` passed. Fixed in that PR by
+    querying a list and taking `[0]` in a computed; the five pages and the two listed ones then passed (456 of 456) and the two lines
+    left the list. Of the 25 lines in pages, components and composables that end `.catch(() => null)` on 5 December 2026, two return a
+    list rather than `null` (`pages/member-portal/index.vue`, `composables/useMembers.ts`) and 22 match on every page the build writes
+    today (the file exists, or the page is a `[slug]` page, which the build writes for each slug an internal link names: a link to an
+    unpublished or mistyped slug would build a not-found page with a `null` payload, this footgun again); the last, the observatory
+    narrative in `pages/critical-zone-science/observatories/[slug].vue`, has a published `.md` for each of the 10 observatories today. A
+    pattern in the source cannot tell which of these can miss, so the check reads the build instead: `verify.sh --build` check 17
+    (`scripts/check-null-payloads.mjs`) reads every page's `_payload.json` and fails a stored `useAsyncData` value that is `null` or
+    `undefined`; it also reads the `_errors` map in the page's inline payload (`index.html`), since a query that threw during the build
+    stores no value at all and is re-run the same way (the reviewer found that gap; queries with no `.catch`, such as the `.find()` in
+    `pages/community/index.vue`, could throw). On 5 December 2026 it read 206 pages and 525 values and found none null and none thrown;
+    a copy of Henok's page edited to show a thrown query failed; on the payloads of PR 185's first deploy preview (before the fix) it
+    failed `/about/team/henok-tedla/` for `team-md-henok-tedla` and passed `/about/team/jordan-read/`, which has a `.md`.

@@ -221,6 +221,8 @@ if [ "$1" = "--build" ]; then
     mout=$(node scripts/check-member-emails.mjs 2>&1) && ok "$(echo "$mout" | head -1)" || { fail "member email check:"; echo "$mout" | sed 's/^/      /'; }
     # 16. No USGS API key header or parameter anywhere in the built site (the key is added by the edge function, on the server).
     kout=$(node scripts/check-no-api-key.mjs 2>&1) && ok "$(echo "$kout" | head -1)" || { fail "API key check:"; echo "$kout" | sed 's/^/      /'; }
+    # 17. No page's stored useAsyncData value is null (footgun 19): the browser would re-run that query against a file the build never wrote.
+    nout=$(node scripts/check-null-payloads.mjs 2>&1) && ok "$(echo "$nout" | head -1)" || { fail "null payload check:"; echo "$nout" | sed 's/^/      /'; }
   else fail "build failed"; fi
 else
   echo "      (build not run; use --build before a PR)"

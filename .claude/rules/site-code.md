@@ -43,7 +43,8 @@ what is unverified) in `docs/footguns.md`. Check the changed files against every
    `<template v-for>` is not enough (Vue looks past the template to the rendered children). Symptom: the
    right content flashes, then a neighbour's replaces it. Use one stable keyed element per iteration. Do not switch
    element types mid-list.
-5. **`findOne()` throws when nothing matches.** Always `.findOne().catch(() => null)`. `npm run lint` fails a `findOne()` not directly followed by `.catch`.
+5. **`findOne()` throws when nothing matches.** Always `.findOne().catch(() => null)`. `npm run lint` fails a `findOne()` not directly followed by `.catch`. On a
+   built page where no match is a real outcome, that `null` is footgun 19.
 6. **`throw createError()` inside `setup()` breaks client-side navigation in dev.**
    Use a `notFound` computed that the template renders conditionally (as in
    `pages/community/news/[slug].vue`); `verify.sh` fails a `throw createError` in `pages/` or `components/`.
@@ -104,6 +105,13 @@ what is unverified) in `docs/footguns.md`. Check the changed files against every
     heading in its own anchor link, so `#### Town Hall: [Session](url)` nests one `<a>` in another; the browser splits them and the
     page logs "Hydration completed but contains mismatches". Put the link on the line under the heading. `verify.sh` (check 8g)
     fails a `##` to `####` line in `content/` that holds a markdown link, a reference link, a bare URL or a raw `<a>`; the smoke test catches the hydration error.
+19. **A `useAsyncData` that returns `null` on a built page makes the browser fetch again, and a 404 follows.** While the page hydrates,
+    Nuxt keeps the build's value only if it is not `null` or `undefined`; otherwise it re-runs the query, and the static build wrote no
+    answer for it. Where no match is a real outcome on a page that is built (a profile with no `content/team/<slug>.md`), return a value
+    that is not null: query a list (`.find().catch(() => [])`) and take `[0]` in a computed, as `pages/about/team/[slug].vue` does. The dev
+    server warns ("must return a value"); the build passes. `verify.sh --build` (check 17, `scripts/check-null-payloads.mjs`) fails a
+    built page whose stored `useAsyncData` value is `null` or `undefined`, or whose query threw during the build (no value is stored then,
+    and the browser re-runs it too); the smoke test fails the console 404.
 
 ## Layout: never put `grid-template-columns` in a `style` attribute
 
