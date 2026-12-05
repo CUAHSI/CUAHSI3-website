@@ -52,6 +52,7 @@ const news = z.strictObject({
   source_url: url.optional(),   // 6 of 12
   full_text: z.boolean().optional(), // true: the body is the whole piece, so the page shows no "Read full article" box for source_url
   author: nonEmpty.optional(),  // 1 of 12; not in content-model.md
+  people_mentioned: slugs.optional(),  // staff named in the item (team slugs); their profile pages list it under News. Added 5 Dec 2026
 })
 
 // content/newsletter/ : 7 files.

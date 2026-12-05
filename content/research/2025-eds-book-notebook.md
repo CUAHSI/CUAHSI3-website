@@ -18,7 +18,7 @@ published: true
 excerpt: "Abner Bogan and Lindsay Platt published the first hydrology-focused notebook in the Environmental Data Science E-Book: a reproducible hurricane data visualization built with the R package targets, demonstrating accessible data pipelining workflows using multi-agency water data."
 ---
 
-Abner Bogan and Lindsay Platt published a notebook titled *Using a robust data pipelining tool in R to build a reproducible hurricane data visualization with multi-agency water data* to the [Environmental Data Science (EDS) E-Book](https://edsbook.org/welcome.html), a peer-curated resource for open and reproducible environmental data science.
+[Abner Bogan](/about/team/abner-bogan) and [Lindsay Platt](/about/team/lindsay-platt) published a notebook titled *Using a robust data pipelining tool in R to build a reproducible hurricane data visualization with multi-agency water data* to the [Environmental Data Science (EDS) E-Book](https://edsbook.org/welcome.html), a peer-curated resource for open and reproducible environmental data science.
 
 The notebook showcases the R package `targets` as an accessible way for scientists to build reproducible data pipelines, automating the steps from raw data retrieval through visualization so that results can be reproduced by anyone with the code and dependencies. The hurricane data visualization integrates streamflow and precipitation records from multiple federal agencies to reconstruct the water cycle response during an extreme event.
 

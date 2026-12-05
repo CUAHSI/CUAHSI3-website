@@ -45,6 +45,9 @@ month on the same subject. Show the requester each match.
 - **An impact story** also needs `category`, `people_mentioned` (C6: only slugs that match a profile in
   `content/team/full-team.json`, `content/board/` or `content/community/`), and `awards` (C15): the ids from
   `content/awards/awards.json` whose acknowledgment it shows, or `[]` for other people's work.
+- **Staff named in the body** (news item or story): list their team slugs in `people_mentioned`, so the item shows
+  on their profile pages, and link the first mention of each one who has a profile (`has_profile: true` in
+  `content/team/full-team.json`) to `/about/team/<slug>`. Titles, excerpts, headings and credits stay plain.
 - **Pictures**, each under about 200 KB, with alt text that says what the picture shows. In a news item, an
   image in the body from `public/news-images/` (written `/news-images/<name>`). In an impact story, the `image`
   field: `src` is `/story-images/<name>.jpg` (or `.webp`, `.png`, `.svg`; lower case with hyphens; no `public/`

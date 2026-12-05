@@ -136,6 +136,7 @@ slug: new-staff-henok-tedla
 date: 2026-06-01
 excerpt: "Card summary"
 tags: [announcements, new-staff]
+people_mentioned: [henok-tedla]          # optional — staff named in the body; their profile pages list the item under News (5 December 2026)
 source_url: https://www.cuahsi.org/...   # optional — renders "Read full article ↗"
 full_text: true                          # optional — the body is the whole piece; hides the "Read full article" box (Jordan, 3 December 2026)
 published: true
@@ -270,6 +271,7 @@ populated, the link silently never appears.
 |---|---|
 | Staff profile → newsletters mentioning them | `newsletter.people_mentioned[]` contains the team `slug` |
 | Staff profile → impact stories they contributed to | `research.people_mentioned[]` contains the team `slug` |
+| Staff profile → news items naming them (since 5 Dec 2026) | `news.people_mentioned[]` contains the team `slug`; the page filters to `/news/` paths (footgun 1) |
 | Staff profile → cyberseminars they spoke in | `cyberseminar.speakers[]` string-matches **first AND last name** |
 | Newsletter issue → events it announced | `event.newsletter_source[]` contains the newsletter `slug` |
 | Data & Computing tool → related impact stories | `research.tags[]` contains the tool's `impactTag` |
@@ -308,7 +310,7 @@ for automation after the schema work, and directly serves strategic goal #1.
    - **Program outcomes / narrative stories** → `content/research/` with a `category`
    - **Staff announcements, operational notices** → `content/news/`
    - **Job postings** → `content/jobs/` with `source: newsletter`
-4. **Populate `people_mentioned[]`** on the newsletter and on each research entry, using
+4. **Populate `people_mentioned[]`** on the newsletter and on each research and news entry, using
    team slugs from `full-team.json` for every CUAHSI staff member named.
 5. **Deduplicate.** Recurring items (e.g. WaterSoftHack) are announced across multiple
    issues. Check for an existing `content/events/` entry before creating one.

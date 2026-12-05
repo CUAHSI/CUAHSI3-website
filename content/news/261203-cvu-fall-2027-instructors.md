@@ -4,6 +4,7 @@ slug: cvu-fall-2027-instructors
 date: 2026-12-03
 excerpt: "CUAHSI is looking for faculty to teach 4-week graduate courses on specialized topics to students at other institutions through the CUAHSI Virtual University in Fall 2027."
 tags: [virtual-university, teaching, graduate-education]
+people_mentioned: [julia-masterman]
 source_url: https://www.cuahsi.org/virtual-university
 published: true
 ---
@@ -17,6 +18,6 @@ Teaching a CVU course lets you:
 - broaden your academic network and that of your students;
 - add to your department's graduate course offerings.
 
-To express interest or learn more, contact Julia Masterman at jmasterman@cuahsi.org.
+To express interest or learn more, contact [Julia Masterman](/about/team/julia-masterman) at jmasterman@cuahsi.org.
 
 Covered in the [December 2026 e-newsletter](/community/newsletter/2026-december).
