@@ -3,7 +3,7 @@
 // files are matched by ESLint's defaults and parsed with its default parser; .mts files are not matched. The rules are
 // eslint-plugin-vue's "essential" set (errors and things that break rendering; its config has no `files` key, so it
 // also runs on scripts, where it finds nothing), not style rules, plus footgun rules for .vue and .ts files: patterns
-// from "Known footguns" in CLAUDE.md, written with core no-restricted-syntax (script) and vue/no-restricted-syntax
+// from "Known footguns" in .claude/rules/site-code.md, written with core no-restricted-syntax (script) and vue/no-restricted-syntax
 // (template), so no plugin is needed for those (14 has a local rule). scripts/verify.sh has grep checks for footguns 1,
 // 2 and 5 too (its checks 4, 6 and 7); these rules read the parsed code instead, so they see multi-line chains and
 // template literals, and they are errors where verify.sh only warns on 1 and 5. Each message names its footgun:
@@ -60,17 +60,17 @@ const later = ':matches(FunctionDeclaration, VariableDeclarator > :function, Pro
 const clockSyntax = [
   {
     selector: `CallExpression[callee.name='computed'] ${clock}`,
-    message: "CLAUDE.md footgun 13: a computed that reads the clock renders differently in the build and in the browser. Use useState('<page>-rendered-at', () => Date.now()) and set it in onMounted.",
+    message: "site-code.md footgun 13: a computed that reads the clock renders differently in the build and in the browser. Use useState('<page>-rendered-at', () => Date.now()) and set it in onMounted.",
   },
   {
     selector: `${refCall} ${clock}`,
-    message: "CLAUDE.md footgun 13: a ref that starts from the clock holds the build's time on the server and the browser's on the client. Use useState('<page>-rendered-at', () => Date.now()) and set it in onMounted.",
+    message: "site-code.md footgun 13: a ref that starts from the clock holds the build's time on the server and the browser's on the client. Use useState('<page>-rendered-at', () => Date.now()) and set it in onMounted.",
   },
   {
     // Any other clock read that runs during setup: at the top of the script (exported or not, in a declaration or a
     // statement), or in a callback that runs at once. Inside computed() or ref() the rules above already report it.
     selector: `${clock}:not(${later} ${clock}):not(CallExpression[callee.name='computed'] ${clock}):not(${refCall} ${clock})`,
-    message: "CLAUDE.md footgun 13: a clock read while the page is set up runs on the build's day and again in the browser. Use useState('<page>-rendered-at', () => Date.now()) and set it in onMounted.",
+    message: "site-code.md footgun 13: a clock read while the page is set up runs on the build's day and again in the browser. Use useState('<page>-rendered-at', () => Date.now()) and set it in onMounted.",
   },
 ]
 
@@ -113,7 +113,7 @@ const watchOrder = {
             if (tdz && def.node.range[0] > call.range[0]) {
               context.report({
                 node: call,
-                message: `CLAUDE.md footgun 14: this ${call.callee.name}() reads '${variable.name}' (line ${def.node.loc.start.line}) before it is declared; it runs at once and crashes the page. Move the ${call.callee.name}() below it (the end of <script setup>, or of the function, is safe).`,
+                message: `site-code.md footgun 14: this ${call.callee.name}() reads '${variable.name}' (line ${def.node.loc.start.line}) before it is declared; it runs at once and crashes the page. Move the ${call.callee.name}() below it (the end of <script setup>, or of the function, is safe).`,
               })
               return
             }
@@ -129,15 +129,15 @@ const watchOrder = {
 const footgunSyntax = [
   {
     selector: "CallExpression[callee.property.name='findOne']:not(MemberExpression[property.name='catch'] > CallExpression)",
-    message: 'CLAUDE.md footgun 5: findOne() throws when nothing matches. Follow it directly with .catch(() => null).',
+    message: 'site-code.md footgun 5: findOne() throws when nothing matches. Follow it directly with .catch(() => null). Where no match is a real outcome on a built page, a stored null is re-fetched in the browser (footgun 19): query a list with .find().catch(() => []) and take [0] in a computed instead.',
   },
   ...prefixCollections.map(name => ({
     selector: `Program:not(:has(CallExpression[callee.property.name='startsWith'][arguments.0.value='/${name}/'])) CallExpression[callee.name='queryContent']:matches([arguments.0.value=/^\\x2F?${name}$/], [arguments.0.quasis.0.value.cooked=/^\\x2F?${name}$/])`,
-    message: `CLAUDE.md footgun 1: queryContent('${name}') also returns every folder whose name starts with '${name}'. Filter the result with _path?.startsWith('/${name}/').`,
+    message: `site-code.md footgun 1: queryContent('${name}') also returns every folder whose name starts with '${name}'. Filter the result with _path?.startsWith('/${name}/').`,
   })),
   ...(arrayCollections.length ? [{
     selector: `Program:not(:has(CallExpression[callee.object.name='Array'][callee.property.name='isArray'] MemberExpression[property.name='body'])) CallExpression[callee.name='queryContent']:matches([arguments.0.value=/^\\x2F?${arrayFolders}(\\x2F|$)/], [arguments.0.quasis.0.value.cooked=/^\\x2F?${arrayFolders}(\\x2F|$)/]):not(CallExpression[callee.property.name='where']:has(Property[key.name='_extension'][value.value='md']) > MemberExpression > CallExpression)`,
-    message: 'CLAUDE.md footgun 7: this folder holds a JSON file that is a bare array, which Nuxt Content moves into .body. Unwrap it: Array.isArray(data.value?.body) ? data.value.body : [].',
+    message: 'site-code.md footgun 7: this folder holds a JSON file that is a bare array, which Nuxt Content moves into .body. Unwrap it: Array.isArray(data.value?.body) ? data.value.body : [].',
   }] : []),
 ]
 
@@ -151,14 +151,14 @@ export default [
       'vue/multi-word-component-names': 'off',   // Nuxt pages are named index.vue and [slug].vue
       'vue/no-restricted-syntax': ['error', {
         selector: "VElement[name='component'] > VStartTag > VAttribute[directive=true][key.name.name='bind'][key.argument.name='is'] > VExpressionContainer > ConditionalExpression",
-        message: 'CLAUDE.md footgun 2: a conditional :is on <component> renders but does not navigate. Use v-if / v-else with real <a> and <NuxtLink> tags.',
+        message: 'site-code.md footgun 2: a conditional :is on <component> renders but does not navigate. Use v-if / v-else with real <a> and <NuxtLink> tags.',
       }, {
         selector: "VElement[name='component'] > VStartTag > VAttribute[directive=true][key.name.name='bind'][key.argument.name='is'] Literal[value=/^(NuxtLink|nuxt-link)$/]",
-        message: 'CLAUDE.md footgun 2: <component :is> with the string NuxtLink renders but does not navigate. Use a real <NuxtLink> tag.',
+        message: 'site-code.md footgun 2: <component :is> with the string NuxtLink renders but does not navigate. Use a real <NuxtLink> tag.',
       }, {
         // an @event handler runs later, on a click; any other template expression runs on render
         selector: `VExpressionContainer ${clock}:not(VAttribute[key.name.name='on'] ${clock})`,
-        message: "CLAUDE.md footgun 13: a template that reads the clock renders differently in the build and in the browser. Use useState('<page>-rendered-at', () => Date.now()) and set it in onMounted.",
+        message: "site-code.md footgun 13: a template that reads the clock renders differently in the build and in the browser. Use useState('<page>-rendered-at', () => Date.now()) and set it in onMounted.",
       }],
     },
   },
