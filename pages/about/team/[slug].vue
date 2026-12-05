@@ -10,9 +10,13 @@ const person = computed(() => {
 })
 const notFound = computed(() => !person.value)
 useHead({ title: computed(() => person.value ? person.value.name : 'Not found') })
-const { data: extendedProfile } = await useAsyncData(`team-md-${slug}`, () =>
-  queryContent('team').where({ slug, _extension: 'md' }).findOne().catch(() => null)
+// A list, not a single document: with no content/team/<slug>.md a single-document query gives null, which the page
+// reads as "not fetched" when it hydrates, so the browser re-runs the query against a file the build never wrote
+// (a 404). An empty list is kept.
+const { data: profileDocs } = await useAsyncData(`team-md-${slug}`, () =>
+  queryContent('team').where({ slug, _extension: 'md' }).find().catch(() => [])
 )
+const extendedProfile = computed(() => profileDocs.value?.[0] ?? null)
 const { data: relatedHighlights } = await useAsyncData(`team-hi-${slug}`, () =>
   queryContent('research').where({ published: true, people_mentioned: { $contains: slug } }).sort({ date: -1 }).limit(4).find().catch(() => [])
 )
