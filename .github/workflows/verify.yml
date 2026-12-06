@@ -1,7 +1,7 @@
 # Runs scripts/verify.sh --build on every pull request: the static checks, the content validator (known failures
 # stay a warning, extra ones fail), the full build and the built-site link check. Roadmap task 5.
 # Then the smoke test (npm run test:e2e, tests/e2e/README.md) on that same build: every built page in Chromium at 390
-# and 1280 px. It takes no screenshots.
+# and 1280 px, and the scenario tests of what a visitor does (tests/e2e/scenarios.spec.ts). It takes no screenshots.
 # Not here: the screenshot comparison (npm run visual:compare). It builds the site twice and is run locally for a PR that changes code.
 name: verify
 
@@ -30,5 +30,5 @@ jobs:
         run: ./scripts/verify.sh --build
       - name: Install Chromium for the smoke test
         run: npx playwright install --with-deps chromium
-      - name: Smoke test (every built page, 390 and 1280 px)
+      - name: Smoke test and scenarios (every built page, 390 and 1280 px; what a visitor does)
         run: npm run test:e2e
