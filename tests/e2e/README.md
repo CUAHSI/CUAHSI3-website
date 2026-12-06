@@ -39,7 +39,7 @@ What it does not count, and why (in `smoke.spec.ts`; the blocked hosts and paths
 | Test | Guards |
 |---|---|
 | Phone menu: named, `aria-expanded`, opens and closes (390 only) | A6, October finding H4 |
-| Search: results, "No results for" (read once the index has loaded), a result opens the page it names (1280 only; phones have no search, A5 item 4) | A5 function 1 |
+| Search: results, "No results for" (read once the index has loaded), a result opens the page it names; one Search button, at both widths | A5 function 1, item 4 |
 | Jobs: a type chip narrows the list to that type; expired listings show and hide | A5 function 10 |
 | Events: a type chip narrows the upcoming list, not to nothing | A5 function 13 |
 | Cyberseminars: a series chip narrows the list; Play loads the video in place | A5 functions 13 and 15 |
@@ -47,16 +47,17 @@ What it does not count, and why (in `smoke.spec.ts`; the blocked hosts and paths
 | Hire CUAHSI: the member lookup | issue 9 |
 | Hire CUAHSI: no form; the e-mail link's subject names the service chosen | A5 function 5, PR 227 (the dead quote form) |
 | Newsletter: every Subscribe link on `/`, `/community`, `/community/newsletter` is the Mailchimp sign-up; no e-mail box on `/` | PR 227 (the dead home box, the broken Constant Contact link) |
-| Events: Register shows for an event not started, and not for one that ended more than a day ago | A5 function 8 |
+| Events: Register shows for an event not started, and not for one that ended more than a day ago, which says it has taken place | A5 function 8 |
+| Events: Register stays up while a multi-day event is under way, through its last day (the browser's clock set to the event) | A5 item 5 |
 | An address with no page answers 404 and says "not found" | A6 (the 404 page) |
 
 Each test was seen to fail with a bug put back, at one or more of its assertions, not at all of them: two builds, the
 first with one bug for each of the 13 tests and the second with one for 10 of them, aimed at assertions the first did
 not reach. The PR that added them lists the bugs and the assertions neither build reached. Requests the static build cannot answer are refused with the
 smoke test's rule (`offsite.ts`) and nothing is submitted; the tests read addresses, they never follow one off the site.
-The Register test reads `content/events/` (and fails if it reads none) to pick an event that has not started and one
-that ended more than a day ago, so it needs no fixed date and does not depend on A5 item 5 (keep Register for an event under way, until
-its end date), which is not fixed and not covered.
+The Register tests read `content/events/` (and fail if they read none) to pick an event that has not started, one
+that ended more than a day ago, and a multi-day event, whose middle and last day they reach by setting the browser's
+clock (`page.clock`), so they need no fixed date. The event page decides with `eventEnd()` in `composables/useEventDay.ts`.
 
 ```bash
 npx playwright test -c tests/e2e/playwright.config.ts tests/e2e/scenarios.spec.ts   # the scenarios only, about 10 s

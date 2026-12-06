@@ -54,14 +54,13 @@ watch(() => route.path, () => { mobileOpen.value = false })
         </NuxtLink>
       </nav>
 
-      <!-- Desktop actions -->
-      <div class="hidden md:flex gap-2 items-center flex-none">
+      <!-- Actions: Search at every width (one SiteSearch, so one Ctrl/Cmd+K listener); Member Portal on desktop; the menu button on phones -->
+      <div class="flex gap-2 items-center flex-none">
         <ClientOnly><SiteSearch /></ClientOnly>
         <NuxtLink to="/member-portal"
-          class="bg-navy text-white font-semibold rounded-btn flex-none p-[9px_14px] font-['Hanken_Grotesk'] text-[13px] leading-5 whitespace-nowrap">
+          class="hidden md:block bg-navy text-white font-semibold rounded-btn flex-none p-[9px_14px] font-['Hanken_Grotesk'] text-[13px] leading-5 whitespace-nowrap">
           Member Portal
         </NuxtLink>
-      </div>
 
       <!-- Mobile hamburger -->
       <button type="button" class="md:hidden flex-none flex items-center justify-center w-[38px] h-[38px] rounded-[8px] border border-[rgba(15,33,43,.15)] bg-white" @click="mobileOpen = !mobileOpen"
@@ -69,6 +68,7 @@ watch(() => route.path, () => { mobileOpen.value = false })
         <svg v-if="!mobileOpen" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F2E44" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         <svg v-else aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F2E44" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
+      </div>
     </div>
 
     <!-- Mobile menu panel -->

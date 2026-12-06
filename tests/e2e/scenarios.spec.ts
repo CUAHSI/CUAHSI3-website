@@ -2,7 +2,7 @@
 // scripts/parity/a5-behaviour-new.mjs and a6-readiness-browser.mjs (CQ-B2, CUAHSI/CUAHSI3-website#122). See the README.
 // Each test names the audit finding or fix it guards. Requests to other hosts are refused, so nothing leaves the machine and
 // nothing is submitted: the tests read links and addresses, they never follow one to another site.
-// Every test runs at both widths in the config unless it says otherwise (search and the phone menu exist at one width only).
+// Every test runs at both widths in the config unless it says otherwise (the phone menu exists below 768px only).
 import { test, expect, type Page } from '@playwright/test'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -27,7 +27,7 @@ async function open(page: Page, baseURL: string | undefined, p: string) {
 
 // Published events with a registration link, from content/events/, split by whether they have started.
 type Ev = { slug: string; start: string; end: string; url: string }
-function eventsWithRegistration(): { upcoming: Ev[]; over: Ev[] } {
+function eventsWithRegistration(): { all: Ev[]; upcoming: Ev[]; over: Ev[] } {
   const dir = path.join(repo, 'content/events')
   const all: Ev[] = []
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.md'))) {
@@ -41,6 +41,7 @@ function eventsWithRegistration(): { upcoming: Ev[]; over: Ev[] } {
   const now = Date.now()
   const byStart = (a: Ev, b: Ev) => +new Date(a.start) - +new Date(b.start)
   return {
+    all: all.sort(byStart),
     upcoming: all.filter(e => +new Date(e.start) > now).sort(byStart),
     // over: ended more than a day ago (an event with no end: started), so neither the start rule nor an end rule
     // (A5 item 5, however it reads a date-only end) shows Register
@@ -66,12 +67,12 @@ test('phone menu opens and closes, named, with aria-expanded', async ({ page, ba
   await expect(page.locator('#mobile-menu')).toHaveCount(0)
 })
 
-// A5 function 1: search on the built site finds pages and takes you to one. Desktop only: there is no search on phones
-// (A5 item 4, not fixed; this test does not cover it).
-test('search finds pages, says when nothing matches, and a result opens its page', async ({ page, baseURL }, info) => {
-  test.skip(info.project.name !== '1280', 'the Search button is in the desktop header only')
+// A5 function 1: search on the built site finds pages and takes you to one, at both widths (A5 item 4: phones had none).
+test('search finds pages, says when nothing matches, and a result opens its page', async ({ page, baseURL }) => {
   await open(page, baseURL, '/')
-  await page.getByRole('button', { name: /^Search/ }).first().click()
+  const trigger = page.locator('header').getByRole('button', { name: /^Search/ })
+  await expect(trigger).toHaveCount(1)
+  await trigger.click()
   const dialog = page.getByRole('dialog', { name: 'Search the site' })
   await expect(dialog).toBeVisible()
   const box = dialog.getByRole('textbox', { name: 'Search the site' })
@@ -228,8 +229,7 @@ for (const p of ['/', '/community', '/community/newsletter']) {
 }
 
 // A5 function 8: the Register button shows for an event that has not started, and not for one that ended more than a day
-// ago. Today the page hides it from the start; A5 item 5 (keep it until the end, for an event under way) is not fixed, and
-// this test, which avoids events under way, neither covers it nor depends on it.
+// ago, where the page says it has taken place. An event under way is the next test.
 test('events: Register shows for an event not started, and not for one that has ended', async ({ page, baseURL }) => {
   const { upcoming, over } = eventsWithRegistration()
   test.skip(!upcoming.length || !over.length, 'needs one upcoming and one ended event with a registration link')
@@ -243,6 +243,25 @@ test('events: Register shows for an event not started, and not for one that has 
   await open(page, baseURL, `/community/events/${past.slug}`)
   await expect(page.getByText('Registration is open')).toHaveCount(0)
   await expect(page.getByRole('link', { name: /^Register/ })).toHaveCount(0)
+  await expect(page.getByText('This event has already taken place.')).toBeVisible()
+})
+
+// A5 item 5, an event under way, on a set clock (Register used to go at the start): the browser's time is put halfway between the start and the last day of a
+// multi-day event, so the test needs no event to be running today. The page takes the real time when it opens.
+test('events: Register stays up while a multi-day event is under way', async ({ page, baseURL }) => {
+  const { all } = eventsWithRegistration()
+  const span = all.filter(e => e.end.slice(0, 10) > e.start.slice(0, 10))
+  test.skip(!span.length, 'needs a multi-day event with a registration link')
+  const ev = span[span.length - 1]
+  const lastDay = new Date(`${ev.end.slice(0, 10)}T12:00:00Z`)
+  await page.clock.setFixedTime(new Date((+new Date(ev.start) + +lastDay) / 2))
+  await open(page, baseURL, `/community/events/${ev.slug}`)
+  await expect(page.getByRole('link', { name: /^Register/ })).toHaveAttribute('href', ev.url)
+  await expect(page.getByText('This event has already taken place.')).toHaveCount(0)
+  // and on its last day, from noon UTC, which is still that day in the Americas
+  await page.clock.setFixedTime(lastDay)
+  await page.reload({ waitUntil: 'networkidle' })
+  await expect(page.getByRole('link', { name: /^Register/ })).toHaveAttribute('href', ev.url)
 })
 
 // A6 (the 404 page): an address with no page answers 404 and says the page was not found. Served the way Netlify serves
