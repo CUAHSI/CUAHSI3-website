@@ -10,6 +10,7 @@
 ```
 .claude/rules/content.md     C1 to C16; loads by itself when a file under content/ or public/documents/ is read or edited
 .claude/rules/site-code.md   footguns, grid rule, oddities, design tokens; loads when site code is read or edited
+.claude/skills/              the 21 procedures (one skill each; the text loads when used) and the 4 staff skills
 .claude/agents/reviewer.md   read-only reviewer subagent
 .claude/hooks/guard.mjs      unsafe git commands; blocks edits to content/ only if its PHASE is set back to 1
 .claude/settings.json        permissions and hook wiring
