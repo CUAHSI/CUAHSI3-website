@@ -25,9 +25,13 @@ async function open(page: Page, baseURL: string | undefined, p: string) {
   expect(res?.status(), `HTTP status of ${p}`).toBe(200)
 }
 
+// When an event is over, the way the site decides it (composables/useEventDay.ts, eventEnd): its end, or its start, and a
+// date-only day ends at 23:59:59 UTC-12.
+const eventOver = (e: { start: string; end: string }) => new Date(e.end.length === 10 ? `${e.end}T23:59:59-12:00` : e.end)
+
 // Published events with a registration link, from content/events/, split by whether they have started.
 type Ev = { slug: string; start: string; end: string; url: string }
-function eventsWithRegistration(): { all: Ev[]; upcoming: Ev[]; over: Ev[] } {
+function eventsWithRegistration(): { all: Ev[]; upcoming: Ev[]; over: Ev[]; ended: Ev[] } {
   const dir = path.join(repo, 'content/events')
   const all: Ev[] = []
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.md'))) {
@@ -45,7 +49,9 @@ function eventsWithRegistration(): { all: Ev[]; upcoming: Ev[]; over: Ev[] } {
     upcoming: all.filter(e => +new Date(e.start) > now).sort(byStart),
     // over: ended more than a day ago (an event with no end: started), so neither the start rule nor an end rule
     // (A5 item 5, however it reads a date-only end) shows Register
-    over: all.filter(e => +new Date(e.end) < now - 86_400_000).sort(byStart)
+    over: all.filter(e => +new Date(e.end) < now - 86_400_000).sort(byStart),
+    // ended: over as the site decides it (eventOver), for the event-under-way test
+    ended: all.filter(e => +eventOver(e) < now).sort(byStart)
   }
 }
 
@@ -248,10 +254,12 @@ test('events: Register shows for an event not started, and not for one that has 
 
 // A5 item 5, an event under way, on a set clock (Register used to go at the start): the browser's time is put halfway between the start and the last day of a
 // multi-day event, so the test needs no event to be running today. The page takes the real time when it opens.
-test('events: Register stays up while a multi-day event is under way', async ({ page, baseURL }) => {
-  const { all } = eventsWithRegistration()
-  const span = all.filter(e => e.end.slice(0, 10) > e.start.slice(0, 10))
-  test.skip(!span.length, 'needs a multi-day event with a registration link')
+test('events: an event under way keeps Register, and the events list files it under Upcoming', async ({ page, baseURL }) => {
+  const { ended } = eventsWithRegistration()
+  // one that has already ended, so the built page (built after it) files it as past and only the page's own clock, set
+  // below, can bring Register back and move it to Upcoming: the checks cannot pass on the build's HTML alone
+  const span = ended.filter(e => e.end.slice(0, 10) > e.start.slice(0, 10))
+  test.skip(!span.length, 'needs a multi-day event with a registration link that has ended')
   const ev = span[span.length - 1]
   const lastDay = new Date(`${ev.end.slice(0, 10)}T12:00:00Z`)
   await page.clock.setFixedTime(new Date((+new Date(ev.start) + +lastDay) / 2))
@@ -262,6 +270,11 @@ test('events: Register stays up while a multi-day event is under way', async ({ 
   await page.clock.setFixedTime(lastDay)
   await page.reload({ waitUntil: 'networkidle' })
   await expect(page.getByRole('link', { name: /^Register/ })).toHaveAttribute('href', ev.url)
+  // and the events list files it under Upcoming, not Past, on that day
+  await open(page, baseURL, '/community/events')
+  const link = `a[href="/community/events/${ev.slug}"]`
+  await expect(page.locator(`main h2:text-is("Upcoming") + div > ${link}`)).toHaveCount(1)
+  await expect(page.locator(`main h2:text-is("Past") ~ * ${link}`)).toHaveCount(0)
 })
 
 // A6 (the 404 page): an address with no page answers 404 and says the page was not found. Served the way Netlify serves

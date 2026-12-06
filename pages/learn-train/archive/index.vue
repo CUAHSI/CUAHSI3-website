@@ -20,8 +20,9 @@ const renderedAt = useState('archive-rendered-at', () => Date.now())
 onMounted(() => { renderedAt.value = Date.now() })
 const now = computed(() => new Date(renderedAt.value))
 
-const upcoming = computed(() => workshops.value.filter(e => new Date(e.start) >= now.value))
-const past = computed(() => workshops.value.filter(e => new Date(e.start) < now.value))
+// upcoming until a workshop has ended (eventEnd), so one under way is not filed under past years
+const upcoming = computed(() => workshops.value.filter(e => eventEnd(e.start, e.end) >= now.value))
+const past = computed(() => workshops.value.filter(e => eventEnd(e.start, e.end) < now.value))
 
 // Group past workshops by year for easier scanning
 const pastByYear = computed(() => {

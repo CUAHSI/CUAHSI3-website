@@ -23,7 +23,7 @@ const renderedAt = useState('home-rendered-at', () => Date.now())
 onMounted(() => { renderedAt.value = Date.now() })
 const upcomingEvents = computed(() => {
   const now = new Date(renderedAt.value)
-  return (allEvents.value ?? []).filter(e => new Date(e.start) >= now).slice(0, 3)
+  return (allEvents.value ?? []).filter(e => eventEnd(e.start, e.end) >= now).slice(0, 3)  // not yet ended (eventEnd), so one under way stays
 })
 
 // Latest cyberseminar

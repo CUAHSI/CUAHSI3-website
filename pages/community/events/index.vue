@@ -18,12 +18,13 @@ const renderedAt = useState('events-rendered-at', () => Date.now())
 onMounted(() => { renderedAt.value = Date.now() })
 const now = computed(() => new Date(renderedAt.value))
 
+// An event is upcoming until it has ended (eventEnd), so one under way stays in Upcoming (its page keeps Register).
 const upcoming = computed(() =>
-  (allEvents.value ?? []).filter(e => new Date(e.start) >= now.value)
+  (allEvents.value ?? []).filter(e => eventEnd(e.start, e.end) >= now.value)
 )
 const past = computed(() =>
   (allEvents.value ?? [])
-    .filter(e => new Date(e.start) < now.value)
+    .filter(e => eventEnd(e.start, e.end) < now.value)
     .reverse()
     .slice(0, 12)
 )

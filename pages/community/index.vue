@@ -8,7 +8,7 @@ const { data: allCommunityEvents } = await useAsyncData('community-events', () =
   queryContent('events').where({ published: true }).sort({ start: 1 }).find()
 )
 const upcomingEvents = computed(() =>
-  (allCommunityEvents.value ?? []).filter(e => new Date(e.start) >= new Date(renderedAt.value)).slice(0, 4)
+  (allCommunityEvents.value ?? []).filter(e => eventEnd(e.start, e.end) >= new Date(renderedAt.value)).slice(0, 4)  // not yet ended (eventEnd)
 )
 
 const { data: allNews } = await useAsyncData('community-news', () =>
@@ -54,7 +54,7 @@ const renderedAt = useState('community-rendered-at', () => Date.now())
 onMounted(() => { renderedAt.value = Date.now() })
 const nextEvent = computed(() => {
   const now = new Date(renderedAt.value)
-  return (allCommunityEvents.value ?? []).find(e => e.type !== 'deadline' && new Date(e.start) >= now) ?? null
+  return (allCommunityEvents.value ?? []).find(e => e.type !== 'deadline' && new Date(e.start) >= now) ?? null  // "Next up": the next to start, so it stays on start
 })
 const { data: allJobs } = await useAsyncData('community-jobs', () =>
   queryContent('jobs').where({ published: true }).only(['deadline']).find()
