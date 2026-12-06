@@ -102,7 +102,7 @@ function reset() {
 }
 
 // Closing without going anywhere (Esc, the Esc button, a click outside): give focus back to where it was, if that
-// element is still on the page and visible, otherwise to the Search button (which is hidden on phones).
+// element is still on the page and visible, otherwise to the Search button.
 function close() {
   reset()
   const target = returnTo && document.contains(returnTo) && returnTo.offsetParent !== null ? returnTo : triggerEl.value
@@ -158,7 +158,7 @@ const quickLinks = [
         <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
       </svg>
       <span>Search</span>
-      <span class="text-[10px] text-[#6b7280] ml-[2px]">⌘K</span>
+      <span class="hidden md:inline text-[10px] text-[#6b7280] ml-[2px]">⌘K</span>
     </button>
 
     <Teleport to="body">

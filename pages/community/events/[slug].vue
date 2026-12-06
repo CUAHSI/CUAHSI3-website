@@ -37,7 +37,8 @@ const { data: relatedNewsletters } = await useAsyncData(`event-newsletters-${rou
 // build time for the first render (it matches the server's), the real time once the page is open
 const renderedAt = useState('event-rendered-at', () => Date.now())
 onMounted(() => { renderedAt.value = Date.now() })
-const isPast = computed(() => event.value ? new Date(event.value.start) < new Date(renderedAt.value) : false)
+// over once it has ended, not once it has started: Register stays up while an event is under way (eventEnd)
+const isPast = computed(() => event.value ? eventEnd(event.value.start, event.value.end) < new Date(renderedAt.value) : false)
 
 const typeColors: Record<string, { bg: string; text: string }> = {
   conference: { bg: '#EFF6FF', text: '#1E40AF' },
