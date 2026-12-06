@@ -19,7 +19,7 @@ in `agent/log/` (and, for 3 to 7 October 2026, the frozen `agent/eval-log.md`) i
 happened, including what makes you look bad.
 
 These files are living. When you find a new footgun or convention, add it in the
-same PR (see "New footgun" in `docs/procedures.md`). This file and `CLAUDE.md` together stay at
+same PR (the "New footgun" procedure). This file and `CLAUDE.md` together stay at
 200 lines or fewer, and `CLAUDE.md`'s `@AGENTS.md` is the only `@` import; `verify.sh` fails otherwise.
 
 ## Where the rest lives
@@ -29,7 +29,7 @@ Read the file before the work it covers. Tools other than Claude Code do not loa
 - `.claude/rules/site-code.md`: known footguns 1 to 19 (symptom and fix), the grid rule, deliberate oddities in full,
   design tokens. Before any change to pages, components, composables, assets, server code or config.
 - `docs/rules.md`: rules 1 to 13 below, in full, with reasons and enforcement details.
-- `docs/footguns.md`: the history of each footgun. `docs/procedures.md`: the procedures, listed at the end of this file.
+- `docs/footguns.md`: the history of each footgun. `docs/procedures.md`: which skill holds each procedure (listed at the end of this file).
 
 ## Layout
 
@@ -51,11 +51,11 @@ agent/log/         the evaluation log: one file per branch that changes code, `<
                    `node scripts/eval-log.mjs` prints it all, `--counts` counts it
 agent/eval-log.md  the log before 7 October 2026, frozen (one shared file made every open PR conflict on every merge)
 agent/reports/     dated reports you produce (reconcile, audits, the Phase 1 evaluation). YYMMDD_name.md
-docs/              rules, footguns and procedures in full (see "Where the rest lives")
+docs/              rules and footguns in full, the procedures' index (see "Where the rest lives")
 .agent/            scratch space, gitignored. Diffs for the reviewer, build baselines.
 .claude/           Claude Code: rules/ (path-scoped rule files), agents/reviewer.md, hooks/guard.mjs,
-                   settings.json (see CLAUDE.md), skills/ (staff contributions: contribute, add-event,
-                   add-news-item, update-team-profile; other tools: open the SKILL.md by hand)
+                   settings.json (see CLAUDE.md), skills/ (the procedures below, one each, and staff contributions:
+                   contribute, add-event, add-news-item, update-team-profile; other tools: open the SKILL.md by hand)
 .github/pull_request_template.md  the PR description format
 ```
 
@@ -94,7 +94,7 @@ Short forms. The full text of each, with reasons and how `verify.sh` enforces it
    Write what you checked, and list what a human must look at ("Visual review request").
 3. **One request, one PR.** A PR carries the whole request: its content, its `public/` files and the small code change
    it needs. A follow-up while the PR is open goes on the same branch. A PR that changes `content/`, and otherwise only
-   `agent/` records and the `public/` files of a content item, takes the short route ("Content PR" in `docs/procedures.md`): checks, preview, a
+   `agent/` records and the `public/` files of a content item, takes the short route (the "Content PR" procedure): checks, preview, a
    website owner's merge; no reviewer, no log file, no screenshots. Any other change adds the reviewer, the log file and the
    screenshot comparison. C1 to C16 apply to every change under `content/`.
 4. **Git.** All work goes to `CUAHSI/CUAHSI3-website` ("the organisation"); there are no packages or back-syncs. Cut
@@ -156,16 +156,17 @@ Lessons from real errors. Follow these whenever a change touches many files.
 
 ## Procedures
 
-Each is in full in `docs/procedures.md`; open it and follow the one that applies.
+Each is a skill, `.claude/skills/<name>/SKILL.md` (the name below in lower case with hyphens unless given), loaded when it applies;
+other tools open it; `docs/procedures.md` gives each folder. Follow the one that applies.
 - **Start of session**: at the start of every session, before anything else; it ends by waiting for direction
   (do not start a roadmap task unprompted).
-- **Own fork**: when `origin` is a staff member's own fork of the organisation's repository.
+- **Own fork**: run `git remote -v` at the start of every session; when `origin` is a staff member's own fork, it applies.
 - **Start a task** (state the plan before changing anything; for roadmap tasks 3 and 4 wait for approval), **Reconcile** (roadmap task 1), **Verify**, **Compare rendered output** (refactors),
-  **Review** (before a commit that goes in a PR with code), **Finish a task**: the life of every code task, in order.
+  **Review** (`review-code-branch`; before a commit that goes in a PR with code), **Finish a task**: the life of every code task, in order.
 - **Visual review request**: every PR touching layout, markup or links.
 - **After review**: a PR merged or closed (read it from GitHub). **Quick log**: the requester types "log:".
-- **New footgun**: something built cleanly and was wrong. **Status**: the requester asks where things stand.
+- **New footgun**: something built cleanly and was wrong. **Status** (`project-status`): the requester asks where things stand.
 - Content: **Content PR** (the short route, start here), **Content repair** (fixing existing files), **New content item** (a draft from the requester),
-  **Propose, then apply** (more than five items from one source), **Ingest a newsletter issue** (images always), **Add a Critical Zone product**,
-  **Unpublish**, **Content lint** (on request), **Review of a content branch** (what the reviewer checks).
+  **Propose, then apply** (more than five items from one source), **Ingest a newsletter issue** (`ingest-newsletter-issue`; images always), **Add a Critical Zone product** (`add-critical-zone-product`),
+  **Unpublish**, **Content lint** (on request), **Review of a content branch** (not a skill: the reviewer's check 1b).
 - **Locks**: in `CLAUDE.md`.
