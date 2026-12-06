@@ -7,6 +7,7 @@ import { test, expect, type ConsoleMessage } from '@playwright/test'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isOffSite } from './offsite'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const repo = path.resolve(here, '../..')
@@ -40,16 +41,9 @@ const known: Known[] = fs.readFileSync(path.join(here, 'known-failures.txt'), 'u
     return { path: p, width, reason: reason.join('|').trim() }
   })
 
-// Requests that the static build cannot answer, and the console noise they cause when they fail:
-// - every other host (Google Fonts, YouTube, the Zeffy donation form, USGS), so a run does not depend on the network;
-// - three paths that exist only on Netlify: /api/gage/ and /api/geo (edge functions in netlify/edge-functions/) and
-//   /flooding-gages.json (a rewrite in public/_redirects to a file on GitHub). Locally they would answer 404.
-// They are blocked; Chromium then logs "Failed to load resource" for each, and those lines, and only those, are not
-// counted. A "Failed to load resource" for any other path on the site (a missing file of ours) is a failure.
-const NETLIFY_ONLY = ['/api/gage/', '/api/geo', '/flooding-gages.json']
-// An empty address (a message with no source) is not off-site: it counts.
-const isOffSite = (url: string, base: string) =>
-  !!url && (!url.startsWith(base + '/') || NETLIFY_ONLY.some(p => url.slice(base.length).startsWith(p)))
+// Requests that the static build cannot answer (other hosts, three Netlify-only paths: offsite.ts) are blocked; Chromium
+// then logs "Failed to load resource" for each, and those lines, and only those, are not counted. A "Failed to load
+// resource" for any other path on the site (a missing file of ours) is a failure.
 
 // 404.html and 200.html are Nuxt's client-side fallback shells, not pages: they render whatever route the address
 // names. Netlify serves 404.html, with status 404, for any address that has no file. So each is opened the way a

@@ -18,7 +18,7 @@ It serves the build on port 4101 (`scripts/serve-static.mjs` with `PORT=4101`), 
 comparison holds 4100. It takes no screenshots, so it should run on Linux too; `.github/workflows/verify.yml` runs it on every pull request after `verify.sh --build` (added 14 November 2026; the first Linux run is that PR's own CI run). The visual config at the root
 (`playwright.config.ts`, `tests/visual/`) and this one do not pick up each other's tests.
 
-What it does not count, and why (all in `smoke.spec.ts`):
+What it does not count, and why (in `smoke.spec.ts`; the blocked hosts and paths in `offsite.ts`, which the scenarios use too):
 
 - Requests to other hosts, and to the three paths that exist only on Netlify (`/api/gage/`, `/api/geo`,
   `/flooding-gages.json`), are blocked, so a run does not depend on the network. Chromium's "Failed to load resource" for
@@ -29,6 +29,38 @@ What it does not count, and why (all in `smoke.spec.ts`):
   that the target is a built page, which has its own test.
 - `404.html` and `200.html` are Nuxt's fallback shells. Each is opened at an address that does not exist, the way
   Netlify serves `404.html`; Nuxt's own "Page not found" log line and the 404 status of that address are ignored.
+
+## Scenarios: what a visitor does
+
+`scenarios.spec.ts` (CQ-B2, CUAHSI/CUAHSI3-website#122) drives the controls a visitor uses, built from the audit scripts
+`scripts/parity/a5-behaviour-new.mjs` and `a6-readiness-browser.mjs`. It runs with the smoke test (same config, same
+`npm run test:e2e`, same CI job). Each test names the audit finding or fix it guards:
+
+| Test | Guards |
+|---|---|
+| Phone menu: named, `aria-expanded`, opens and closes (390 only) | A6, October finding H4 |
+| Search: results, "No results for" (read once the index has loaded), a result opens the page it names (1280 only; phones have no search, A5 item 4) | A5 function 1 |
+| Jobs: a type chip narrows the list to that type; expired listings show and hide | A5 function 10 |
+| Events: a type chip narrows the upcoming list, not to nothing | A5 function 13 |
+| Cyberseminars: a series chip narrows the list; Play loads the video in place | A5 functions 13 and 15 |
+| Critical Zone papers: search, observatory filter, "Nothing matches", Clear | the products list |
+| Hire CUAHSI: the member lookup | issue 9 |
+| Hire CUAHSI: no form; the e-mail link's subject names the service chosen | A5 function 5, PR 227 (the dead quote form) |
+| Newsletter: every Subscribe link on `/`, `/community`, `/community/newsletter` is the Mailchimp sign-up; no e-mail box on `/` | PR 227 (the dead home box, the broken Constant Contact link) |
+| Events: Register shows for an event not started, and not for one that ended more than a day ago | A5 function 8 |
+| An address with no page answers 404 and says "not found" | A6 (the 404 page) |
+
+Each test was seen to fail with a bug put back, at one or more of its assertions, not at all of them: two builds, the
+first with one bug for each of the 13 tests and the second with one for 10 of them, aimed at assertions the first did
+not reach. The PR that added them lists the bugs and the assertions neither build reached. Requests the static build cannot answer are refused with the
+smoke test's rule (`offsite.ts`) and nothing is submitted; the tests read addresses, they never follow one off the site.
+The Register test reads `content/events/` (and fails if it reads none) to pick an event that has not started and one
+that ended more than a day ago, so it needs no fixed date and does not depend on A5 item 5 (keep Register for an event under way, until
+its end date), which is not fixed and not covered.
+
+```bash
+npx playwright test -c tests/e2e/playwright.config.ts tests/e2e/scenarios.spec.ts   # the scenarios only, about 10 s
+```
 
 ## Known failures
 
