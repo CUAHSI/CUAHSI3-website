@@ -31,11 +31,14 @@ owner adds the page's address to it.
    [CUAHSI/CUAHSI3-website](https://github.com/CUAHSI/CUAHSI3-website). Install [Node.js](https://nodejs.org) and the
    GitHub command-line tool, [`gh`](https://cli.github.com), and sign in with `gh auth login`. Clone the repository:
    `gh repo clone CUAHSI/CUAHSI3-website`. (Without that permission, fork the repository and clone your fork instead; tell
-   Claude, and it follows "Own fork" in [docs/procedures.md](docs/procedures.md).)
+   Claude, and it follows the `own-fork` skill.)
 2. Open the folder in the Code tab of the Claude desktop app and say what you want to change, for example "add an
    event" or "update my bio". The repository carries skills that walk Claude through each kind of change
    (`.claude/skills/`): `add-event`, `add-news-item`, `update-team-profile`, and `contribute`, which checks your set-up
-   the first time and turns the change into a pull request.
+   the first time and turns the change into a pull request. The same folder holds the procedures every session follows,
+   also as skills ([docs/procedures.md](docs/procedures.md) lists them). Claude uses the ones a change needs, such as
+   `start-of-session` and `content-pr`, without being asked; you do not need to name any of them. Some need a website
+   owner's yes before Claude acts, such as `unpublish`.
 3. Claude opens the pull request when you say so. A website owner reviews it, answers any question it raises, and
    merges it. Some decisions are an owner's, not yours (for example whether your profile page is switched on); Claude
    asks them in the pull request.
@@ -53,5 +56,5 @@ Expect it to take a while the first time: the checks build the whole site.
 ## For developers and agents
 
 The rules every change follows are in [AGENTS.md](AGENTS.md), which links to the rest: the full rules
-(`docs/rules.md`), the procedures (`docs/procedures.md`), and the content rules
+(`docs/rules.md`), the procedures (skills in `.claude/skills/`, listed in `docs/procedures.md`), and the content rules
 (`.claude/rules/content.md`). [README.md](README.md) covers setting up the code.
