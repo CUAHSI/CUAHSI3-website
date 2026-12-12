@@ -9,8 +9,9 @@ people_mentioned: [tony-castronova, irene-garousi-nejad, danielle-tijerina-kreuz
 partners: [Utah State University, Brigham Young University, University of Alabama, CIROH]
 image:
   src: /story-images/2026-community-hydrofabrics-agu.jpg
-  alt: "A conference room at the AGU Annual Meeting: the presenter stands at a podium on the left, and a large screen on the right shows the talk's title slide, Reproducible Approaches to Developing Community-Driven Hydrofabrics for Next Generation Hydrologic Modeling Applications, with stacked map layers labelled lakes, nexus, flowpaths and divides."
-  caption: The community hydrofabrics talk at the AGU Annual Meeting, December 10, 2026.
+  alt: "A conference room at the AGU Annual Meeting: Tony Castronova stands at a podium on the left, and a large screen on the right shows the talk's title slide, Reproducible Approaches to Developing Community-Driven Hydrofabrics for Next Generation Hydrologic Modeling Applications, with stacked map layers labelled lakes, nexus, flowpaths and divides."
+  caption: Tony Castronova presents community hydrofabrics at the AGU Annual Meeting, December 10, 2026.
+  credit: Irene Garousi-Nejad
   fit: cover
 published: true
 excerpt: "CUAHSI built a versioned, reproducible pipeline for the hydrofabric behind NOAA's NextGen water modeling, with automatic checks and change reports on every community contribution, so improvements from research can be reviewed and handed to operations."
@@ -18,7 +19,7 @@ excerpt: "CUAHSI built a versioned, reproducible pipeline for the hydrofabric be
 
 A hydrofabric is the set of connected representations of a landscape that a water model runs on: catchments, rivers, the outlets where they meet, and points of interest such as gages, bridges and dams. The U.S. Geological Survey's National Hydrologic Geospatial Fabric is a model-agnostic reference, and the NextGen hydrofabric adapts it for NOAA's next-generation National Water Model framework, which runs many models that share one understanding of the landscape.
 
-At the AGU Annual Meeting on December 10, 2026, CUAHSI presented work by [Tony Castronova](/about/team/tony-castronova) with [Irene Garousi-Nejad](/about/team/irene-garousi-nejad), [Danielle Tijerina-Kreuzer](/about/team/danielle-tijerina-kreuzer), [Scott Black](/about/team/scott-black), [Zahraa Alhmood](/about/team/zahraa-alhmood), David Tarboton (Utah State University), James Halgren (Brigham Young University) and Joshua Cunningham (University of Alabama) on making hydrofabrics open, reproducible and open to contribution (H42A-06).
+At the AGU Annual Meeting on December 10, 2026, [Tony Castronova](/about/team/tony-castronova) presented work with [Irene Garousi-Nejad](/about/team/irene-garousi-nejad), [Danielle Tijerina-Kreuzer](/about/team/danielle-tijerina-kreuzer), [Scott Black](/about/team/scott-black), [Zahraa Alhmood](/about/team/zahraa-alhmood), David Tarboton (Utah State University), James Halgren (Brigham Young University) and Joshua Cunningham (University of Alabama) on making hydrofabrics open, reproducible and open to contribution (H42A-06).
 
 ## The problem
 
