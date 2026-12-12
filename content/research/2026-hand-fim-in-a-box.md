@@ -7,6 +7,7 @@ category: cyberinfrastructure
 tags: [flood-inundation-mapping, HAND, cloud-computing, research-to-operations, CIROH, AGU]
 people_mentioned: [danielle-tijerina-kreuzer, irene-garousi-nejad, tony-castronova, scott-black]
 partners: [CIROH]
+awards: [ciroh-a25-0366-s013]
 image:
   src: /story-images/2026-hand-fim-jackson-kentucky.jpg
   alt: "Street map of Jackson, Kentucky, with the North Fork Kentucky River's mapped flood extent shaded blue along the river channel and spreading across low ground beside Main Street, Park Road and Old Quicksand Road."

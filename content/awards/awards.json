@@ -98,6 +98,12 @@
     "text": "This research was supported by the Cooperative Institute for Research to Operations in Hydrology (CIROH) with funding under award {number} from the NOAA Cooperative Institute Program. CUAHSI subaward A25-0364-S008, \"Water Prediction Innovators Summer Institute\"."
   },
   {
+    "id": "ciroh-a25-0366-s013",
+    "funder": "NOAA (via CIROH)",
+    "number": "NA22NWS4320003",
+    "text": "This research was supported by the Cooperative Institute for Research to Operations in Hydrology (CIROH) with funding under award {number} from the NOAA Cooperative Institute Program. CUAHSI subaward A25-0366-S013, \"FIM Sandbox (FIMBox): A Flood Inundation Mapping Testbed Framework\"."
+  },
+  {
     "id": "nsf-0632516",
     "funder": "NSF",
     "number": "0632516",
