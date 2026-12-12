@@ -10,6 +10,7 @@ const person = computed(() => {
 })
 const notFound = computed(() => !person.value)
 useHead({ title: computed(() => person.value ? person.value.name : 'Not found') })
+useSharePreview({ image: () => person.value?.photo, description: () => person.value ? `${person.value.role}, CUAHSI` : undefined, square: true })
 // A list, not a single document: with no content/team/<slug>.md a single-document query gives null, which the page
 // reads as "not fetched" when it hydrates, so the browser re-runs the query against a file the build never wrote
 // (a 404). An empty list is kept.

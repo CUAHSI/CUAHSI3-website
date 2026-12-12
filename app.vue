@@ -1,3 +1,20 @@
+<script setup lang="ts">
+// Link previews for every page (issue 173): the page's own title and address, and the CUAHSI share card unless the page
+// sets a picture of its own (useSharePreview). og:title repeats the page title as the title template writes it.
+const route = useRoute()
+const absoluteUrl = useAbsoluteUrl()
+useSeoMeta({
+  ogSiteName: 'CUAHSI',
+  ogType: 'website',
+  ogTitle: '%s · CUAHSI',
+  twitterTitle: '%s · CUAHSI',
+  ogUrl: computed(() => absoluteUrl(route.path)),
+  ogImage: absoluteUrl('/site-images/share-default.jpg'),
+  twitterCard: 'summary_large_image',
+  twitterImage: absoluteUrl('/site-images/share-default.jpg'),
+})
+</script>
+
 <template>
   <div class="min-h-screen flex flex-col bg-paper font-body text-ink [-webkit-font-smoothing:antialiased]">
     <!-- Skip link: hidden until it gets keyboard focus, then jumps past the header navigation -->
