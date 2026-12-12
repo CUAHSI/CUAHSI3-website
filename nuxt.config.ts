@@ -22,6 +22,10 @@ export default defineNuxtConfig({
     },
   },
 
+  // The site's address, for link previews (absolute og:image and og:url; issue 173) and the sitemap. The Netlify address
+  // until cut-over (Jordan, 12 December 2026). Indexing stays off: robots.txt comes from assets/robots.txt.
+  site: { url: 'https://cuahsi3-website.netlify.app', name: 'CUAHSI' },
+
   css: ['~/assets/css/global.css'],
 
   content: {

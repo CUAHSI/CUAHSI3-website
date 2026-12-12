@@ -13,6 +13,7 @@ useHead({
   title: computed(() => notFound.value ? 'Not found' : `${event.value?.title} · Events`),
   meta: [{ name: 'description', content: computed(() => event.value?.description ?? '') }]
 })
+useSharePreview({ image: () => event.value?.image?.src, description: () => event.value?.description })
 
 // Adjacent events (upcoming sorted chronologically)
 const { data: allEvents } = await useAsyncData('all-events-nav', () =>

@@ -7,6 +7,7 @@ const { data: item } = await useAsyncData(`highlight-${slug}`, () =>
 )
 const notFound = computed(() => !item.value || !item.value._path?.startsWith('/research/'))
 useHead({ title: computed(() => item.value?.title ?? 'Not found') })
+useSharePreview({ image: () => item.value?.image?.src, description: () => item.value?.excerpt || item.value?.description })  // excerpt does not reach the page; description is the first paragraph
 // The award acknowledgment under the story: each id in the story's `awards` is looked up in content/awards/awards.json
 // (a bare array, which the site wraps as { body: [...] }; footgun 7). A story with no `awards`, or a registry that is not
 // there yet, shows nothing.
