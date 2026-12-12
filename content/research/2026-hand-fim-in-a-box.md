@@ -11,6 +11,7 @@ image:
   src: /story-images/2026-hand-fim-jackson-kentucky.jpg
   alt: "Street map of Jackson, Kentucky, with the North Fork Kentucky River's mapped flood extent shaded blue along the river channel and spreading across low ground beside Main Street, Park Road and Old Quicksand Road."
   caption: A flood inundation map for the North Fork Kentucky River at Jackson, Kentucky, during the July 2022 flood, from the talk.
+  credit: Danielle Tijerina-Kreuzer
   fit: cover
 published: true
 excerpt: "CUAHSI packaged NOAA's operational flood inundation mapping method into a containerized, cloud-optimized service researchers can call from their own workflows. On a Kentucky test reach it ran 11.3 times faster with 89% less memory, and generated 92,848 flood maps for the July 2022 flood in about 1.5 hours."
