@@ -6,6 +6,7 @@ year: 2026
 category: community
 tags: [CUAHSI-25, town-hall, data, NSF, Summer-Institute, AGU]
 people_mentioned: [jordan-read]
+awards: [nsf-2535162]
 image:
   src: /story-images/2026-cuahsi-turns-25-network.jpg
   alt: "A network diagram of thousands of light blue dots joined by thin grey lines, the people CUAHSI has worked with who were on the AGU 2026 program, linked by co-authorship. About 130 dots are circled in orange, with orange lines between them clustered right of center: the Summer Institute fellows."

@@ -7,6 +7,7 @@ category: research
 tags: [AI, research-software, reproducibility, scientific-integrity, AGU]
 people_mentioned: [jordan-read]
 partners: [University of Calgary, U.S. Geological Survey]
+awards: [nsf-2535162]
 image:
   src: /story-images/2026-scientific-integrity-debt.png
   alt: "Bar chart of hydrology software releases per quarter on Zenodo with GitHub source, 2024 to 2026. About 100 a quarter through 2024 (103 in the first quarter), rising slowly through 2025, then about 300 in the second quarter of 2026, about 490 in the third, and 598 in the fourth quarter through November 30, with a dashed box marking about 900 if the pace holds."

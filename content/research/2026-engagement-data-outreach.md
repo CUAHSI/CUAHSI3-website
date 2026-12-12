@@ -6,6 +6,7 @@ year: 2026
 category: community
 tags: [community, engagement, outreach, data-science, AGU]
 people_mentioned: [lindsay-platt, abner-bogan, emily-clark, brianna-kearns, julia-masterman, lisa-mucciacito, kimmy-wong, kaysa-vaarre-lamoureux, jordan-read]
+awards: [nsf-2535162]
 image:
   src: /story-images/2026-engagement-data-tapestry.jpg
   alt: "A drawing of people working together outdoors on a large shared tapestry, in grey with highlights in blue: some carry and hang panels, others sit at tables, under open shelters."
