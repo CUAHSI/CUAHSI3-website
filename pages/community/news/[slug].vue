@@ -15,7 +15,7 @@ useHead({
   title: computed(() => notFound.value ? 'Not found' : `${item.value?.title} · News`),
   meta: [{ name: 'description', content: computed(() => item.value?.excerpt ?? '') }]
 })
-useSharePreview({ description: () => item.value?.excerpt || item.value?.description })  // excerpt does not reach the page; description is the first paragraph
+useSharePreview({ description: () => item.value?.excerpt || item.value?.description })  // description (the first paragraph) if an item has no excerpt
 function fmtDate(d: string) {
   return new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }
