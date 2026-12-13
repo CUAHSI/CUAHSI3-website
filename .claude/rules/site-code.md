@@ -158,7 +158,7 @@ until every section is converted: font `DM Sans` (`font-dm`); ground `#F3F7F8` (
 (28px for large ones). The plan is in `agent/reports/261212_visual-directions.md`.
 Converted sections use `OwTitle` (breadcrumbs, heading, lead; replaces `PageHero` there), `OwTile` (a photo tile with a white
 label card, or a pool text tile), `StatsBand tiles` and the `.ow-prose` class for long text (in `assets/css/global.css`).
-Converted: About (step 3); Data & Computing and Critical Zone Science, with the product table `CzProductList` (step 4).
+Converted: About (step 3); Data & Computing and Critical Zone Science, with the product table `CzProductList` (step 4); Learn & Train, with `CyberseminarCard`, and program photos from `composables/useProgramPhotos.ts` (step 5).
 
 `app.vue` wraps every page with `AppHeader`, `NuxtPage` and `AppFooter`. Pages contain
 no nav or footer markup. Nav has five items: About, Data & Computing, Learn & Train,
