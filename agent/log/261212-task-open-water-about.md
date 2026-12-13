@@ -5,3 +5,4 @@
 261212 | task/open-water-about | defect | the Membership tile used the town hall's network diagram, cropped as if it were a photo, and two tile photos lost their credits; Membership now uses the campus outreach summit photo, and the tiles show each photo's credit; caught: reviewer
 261212 | task/open-water-about | defect | the story page's breadcrumb held the category and date as crumbs, had no Home and no current page; each whole What we do card was one long link; the member search field had no visible edge; all fixed; caught: reviewer
 261213 | task/open-water-about | pr | opened CUAHSI/CUAHSI3-website#199
+261213 | task/open-water-about | note | the member search field's edge was about 2:1 against white (WCAG 1.4.11 asks 3:1), found by the step 4 review; now the steel border

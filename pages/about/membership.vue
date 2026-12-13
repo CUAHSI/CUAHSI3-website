@@ -76,7 +76,7 @@ function categoryLabel(key: string) {
       <div class="flex items-end justify-between gap-4 flex-wrap mb-[18px]">
         <h2 class="m-0 font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Member institutions</h2>
         <input v-model="query" type="text" aria-label="Search member institutions" placeholder="Search institutions…"
-          class="bg-white rounded-full px-[18px] py-[11px] text-[15px] w-[260px] max-w-full border border-[rgba(18,48,63,.35)] outline-offset-2" />
+          class="bg-white rounded-full px-[18px] py-[11px] text-[15px] w-[260px] max-w-full border border-steel outline-offset-2" />
       </div>
 
       <div class="flex gap-[6px] flex-wrap mb-5">
