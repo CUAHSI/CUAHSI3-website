@@ -48,7 +48,7 @@ const typeColors: Record<string, { bg: string; text: string }> = {
   workshop:   { bg: '#EDE9FE', text: '#5B21B6' },
   webinar:    { bg: '#DCFCE7', text: '#15803D' },
   deadline:   { bg: '#FEF9C3', text: '#854D0E' },
-  default:    { bg: '#F3F4F6', text: '#5C6E78' },
+  default:    { bg: '#DCEEFA', text: '#12303F' },
 }
 
 function typeStyle(type: string) {

@@ -11,7 +11,7 @@ const { data: allHighlights } = await useAsyncData('highlights', () =>
 )
 
 const catDefs = [
-  { key: 'all',                label: 'All',                color: '#15212B' },
+  { key: 'all',                label: 'All',                color: '#12303F' },
   { key: 'research',           label: 'Research',           color: 'oklch(0.55 0.13 245)' },
   { key: 'cyberinfrastructure',label: 'Cyberinfrastructure',color: 'oklch(0.53 0.12 200)' },
   { key: 'data-infrastructure',label: 'Data infrastructure',color: 'oklch(0.52 0.13 290)' },

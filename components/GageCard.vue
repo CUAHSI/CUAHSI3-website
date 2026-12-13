@@ -125,7 +125,7 @@ const srNote = computed(() => {
     <div class="text-[13px] leading-[1.35] text-steel m-[4px_0_12px]">{{ gage.name }}<template v-if="gage.state">, {{ gage.state }}</template>{{ context }}</div>
     <template v-if="status === 'ok' && reading">
       <div class="flex items-end gap-[2px] h-[34px]" aria-hidden="true">
-        <span v-for="(h, i) in reading.bars" :key="i" class="flex-1 rounded-sm" :style="`height:${h}%;background:${i < 8 ? '#cfe0ee' : i < 16 ? '#9cc4e2' : '#2A86C9'};`"></span>
+        <span v-for="(h, i) in reading.bars" :key="i" class="flex-1 rounded-sm" :style="`height:${h}%;background:${i < 8 ? '#cfe0ee' : i < 16 ? '#9cc4e2' : '#1F6FB2'};`"></span>
       </div>
       <div class="flex justify-between text-[11px] leading-[normal] text-steel m-[3px_0_0]" aria-hidden="true"><span>48 h ago</span><span>{{ isLive ? 'now' : 'latest' }}</span></div>
     </template>

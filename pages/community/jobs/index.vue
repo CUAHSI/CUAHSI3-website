@@ -137,7 +137,7 @@ function credit(job: any): { name: string; href: string } | null {
 }
 
 function typeStyle(type: string) {
-  const c = typeColors[type] ?? { bg: '#F3F4F6', text: '#5C6E78' }
+  const c = typeColors[type] ?? { bg: '#DCEEFA', text: '#12303F' }
   return `font-size:12px;padding:2px 9px;border-radius:99px;font-weight:600;white-space:nowrap;background:${c.bg};color:${c.text};`
 }
 

@@ -38,7 +38,7 @@ const typeColors: Record<string, {bg: string; text: string}> = {
   workshop:   { bg: '#EDE9FE', text: '#5B21B6' },
   webinar:    { bg: '#DCFCE7', text: '#15803D' },
   deadline:   { bg: '#FEF9C3', text: '#854D0E' },
-  default:    { bg: '#F3F4F6', text: '#5C6E78' },
+  default:    { bg: '#DCEEFA', text: '#12303F' },
 }
 function typeStyle(type: string) {
   const c = typeColors[type] ?? typeColors.default
@@ -72,7 +72,7 @@ function shortDate(d: string) {
 const waysin = [
   {
     icon: 'learn' as const,
-    tile: 'bg-[#DCEBF7] text-[#0F2E44]',
+    tile: 'bg-pool text-deep',
     title: 'Apply for training or funding',
     desc: 'Workshops, fellowships, the Virtual University, and travel grants are open to students and early-career researchers at any institution.',
     cta: 'Browse programs',
@@ -108,7 +108,7 @@ const waysin = [
   },
   {
     icon: 'committee' as const,
-    tile: 'bg-[#DCEBF7] text-[#0F2E44]',
+    tile: 'bg-pool text-deep',
     title: 'Serve on an advisory committee',
     desc: 'Advisory committees on informatics, education and outreach, and instrumentation are open to any interested individual regardless of membership status.',
     cta: 'Learn about governance',

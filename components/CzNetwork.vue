@@ -54,6 +54,8 @@ const unit = computed(() => view.value[2] / pixelWidth.value)   // SVG units per
 // dots shrink with the drawing on a narrow screen (half size on a phone), so the groups still read
 const dotScale = computed(() => Math.min(1, Math.max(0.5, pixelWidth.value / 1120)))
 const dotRadius = (n: Node) => (n.role === 'co-author' ? 3 : 5) * dotScale.value * unit.value
+// Chart colours: deep for PIs, water for co-PIs and the old site clay for co-authors (kept: the Open Water palette has no
+// warm colour to set a third role apart); links to people outside the group are a light blue, #7FC0EE, also from the old look.
 const colour = (n: Node) => (n.role === 'pi' ? '#12303F' : n.role === 'co-pi' ? '#1F6FB2' : '#C0603C')
 
 const animating = ref(false)
