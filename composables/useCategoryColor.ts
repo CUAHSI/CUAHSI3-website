@@ -6,6 +6,6 @@ export function useCategoryColor(category: string) {
     'training':           { color: 'oklch(0.54 0.12 150)', label: 'Training & programs' },
     'community':          { color: 'oklch(0.56 0.13 55)',  label: 'Community' },
   }
-  const def = defs[category] ?? { color: '#15212B', label: category }
+  const def = defs[category] ?? { color: '#12303F', label: category }
   return { color: def.color, label: def.label }
 }

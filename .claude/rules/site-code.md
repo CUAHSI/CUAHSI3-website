@@ -162,8 +162,8 @@ Colours (the Open Water look, direction C, Jordan 12 December 2026): ground `#F3
 which would replace Tailwind's scales of those names. White tiles and cards, rounded 22px (28px for large ones).
 Category colors are `oklch()` values in `composables/useCategoryColor.ts`. The older fonts (Schibsted Grotesk, Hanken
 Grotesk, Space Mono) and the older palette's Tailwind names (ink, navy, clay, sand, paper, muted and others) were removed
-on 13 December 2026, once no class used them; a few pages still write some old values as hex (`#15212B`, `#0F2E44`,
-`#5C6E78`). `<code>` now takes Tailwind's default monospace stack (it was Space Mono). The plan is in `agent/reports/261212_visual-directions.md`.
+on 13 December 2026, once no class used them; the old values written as hex in pages went the same day. One is kept on
+purpose: the clay `#C0603C` for co-authors in `CzNetwork` (and its light blue `#7FC0EE` for links to outside it). `<code>` now takes Tailwind's default monospace stack (it was Space Mono). The plan is in `agent/reports/261212_visual-directions.md`.
 Shared pieces: `OwTitle` (breadcrumbs, heading, lead; it replaced `PageHero`, removed in step 8), `OwTile` (a photo tile with a white
 label card, or a pool text tile), `StatsBand` (white figure tiles) and the `.ow-prose` class for long text (in `assets/css/global.css`).
 Also `CzProductList`, `CyberseminarCard`, program photos from `composables/useProgramPhotos.ts`, `FilterChip` and the newsletter
