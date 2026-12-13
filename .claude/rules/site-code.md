@@ -113,6 +113,15 @@ what is unverified) in `docs/footguns.md`. Check the changed files against every
     built page whose stored `useAsyncData` value is `null` or `undefined`, or whose query threw during the build (no value is stored then,
     and the browser re-runs it too); the smoke test fails the console 404.
 
+20. **A browser global called in a template expression throws, and the build passes.** A Vue template reaches only the component
+    and a short list of JavaScript globals (`Math`, `Date`, `JSON`, `Intl`, `console` and a few more), so `@blur="setTimeout(...)"`
+    compiles to `_ctx.setTimeout` and throws "setTimeout is not a function" each time it runs; the page logs the error and the handler
+    does nothing. Put the call in a function in `<script setup>` and call that. `verify.sh` (check 8h) fails, inside `<template>`, a
+    double-quoted bound attribute (`@`, `:`, any `v-` directive) or `{{ }}` on one line that names `setTimeout`, `setInterval`,
+    `clearTimeout`, `clearInterval`, `window.`, `document.`, `localStorage`, `sessionStorage`, `navigator.`, `alert(` or `fetch(`. It does
+    not see an expression split across lines, a single-quoted attribute, `window?.`, or other globals (`location.`, `history.`,
+    `globalThis`); a string that ends a sentence with "window." or "document." is a false alarm.
+
 ## Layout: never put `grid-template-columns` in a `style` attribute
 
 Inline styles cannot be overridden by media queries. This caused a total mobile failure

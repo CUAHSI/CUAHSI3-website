@@ -19,19 +19,43 @@ const isMember = ref(false) // drives the legacy toggle only
 const lookupMatches = computed(() => {
   if (!institutionQuery.value.trim()) return []
   const q = institutionQuery.value.toLowerCase()
-  return memberInstitutions.value.filter(i => i.name.toLowerCase().includes(q)).slice(0, 8)
+  // Every match, in a list that scrolls (it was cut at the first 8 with no sign of the rest)
+  return memberInstitutions.value.filter(i => i.name.toLowerCase().includes(q))
 })
 
 const isMemberConfirmed = computed(() => !!matchedInstitution.value || (useLegacyToggle.value && isMember.value))
 
+const lookupInput = ref<HTMLInputElement | null>(null)
+const changeButton = ref<HTMLButtonElement | null>(null)
+// Choosing a match removes the lookup, so focus moves to "Change" (it would otherwise fall to the page)
 function selectInstitution(inst: Member) {
   matchedInstitution.value = inst
   institutionQuery.value = inst.name
   showLookupResults.value = false
+  nextTick(() => changeButton.value?.focus())
 }
+// Escape closes the list and puts focus back in the box (from a match, it would otherwise fall to the page)
+function closeLookup() {
+  showLookupResults.value = false
+  lookupInput.value?.focus()
+}
+// The match list closes when focus leaves the lookup (the box and its list together), so Tab can move into the list.
+// It was a template @blur calling setTimeout, which a template cannot reach: it threw on every blur and the list never closed.
+function onLookupFocusOut(e: FocusEvent) {
+  const next = e.relatedTarget as Node | null
+  if (!next || !(e.currentTarget as HTMLElement).contains(next)) showLookupResults.value = false
+}
+// Read out by a status line that stays in the page (a live region added already filled is often not announced)
+const lookupStatus = computed(() => {
+  if (matchedInstitution.value) return `${matchedInstitution.value.name}: member institution`
+  if (!showLookupResults.value || !institutionQuery.value.trim()) return ''
+  const n = lookupMatches.value.length
+  return n ? `${n} member ${n === 1 ? 'institution' : 'institutions'}` : 'No member institution matches'
+})
 function clearInstitution() {
   matchedInstitution.value = null
   institutionQuery.value = ''
+  nextTick(() => lookupInput.value?.focus())
 }
 
 const selectedService = ref('DevOps & infrastructure')
@@ -108,23 +132,29 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
         <div class="bg-ground rounded-[18px] p-[14px_16px] relative z-20">
           <p class="m-[0_0_6px] text-[15px] font-semibold">Member institution rates</p>
 
+          <p class="sr-only" role="status">{{ lookupStatus }}</p>
+
           <!-- Confirmed state -->
           <div v-if="matchedInstitution" class="flex items-center justify-between gap-2">
             <p class="m-0 text-[14px] font-medium text-[#15803D]">✓ {{ matchedInstitution.name }} — member institution</p>
-            <button @click="clearInstitution" class="text-[14px] font-medium text-steel cursor-pointer underline hover:text-water">Change</button>
+            <button ref="changeButton" @click="clearInstitution" class="text-[14px] font-medium text-steel cursor-pointer underline hover:text-water">Change</button>
           </div>
 
           <!-- Lookup input -->
-          <div v-else>
-            <input v-model="institutionQuery" @focus="showLookupResults = true" @input="showLookupResults = true"
-              @blur="setTimeout(() => showLookupResults = false, 150)"
+          <div v-else @focusout="onLookupFocusOut" @keydown.esc="closeLookup">
+            <input ref="lookupInput" v-model="institutionQuery" @focus="showLookupResults = true" @click="showLookupResults = true" @input="showLookupResults = true"
               type="text" aria-label="Find your institution" placeholder="Find your institution…"
               class="w-full bg-white rounded-full px-[16px] py-[9px] text-[15px] border border-steel outline-offset-2" />
-            <div v-if="showLookupResults && lookupMatches.length" class="bg-white absolute left-[16px] right-[16px] top-full mt-[4px] rounded-[14px] [box-shadow:0_8px_24px_rgba(18,48,63,.16)] z-10 overflow-hidden">
+            <!-- mousedown.prevent keeps focus in the search box, so a click in the list does not close it before the click lands
+                 (checked in Chrome on macOS; scrollbar drags, other browsers and touch not checked) -->
+            <div v-if="showLookupResults && lookupMatches.length" @mousedown.prevent class="bg-white absolute left-[16px] right-[16px] top-full mt-[4px] rounded-[14px] [box-shadow:0_8px_24px_rgba(18,48,63,.16)] z-10 overflow-hidden">
+              <p class="m-0 px-[14px] py-[7px] text-[13px] text-steel border-b border-b-[rgba(18,48,63,.12)]" aria-hidden="true">{{ lookupMatches.length }} member {{ lookupMatches.length === 1 ? 'institution' : 'institutions' }}</p>
+              <div class="max-h-[320px] overflow-y-auto overscroll-contain">
               <button v-for="m in lookupMatches" :key="m.name" @click="selectInstitution(m)"
                 class="block w-full text-left p-[10px_14px] text-[15px] bg-white border-b border-b-[rgba(18,48,63,.12)] last:border-b-0 cursor-pointer hover:bg-ground">
                 {{ m.name }}
               </button>
+              </div>
             </div>
             <p v-if="institutionQuery && !lookupMatches.length" class="m-[8px_0_0] text-[14px] text-steel">
               Not a member? <NuxtLink to="/about/membership" class="text-water font-medium">Your institution can join →</NuxtLink>
