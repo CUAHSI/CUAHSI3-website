@@ -64,7 +64,8 @@ Every one of these cost real debugging time. Most failed silently; the third is 
     silently changes). No `verify.sh` check: none of this can be found by a pattern; the style comparison finds it. Check with
     `node scripts/style-compare.mjs` (computed style of every element) and `npm run visual:compare`. Do not use the
     `font-display` / `font-body` tokens for text that had a plain inline `font-family`: they add a `sans-serif`
-    fallback that changes how arrows and ticks draw; write `font-['Hanken_Grotesk']` instead.
+    fallback that changes how arrows and ticks draw; write `font-['Hanken_Grotesk']` instead. (Those tokens and Hanken Grotesk were removed on
+    13 December 2026; the lesson holds for any family: write the inline style's family as an arbitrary value.)
 11. **A build modified a tracked file: `public/robots.txt`.** The `@nuxtjs/robots` module finds a robots.txt in
     several places and, when it is `public/robots.txt`, renames it to `public/_robots.txt` on every build or dev run
     (the tree is left dirty with a deleted tracked file and an untracked one). Observed in the 4 October build: the

@@ -132,12 +132,12 @@ async function snapshot(outFile, filter) {
         await page.clock.install({ time: new Date('2026-10-01T12:00:00Z') })
         await page.goto(`http://localhost:${port}${r}`, { waitUntil: 'networkidle', timeout: 60000 })
         const ok = await page.evaluate(async () => {
-          const faces = [...[500, 600, 700, 800].map(x => `${x} 20px "Schibsted Grotesk"`), ...[400, 500, 600, 700].map(x => `${x} 16px "Hanken Grotesk"`), ...[400, 700].map(x => `${x} 12px "Space Mono"`)]
+          const faces = [400, 500, 600].map(x => `${x} 16px "DM Sans"`) // the one typeface since 13 December 2026
           await Promise.all(faces.map(f => document.fonts.load(f, 'AaBbZz09')))
           await document.fonts.ready
           for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise(res => setTimeout(res, 30)) }
           window.scrollTo(0, 0)
-          return ['Schibsted Grotesk', 'Hanken Grotesk', 'Space Mono'].every(fam => [...document.fonts].some(f => f.status === 'loaded' && f.family.replace(/["']/g, '') === fam))
+          return ['DM Sans'].every(fam => [...document.fonts].some(f => f.status === 'loaded' && f.family.replace(/["']/g, '') === fam))
         })
         if (!ok) throw new Error('web fonts did not load')
         await page.waitForLoadState('networkidle')

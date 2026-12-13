@@ -137,9 +137,3 @@ const tools = [
   </div>
 </template>
 
-<style>
-.card-lift { transition: transform .18s ease, box-shadow .18s ease; }
-.card-lift:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(15,46,68,.35); }
-.arrow-row:hover .arr { transform: translateX(5px); }
-.arr { transition: transform .18s ease; display: inline-block; }
-</style>
