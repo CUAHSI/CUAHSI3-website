@@ -1,0 +1,5 @@
+261213 | task/open-water-home | pr | opened as org PR 204 on 13 December 2026 (this line was written on that branch after its last push and never committed; recorded here)
+261213 | task/open-water-home | merged | PR 204 (Open Water step 8, the last page) merged on 13 December 2026 with no review comments; its four questions were not answered on GitHub
+261213 | task/statsband-narrow | start | by: Jordan Read; chose "320px figure tiles" after PR 204 merged; at 320px "4,000+" in StatsBand ran 19px into its tile's padding; a smaller figure and padding under 380px only, so 380px and wider keep today's classes
+261213 | task/statsband-narrow | correction | agent/log/261213-task-open-water-home.md line 1 puts a parenthesis before the `;` of its `by:` field, so --counts reads the requester as "Jordan Read ("merged, keep going")"; the requester is Jordan Read
+261213 | task/statsband-narrow | pr | PR text ready; checks on the final code: verify.sh --build 0 FAIL 0 WARN, test:e2e 507 passed 1 skipped, visual:compare 60 of 60 the same (it runs at 390 and 1280, outside the change); reviewer findings in the PR unchanged

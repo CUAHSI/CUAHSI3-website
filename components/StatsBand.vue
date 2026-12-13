@@ -13,8 +13,9 @@ const stats = computed(() => [
 <template>
   <section class="mx-auto site-container max-w-site font-dm text-deep">
     <div class="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-[12px] min-[900px]:grid-cols-[repeat(4,minmax(0,1fr))]">
-      <div v-for="s in stats" :key="s.l" class="bg-white rounded-[22px] p-[22px] min-[900px]:p-[28px]">
-        <p class="m-0 font-medium text-[clamp(34px,4vw,52px)] leading-[1] tracking-[-.035em] [font-variant-numeric:tabular-nums]">{{ s.n }}</p>
+      <!-- Under 380px the tiles are 134px (at 320) to 163px wide: a smaller figure and padding there, so "4,000+" fits its tile (it ran 19px into the padding at 320px) -->
+      <div v-for="s in stats" :key="s.l" class="bg-white rounded-[22px] p-[22px] max-[379px]:p-[16px] min-[900px]:p-[28px]">
+        <p class="m-0 font-medium text-[clamp(34px,4vw,52px)] max-[379px]:text-[30px] leading-[1] tracking-[-.035em] [font-variant-numeric:tabular-nums]">{{ s.n }}</p>
         <p class="m-[10px_0_0] text-[15px] min-[900px]:text-[17px] text-steel">{{ s.l }}</p>
       </div>
     </div>
