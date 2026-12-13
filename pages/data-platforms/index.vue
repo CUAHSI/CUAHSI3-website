@@ -63,88 +63,77 @@ const tools = [
 </script>
 
 <template>
-  <div>
-    <!-- Hero -->
-    <PageHero container-class="mx-auto max-w-site p-[64px_40px_52px]"
-      title-class="font-['Schibsted_Grotesk'] font-bold text-[clamp(36px,4.4vw,54px)] leading-[1.04] tracking-[-.022em] text-navy m-[16px_0_16px]"
-      lead-class="font-['Hanken_Grotesk'] font-normal text-[17px] leading-[1.6] text-[#3a4d57] max-w-[560px]">
-      <template #kicker>Data &amp; Computing</template>
+  <div class="font-dm text-deep">
+    <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Data & Computing' }]">
       <template #title>Tools built for water science.</template>
       <template #lead>CUAHSI operates open infrastructure for the water science community — from data publication and cloud computing to national data discovery.</template>
-      <p class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[normal] text-muted m-[22px_0_0]">Also here:
-        <NuxtLink to="/data-platforms/portals" class="text-water font-medium">Water data portals</NuxtLink> &nbsp;·&nbsp;
-        <NuxtLink to="/data-platforms/data-management-guide" class="text-water font-medium">Data management guide</NuxtLink>
-      </p>
-    </PageHero>
+      <div class="flex gap-[8px] flex-wrap items-center">
+        <span class="text-[15px] text-steel mr-[4px]">Also here:</span>
+        <NuxtLink to="/data-platforms/portals" class="bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">Water data portals</NuxtLink>
+        <NuxtLink to="/data-platforms/data-management-guide" class="bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">Data management guide</NuxtLink>
+      </div>
+    </OwTitle>
 
-    <!-- Stats band -->
-    <StatsBand />
+    <StatsBand tiles />
 
-    <!-- Tool rows -->
-    <div class="mx-auto max-w-site p-[0_40px]">
-      <div v-for="(t, i) in tools" :key="t.name" class="grid grid-cols-[1fr] min-[900px]:grid-cols-[1fr_1fr] gap-[64px] items-center py-[72px]"
-        :class="i < tools.length - 1 ? 'border-b border-b-[rgba(15,33,43,.08)]' : ''">
-        <!-- Left: content -->
-        <div :class="i % 2 === 1 ? 'order-2' : ''">
-          <div class="font-mono font-bold tracking-[.12em] uppercase text-water text-[11px] mb-[14px]">{{ t.kicker }}</div>
-          <h2 class="font-['Schibsted_Grotesk'] font-bold text-[clamp(28px,3vw,38px)] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_14px]">{{ t.name }}</h2>
-          <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] m-[0_0_24px]">{{ t.tagline }}</p>
-          <ul class="flex flex-col gap-[10px] list-none p-0 m-0">
-            <li v-for="pt in t.points" :key="pt" class="flex items-start gap-3 font-['Hanken_Grotesk'] font-normal text-[14.5px] leading-[normal] text-[#3a4d57]">
-              <span class="rounded-full flex-none mt-[6px] w-[7px] h-[7px] bg-water-bright"></span>
+    <!-- Tool cards -->
+    <div class="mx-auto site-container max-w-site mt-[48px] flex flex-col gap-[16px]">
+      <section v-for="(t, i) in tools" :key="t.name" class="bg-white rounded-[28px] p-[20px] min-[900px]:p-[28px] grid grid-cols-[1fr] gap-[28px] min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[900px]:gap-[40px] items-center">
+        <!-- Text -->
+        <div class="min-[900px]:p-[12px_8px]" :class="i % 2 === 1 ? 'order-2' : ''">
+          <p class="m-0 inline-block bg-pool rounded-full px-[12px] py-[4px] text-[13px] font-semibold lowercase first-letter:uppercase">{{ t.kicker }}</p>
+          <h2 class="m-[14px_0_10px] font-medium text-[clamp(28px,3.2vw,40px)] leading-[1.08] tracking-[-.025em]">{{ t.name }}</h2>
+          <p class="m-[0_0_20px] text-[17px] leading-[1.55] text-steel">{{ t.tagline }}</p>
+          <ul class="flex flex-col gap-[10px] list-none p-0 m-[0_0_18px]">
+            <li v-for="pt in t.points" :key="pt" class="flex items-start gap-3 text-[16px] leading-[1.45]">
+              <span class="rounded-full flex-none mt-[8px] w-[7px] h-[7px] bg-water"></span>
               {{ pt }}
             </li>
           </ul>
-          <div class="flex gap-[8px] flex-wrap mb-6">
-            <span v-for="tag in t.tags" :key="tag" class="font-mono text-[11px] text-[#1A5F9A] bg-[rgba(31,111,178,.09)] p-[5px_10px] rounded-[5px]">{{ tag }}</span>
+          <div class="flex gap-[6px] flex-wrap mb-[22px]">
+            <span v-for="tag in t.tags" :key="tag" class="text-[13px] font-medium text-steel bg-ground rounded-full px-[10px] py-[4px]">{{ tag }}</span>
           </div>
-          <div v-if="t.deprecation" class="rounded-[10px] mb-6 bg-[#FFF7ED] border border-[#FDBA74] p-[14px_16px]">
-            <p class="font-mono font-bold tracking-[.06em] uppercase text-[10px] text-[#C2410C] mb-[6px]">Service transition planned</p>
-            <p class="font-['Hanken_Grotesk'] font-normal text-[13px] leading-[1.55] text-[#7C2D12] m-0">{{ t.deprecation }}</p>
+          <div v-if="t.deprecation" class="rounded-[18px] mb-[22px] bg-[#FFF7ED] p-[16px_18px]">
+            <p class="m-[0_0_6px] text-[14px] font-semibold text-[#C2410C]">Service transition planned</p>
+            <p class="m-0 text-[15px] leading-[1.5] text-[#7C2D12]">{{ t.deprecation }}</p>
           </div>
-          <a :href="t.href" target="_blank" class="arrow-row inline-flex items-center gap-[9px] bg-navy text-white rounded-btn font-semibold font-['Hanken_Grotesk'] text-[15px] leading-[normal] p-[13px_22px]">
-            {{ t.cta }} <span class="arr">→</span>
-          </a>
+          <a :href="t.href" target="_blank" class="inline-block bg-deep text-white rounded-full px-[24px] py-[14px] text-[16px] font-medium hover:bg-water">{{ t.cta }} →</a>
         </div>
-        <!-- Right: screenshot placeholder -->
+        <!-- Screenshot and related stories -->
         <div :class="i % 2 === 1 ? 'order-1' : ''">
-          <div class="relative rounded-[12px] overflow-hidden h-[330px] bg-[repeating-linear-gradient(135deg,#e7eef3_0_14px,#dfe8ee_14px_28px)] [box-shadow:0_20px_48px_-24px_rgba(15,46,68,.22)] border border-[rgba(15,33,43,.08)]">
+          <div class="relative rounded-[20px] overflow-hidden h-[260px] min-[900px]:h-[340px] bg-[repeating-linear-gradient(135deg,#e7eef3_0_14px,#dfe8ee_14px_28px)]">
             <!-- A screenshot of the service, top left (logo and heading) kept in view; the placeholder label until one exists -->
             <img v-if="t.image" :src="t.image.src" :alt="t.image.alt" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-left-top">
-            <span v-else class="absolute font-mono tracking-[.06em] left-[14px] bottom-[14px] text-[10px] text-[#43657c] bg-[rgba(255,255,255,.9)] p-[6px_10px] rounded-[5px]">SCREENSHOT — {{ t.name.toUpperCase() }}</span>
+            <span v-else class="absolute left-[14px] bottom-[14px] text-[12px] text-steel bg-white px-[10px] py-[5px] rounded-full">SCREENSHOT — {{ t.name.toUpperCase() }}</span>
           </div>
-          <!-- Related impact -->
-          <div v-if="relatedImpact(t.impactTag).length" class="grid grid-cols-[1fr] gap-[18px] min-[641px]:grid-cols-[1fr_1fr] mt-[16px]">
+          <div v-if="relatedImpact(t.impactTag).length" class="grid grid-cols-[1fr] gap-[10px] min-[641px]:grid-cols-[1fr_1fr] mt-[10px]">
             <NuxtLink v-for="h in relatedImpact(t.impactTag)" :key="h.slug" :to="`/about/impact/${h.slug}`"
-              class="arrow-row border border-[rgba(15,33,43,.1)] rounded-[10px] p-[14px_16px] no-underline block">
-              <p class="font-mono text-[10px] text-muted mb-1">{{ fmtDate(h.date) }}</p>
-              <p class="font-['Hanken_Grotesk'] font-medium text-[13px] leading-[1.35] text-navy">{{ h.title }} <span class="arr text-water">→</span></p>
+              class="group block rounded-[16px] bg-ground p-[14px_16px] hover:bg-white hover:outline hover:outline-1 hover:outline-[rgba(18,48,63,.15)]">
+              <p class="m-[0_0_4px] text-[13px] text-steel">{{ fmtDate(h.date) }}</p>
+              <p class="m-0 text-[15px] font-medium leading-[1.35]">{{ h.title }} <span class="text-water">→</span></p>
             </NuxtLink>
           </div>
         </div>
-      </div>
+      </section>
     </div>
 
     <!-- Critical Zone Science -->
-    <div class="mx-auto max-w-site p-[0_40px_48px]">
-      <p class="font-['Hanken_Grotesk'] font-normal text-[15px] leading-[1.55] text-muted m-0">Looking for Critical Zone data or papers? See
+    <div class="mx-auto site-container max-w-site mt-[28px]">
+      <p class="m-0 text-[17px] leading-[1.55] text-steel">Looking for Critical Zone data or papers? See
         <NuxtLink to="/critical-zone-science" class="text-water font-medium">Critical Zone Science</NuxtLink>, a guide to the Critical Zone Observatories and the Critical Zone Collaborative Network.
       </p>
     </div>
 
     <!-- Not sure panel -->
-    <div class="mx-auto max-w-site p-[0_40px_80px]">
-      <div class="rounded-[16px] bg-sand p-[48px] flex items-center justify-between gap-[32px] flex-wrap">
+    <div class="mx-auto site-container max-w-site mt-[48px]">
+      <div class="rounded-[28px] bg-white p-[28px] min-[900px]:p-[40px_48px] flex items-center justify-between gap-[28px] flex-wrap">
         <div>
-          <h2 class="font-['Schibsted_Grotesk'] font-bold text-[26px] leading-[normal] text-navy m-[0_0_10px]">Not sure which tool fits your workflow?</h2>
-          <p class="font-['Hanken_Grotesk'] font-normal text-[15px] leading-[1.55] text-muted max-w-[480px] m-0">We can help you find the right platform for your data, compute needs, or research workflow.</p>
+          <h2 class="m-[0_0_10px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Not sure which tool fits your workflow?</h2>
+          <p class="m-0 text-[17px] leading-[1.55] text-steel max-w-[32em]">We can help you find the right platform for your data, compute needs, or research workflow.</p>
         </div>
-        <NuxtLink to="/contact#technical" class="arrow-row inline-flex items-center gap-[9px] bg-navy text-white rounded-btn font-semibold flex-none font-['Hanken_Grotesk'] text-[15px] leading-[normal] p-[14px_24px]">
-          Technical help <span class="arr">→</span>
-        </NuxtLink>
+        <NuxtLink to="/contact#technical" class="flex-none bg-deep text-white rounded-full px-[24px] py-[15px] text-[16px] font-medium hover:bg-water">Technical help →</NuxtLink>
       </div>
     </div>
-
   </div>
 </template>
 

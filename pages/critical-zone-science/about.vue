@@ -83,37 +83,29 @@ const sources = computed(() => Object.entries(productStats.value?.bySource ?? {}
 </script>
 
 <template>
-  <div>
-    <PageHero container-class="mx-auto max-w-site p-[40px_40px_44px]"
-      title-class="font-['Schibsted_Grotesk'] font-bold text-[clamp(30px,3.6vw,44px)] leading-[1.06] tracking-[-.022em] text-navy m-[16px_0_16px] max-w-[720px]"
-      lead-class="font-['Hanken_Grotesk'] font-normal text-[17px] leading-[1.6] text-[#3a4d57] max-w-[680px]">
-      <template #before>
-        <p class="font-mono text-[12px] leading-[normal] text-muted m-[0_0_28px]">
-          <NuxtLink to="/critical-zone-science" class="text-water">Critical Zone Science</NuxtLink> / About
-        </p>
-      </template>
-      <template #kicker>Critical Zone Science</template>
+  <div class="font-dm text-deep">
+    <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Data & Computing', to: '/data-platforms' }, { label: 'Critical Zone Science', to: '/critical-zone-science' }, { label: 'About' }]">
       <template #title>About this section</template>
       <template #lead>CUAHSI's part in the Critical Zone Collaborative Network, how the lists of datasets and papers were gathered, and the NSF awards they name.</template>
-    </PageHero>
+    </OwTitle>
 
-    <div class="mx-auto site-container max-w-site py-[48px]">
-      <section class="mb-[56px] max-w-[720px]">
-        <h2 class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_16px]">CUAHSI's role</h2>
-        <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] m-[0_0_16px]">
+    <div class="mx-auto site-container max-w-site">
+      <section class="mb-[16px] max-w-[900px] bg-white rounded-[28px] p-[24px] min-[900px]:p-[40px_48px]">
+        <h2 class="font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em] m-[0_0_16px]">CUAHSI's role</h2>
+        <p class="text-[17px] leading-[1.6] text-[#24414F] m-[0_0_16px]">
           CUAHSI is the Coordinating Hub for the Critical Zone Collaborative Network (CZNet), the next phase of NSF Critical Zone
           research. The Hub is led by a team from CUAHSI, EarthChem, the John Wesley Powell Center for Analysis and Synthesis,
           Utah State University, Penn State University and RENCI.
         </p>
-        <p v-if="hub" class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] m-0">
+        <p v-if="hub" class="text-[17px] leading-[1.6] text-[#24414F] m-0">
           NSF award
           <a :href="hub.url" target="_blank" rel="noopener" class="text-water font-medium">{{ hub.number }} ↗</a>,
           "{{ hub.title }}" ({{ hub.dates }}), awarded to CUAHSI, supports the Hub. Utah State University and Lamont are on the
           Hub team under awards of their own.
         </p>
 
-        <h3 class="font-['Schibsted_Grotesk'] font-bold text-[20px] leading-[1.2] text-navy m-[28px_0_12px]">On the Hub, 2020 on</h3>
-        <ul class="list-disc font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] m-0 pl-[22px]">
+        <h3 class="font-medium text-[22px] leading-[1.2] m-[28px_0_12px]">On the Hub, 2020 on</h3>
+        <ul class="list-disc text-[17px] leading-[1.6] text-[#24414F] m-0 pl-[22px] [&>li]:mb-[8px]">
           <li>The Hub is housed at CUAHSI, and several CUAHSI staff are on the Hub team.</li>
           <li>
             The Hub funds synthesis projects, which bring teams of scientists together at the John Wesley Powell Center for Analysis and
@@ -129,8 +121,8 @@ const sources = computed(() => Object.entries(productStats.value?.bySource ?? {}
           </li>
         </ul>
 
-        <h3 class="font-['Schibsted_Grotesk'] font-bold text-[20px] leading-[1.2] text-navy m-[28px_0_12px]">In the Observatory years, 2007 to 2020</h3>
-        <ul class="list-disc font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] m-0 pl-[22px]">
+        <h3 class="font-medium text-[22px] leading-[1.2] m-[28px_0_12px]">In the Observatory years, 2007 to 2020</h3>
+        <ul class="list-disc text-[17px] leading-[1.6] text-[#24414F] m-0 pl-[22px] [&>li]:mb-[8px]">
           <li>CUAHSI was listed as a partner organization on the Critical Zone Observatory network's own site.</li>
           <li>
             In 2011 and 2012 CUAHSI's cyberseminar series featured the Observatories, with talks on the Shale Hills observatory and on the
@@ -160,48 +152,48 @@ const sources = computed(() => Object.entries(productStats.value?.bySource ?? {}
         </ul>
       </section>
 
-      <section class="mb-[56px] max-w-[720px]">
-        <h2 class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_16px]">Where the lists come from</h2>
-        <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] m-[0_0_16px]">
+      <section class="mb-[16px] max-w-[900px] bg-white rounded-[28px] p-[24px] min-[900px]:p-[40px_48px]">
+        <h2 class="font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em] m-[0_0_16px]">Where the lists come from</h2>
+        <p class="text-[17px] leading-[1.6] text-[#24414F] m-[0_0_16px]">
           The <NuxtLink to="/critical-zone-science/datasets" class="text-water font-medium">datasets</NuxtLink> and
           <NuxtLink to="/critical-zone-science/papers" class="text-water font-medium">papers</NuxtLink> lists were gathered from
           the places below.
           <template v-if="productStats?.total">Of the {{ nf(productStats.total) }} products listed, each is counted once, under the first of the places that held it, in this order: the observatory archive, Discover, DataCite, Crossref and the NSF Public Access Repository.</template>
         </p>
-        <ul v-if="sources.length" class="list-disc font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] m-0 pl-[22px]">
+        <ul v-if="sources.length" class="list-disc text-[17px] leading-[1.6] text-[#24414F] m-0 pl-[22px] [&>li]:mb-[8px]">
           <li v-for="s in sources" :key="s.key">{{ nf(s.n) }} from {{ s.name }}</li>
         </ul>
       </section>
 
-      <section class="mb-[16px]">
-        <h2 class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_8px]">The awards</h2>
-        <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] max-w-[720px] m-[0_0_28px]">
+      <section class="mt-[48px] mb-[16px]">
+        <h2 class="font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em] m-[0_0_10px]">The awards</h2>
+        <p class="text-[17px] leading-[1.6] text-[#24414F] max-w-[720px] m-[0_0_28px]">
           The National Science Foundation awards recorded on at least one listed product, with the number of products that record
           each. Each award number opens its page in the NSF award search.
         </p>
         <div v-for="g in groups" :key="g.id" class="mb-[40px]">
-          <h3 :id="g.id" class="font-['Schibsted_Grotesk'] font-bold text-[20px] leading-[1.2] text-navy m-[0_0_4px]">{{ g.title }}</h3>
-          <p class="font-['Hanken_Grotesk'] text-[14px] leading-[normal] text-muted m-[0_0_14px]">{{ g.note }} {{ g.rows.length }} awards. On a narrow screen the table scrolls sideways.</p>
-          <div role="region" :aria-labelledby="g.id" tabindex="0" class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-water overflow-x-auto border border-[rgba(15,33,43,.1)] rounded-[10px] bg-white">
-            <table class="w-full border-collapse font-['Hanken_Grotesk'] text-[14px] leading-[1.45] text-ink">
+          <h3 :id="g.id" class="font-medium text-[22px] leading-[1.2] m-[0_0_4px]">{{ g.title }}</h3>
+          <p class="text-[15px] text-steel m-[0_0_14px]">{{ g.note }} {{ g.rows.length }} awards. On a narrow screen the table scrolls sideways.</p>
+          <div role="region" :aria-labelledby="g.id" tabindex="0" class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-water overflow-x-auto rounded-[22px] bg-white">
+            <table class="w-full border-collapse text-[15px] leading-[1.45]">
               <thead>
-                <tr class="text-left font-mono text-[11px] tracking-[.08em] uppercase text-muted">
-                  <th scope="col" class="p-[10px_14px] font-bold border-b border-[rgba(15,33,43,.1)]">Award</th>
-                  <th scope="col" class="p-[10px_14px] font-bold border-b border-[rgba(15,33,43,.1)] min-w-[280px]">Title</th>
-                  <th scope="col" class="p-[10px_14px] font-bold border-b border-[rgba(15,33,43,.1)] min-w-[160px]">Awarded to</th>
-                  <th scope="col" class="p-[10px_14px] font-bold border-b border-[rgba(15,33,43,.1)] min-w-[150px]">Dates</th>
-                  <th scope="col" class="p-[10px_14px] font-bold border-b border-[rgba(15,33,43,.1)] text-right">Products</th>
+                <tr class="text-left text-[14px] text-steel">
+                  <th scope="col" class="p-[14px_16px] font-semibold border-b border-[rgba(18,48,63,.12)]">Award</th>
+                  <th scope="col" class="p-[14px_16px] font-semibold border-b border-[rgba(18,48,63,.12)] min-w-[280px]">Title</th>
+                  <th scope="col" class="p-[14px_16px] font-semibold border-b border-[rgba(18,48,63,.12)] min-w-[160px]">Awarded to</th>
+                  <th scope="col" class="p-[14px_16px] font-semibold border-b border-[rgba(18,48,63,.12)] min-w-[150px]">Dates</th>
+                  <th scope="col" class="p-[14px_16px] font-semibold border-b border-[rgba(18,48,63,.12)] text-right">Products</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="a in g.rows" :key="a.id" class="align-top">
-                  <th scope="row" class="p-[10px_14px] border-b border-[rgba(15,33,43,.06)] whitespace-nowrap text-left font-normal">
+                  <th scope="row" class="p-[12px_16px] border-b border-[rgba(18,48,63,.12)] whitespace-nowrap text-left font-normal">
                     <a :href="a.url" target="_blank" rel="noopener" class="text-water font-medium">{{ a.number }} ↗</a>
                   </th>
-                  <td class="p-[10px_14px] border-b border-[rgba(15,33,43,.06)]">{{ a.title }}</td>
-                  <td class="p-[10px_14px] border-b border-[rgba(15,33,43,.06)]">{{ a.awardee }}</td>
-                  <td class="p-[10px_14px] border-b border-[rgba(15,33,43,.06)]">{{ a.dates }}</td>
-                  <td class="p-[10px_14px] border-b border-[rgba(15,33,43,.06)] text-right tabular-nums">{{ nf(a.products) }}</td>
+                  <td class="p-[12px_16px] border-b border-[rgba(18,48,63,.12)]">{{ a.title }}</td>
+                  <td class="p-[12px_16px] border-b border-[rgba(18,48,63,.12)]">{{ a.awardee }}</td>
+                  <td class="p-[12px_16px] border-b border-[rgba(18,48,63,.12)]">{{ a.dates }}</td>
+                  <td class="p-[12px_16px] border-b border-[rgba(18,48,63,.12)] text-right tabular-nums">{{ nf(a.products) }}</td>
                 </tr>
               </tbody>
             </table>
