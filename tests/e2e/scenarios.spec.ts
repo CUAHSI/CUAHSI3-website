@@ -304,7 +304,7 @@ test('events: an event under way keeps Register, and the events list files it un
 })
 
 // A6 (the 404 page): an address with no page answers 404 and says the page was not found. Served the way Netlify serves
-// it, from 404.html. (The page is Nuxt's default, not one of ours: tests/e2e/known-failures.txt.)
+// it, from 404.html. The page is error.vue (13 December 2026); before that it was Nuxt's default.
 test('an address with no page answers 404 and says so', async ({ page, baseURL }) => {
   const base = baseURL!
   await page.route(url => isOffSite(url.href, base), route => route.abort())
