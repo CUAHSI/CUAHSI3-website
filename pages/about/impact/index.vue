@@ -46,7 +46,7 @@ function fmtDate(d: string) { return new Date(d).toLocaleDateString('en-US', { m
       <template #lead>Selected outcomes from CUAHSI programs — spanning research advances, infrastructure development, training impact, and community engagement.</template>
     </OwTitle>
 
-    <StatsBand tiles />
+    <StatsBand />
 
     <!-- Filter bar -->
     <div class="mx-auto site-container max-w-site pt-[48px]">

@@ -33,6 +33,11 @@ const { data: latestSeminar } = await useAsyncData('home-seminar', () =>
 
 function fmtEventDay(d: string) { return eventDay(d).toLocaleDateString('en-US', { day: '2-digit', timeZone: 'UTC' }) }
 function fmtEventMon(d: string) { return eventDay(d).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase() }
+// "Bretton Woods, NH · in-person"; a virtual event with no city is just "Virtual" (the old card printed the mode twice)
+function fmtEventPlace(l?: { city?: string, mode?: string }) {
+  if (l?.city) return [l.city, l.mode].filter(Boolean).join(' · ')
+  return l?.mode === 'virtual' ? 'Virtual' : (l?.mode ?? '')
+}
 function fmtDate(d: string) { return new Date(d).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) }
 function fmtFullDate(d?: string) {
   const t = d ? new Date(d) : null
@@ -52,244 +57,176 @@ const homeTools = [
   { name: 'Hydrologic Information System', image: { src: '/site-images/tool-his-hydroclient.jpg', alt: 'The HydroClient map after a search around Logan, Utah: clusters of monitoring sites across the valley and mountains.' }, kicker: 'TIME-SERIES DATA', tagline: 'Discover and access national time-series water data — map-based search plus standardized WaterOneFlow/WaterML services.', tags: ['WaterML', 'Time series', 'Map'], cta: 'Explore HIS', href: 'https://data.cuahsi.org/' },
 ]
 
-// the member count, from the registry (content/members/institutions.json)
-const { names: memberNames } = await useMembers()
 const featured = computed(() => highlights.value?.find(h => h.image) ?? highlights.value?.[0])
 const sideHighlights = computed(() => (highlights.value ?? []).filter(h => h !== featured.value).slice(0, 3))
 </script>
 
 <template>
-  <div>
-    <!-- ── Hero ── -->
-    <PageHero container-class="mx-auto max-w-site p-[76px_40px_72px] grid grid-cols-[1fr] min-[900px]:grid-cols-[1.04fr_.96fr] gap-[60px] items-center">
-        <div>
-          <span class="font-mono font-bold tracking-[.14em] uppercase text-clay text-[12px]">The Shared Capacity of Water Science</span>
-          <h1 class="font-['Schibsted_Grotesk'] font-bold text-[clamp(40px,5vw,62px)] leading-[1.03] tracking-[-.022em] text-navy m-[18px_0_0] [text-wrap:balance]">
-            Advancing the science of water, together.
-          </h1>
-          <p class="font-['Hanken_Grotesk'] font-normal text-[19px] leading-[1.55] text-[#3a4d57] max-w-[520px] m-[22px_0_0]">
-            CUAHSI connects researchers, students, and institutions with the data, computing, and training that make water science open, reproducible, and shared.
-          </p>
-          <div class="flex gap-[14px] mt-8 flex-wrap">
-            <NuxtLink to="/data-platforms" class="arrow-row inline-flex items-center gap-[9px] bg-navy text-white font-semibold rounded-btn font-['Hanken_Grotesk'] text-[16px] leading-[normal] p-[15px_26px]">
-              Explore data &amp; tools <span class="arr">→</span>
-            </NuxtLink>
-            <NuxtLink to="/community" class="inline-flex items-center bg-transparent font-semibold rounded-btn font-['Hanken_Grotesk'] text-[16px] leading-[normal] text-navy p-[15px_26px] border-[1.5px] border-[rgba(15,46,68,.22)]">
-              Join the community
-            </NuxtLink>
-          </div>
-          <div class="flex gap-[28px] mt-[38px] flex-wrap">
-            <div>
-              <div class="font-['Schibsted_Grotesk'] font-bold text-[22px] leading-[normal] text-navy">{{ memberNames.length }}</div>
-              <div class="font-mono text-[12px] tracking-[.03em] text-muted">MEMBER INSTITUTIONS</div>
-            </div>
-            <div class="w-px bg-[rgba(15,33,43,.12)]"></div>
-            <div>
-              <div class="font-['Schibsted_Grotesk'] font-bold text-[22px] leading-[normal] text-navy">National</div>
-              <div class="font-mono text-[12px] tracking-[.03em] text-muted">WATER-DATA NETWORK</div>
-            </div>
-            <div class="w-px bg-[rgba(15,33,43,.12)]"></div>
-            <div>
-              <div class="font-['Schibsted_Grotesk'] font-bold text-[22px] leading-[normal] text-navy">Open</div>
-              <div class="font-mono text-[12px] tracking-[.03em] text-muted">SOURCE &amp; ACCESS</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hero image + live data card -->
-        <div class="relative">
-          <div class="relative rounded-[16px] overflow-hidden min-h-[480px] bg-[linear-gradient(155deg,#10324c,#236193_70%)] [box-shadow:0_30px_60px_-30px_rgba(15,46,68,.5)]">
-            <img src="/site-images/home-hero-field-course.jpg" width="1600" height="1200"
-              alt="A field course group at the edge of a mountain stream prepares a dye tracer measurement, mixing the tracer in two barrels while others look on."
-              class="absolute inset-0 w-full h-full object-cover">
-          </div>
-          <!-- Live gauge card: a real USGS reading, see components/GageCard.vue -->
-          <GageCard />
-        </div>
-    </PageHero>
-
-    <!-- ── Stats band ── -->
-    <StatsBand />
-
-    <!-- ── Job board: a slim band, so the way to the jobs is on the front page ── -->
-    <JobsStrip />
-
-    <!-- ── Find your path ── -->
-    <section class="mx-auto max-w-site p-[84px_40px_20px]">
-      <div class="flex justify-between items-end gap-6 mb-9 flex-wrap">
-        <div>
-          <span class="font-mono font-bold tracking-[.14em] uppercase text-clay text-[12px]">Find your path</span>
-          <h2 class="font-['Schibsted_Grotesk'] font-bold text-[clamp(28px,3.2vw,40px)] leading-[1.08] text-navy tracking-[-.018em] m-[14px_0_0] max-w-[620px]">
-            Wherever you are in water science, start here.
-          </h2>
+  <div class="font-dm text-deep">
+    <!-- Title, lead and the field-course photo with the live gage card (Open Water, step 8) -->
+    <section class="mx-auto site-container max-w-site pt-[28px] min-[900px]:pt-[44px] grid grid-cols-[1fr] gap-[28px] items-center min-[900px]:grid-cols-[minmax(0,1.04fr)_minmax(0,.96fr)] min-[900px]:gap-[48px]">
+      <div>
+        <h1 class="m-0 font-medium text-[clamp(40px,5.4vw,66px)] leading-[1.02] tracking-[-.035em] [text-wrap:balance]">Advancing the science of water, together.</h1>
+        <p class="m-[20px_0_0] text-[18px] min-[900px]:text-[19px] leading-[1.55] text-steel max-w-[520px]">
+          CUAHSI connects researchers, students, and institutions with the data, computing, and training that make water science open, reproducible, and shared.
+        </p>
+        <div class="flex gap-[12px] mt-[28px] flex-wrap">
+          <NuxtLink to="/data-platforms" class="inline-block bg-deep text-white rounded-full px-[24px] py-[14px] text-[16px] font-medium hover:bg-water">Explore data &amp; tools <span aria-hidden="true">→</span></NuxtLink>
+          <NuxtLink to="/community" class="inline-block bg-white rounded-full px-[24px] py-[14px] text-[16px] font-medium hover:bg-pool">Join the community</NuxtLink>
         </div>
       </div>
-      <div class="grid grid-cols-[1fr] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(4,1fr)] gap-[18px]">
-        <NuxtLink v-for="p in pathways" :key="p.to" :to="p.to"
-          class="card-lift arrow-row bg-white flex flex-col rounded-card text-left border border-[rgba(15,33,43,.1)] p-[24px_22px_22px] min-h-[218px] no-underline">
-          <span class="font-mono font-bold tracking-[.06em] uppercase text-clay text-[11px]">{{ p.tag }}</span>
-          <span class="font-['Schibsted_Grotesk'] font-bold text-[22px] leading-[normal] text-navy m-[14px_0_8px] block">{{ p.title }}</span>
-          <span class="font-['Hanken_Grotesk'] font-normal text-[14.5px] leading-[1.5] text-muted flex-1 block">{{ p.desc }}</span>
-          <span class="arrow-row inline-flex items-center gap-[7px] mt-4 font-['Hanken_Grotesk'] font-semibold text-[14px] leading-[normal] text-water">Go there <span class="arr">→</span></span>
+      <div class="relative mb-[28px] min-[900px]:mb-0">
+        <div class="relative rounded-[28px] overflow-hidden h-[340px] min-[900px]:h-[480px] bg-pool">
+          <img src="/site-images/home-hero-field-course.jpg" width="1600" height="1200"
+            alt="A field course group at the edge of a mountain stream prepares a dye tracer measurement, mixing the tracer in two barrels while others look on."
+            class="absolute inset-0 w-full h-full object-cover">
+        </div>
+        <!-- Live gauge card: a real USGS reading, see components/GageCard.vue -->
+        <GageCard />
+      </div>
+    </section>
+
+    <div class="mt-[48px]"><StatsBand /></div>
+
+    <!-- Job board: one line, so the way to the jobs is on the front page -->
+    <JobsStrip />
+
+    <!-- Find your path -->
+    <section class="mx-auto site-container max-w-site mt-[64px]">
+      <h2 class="m-[0_0_22px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Wherever you are in water science, start here.</h2>
+      <div class="grid grid-cols-[1fr] gap-[16px] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(4,1fr)]">
+        <NuxtLink v-for="p in pathways" :key="p.to" :to="p.to" class="group bg-pool rounded-[22px] p-[22px_24px] flex flex-col min-h-[200px]">
+          <span class="block text-[14px] leading-[1.4] text-[#33505F]">{{ p.tag }}</span>
+          <span class="block mt-auto pt-[24px] font-medium text-[24px] leading-[1.15] tracking-[-.015em] group-hover:underline">{{ p.title }}</span>
+          <span class="block mt-[6px] text-[15px] leading-[1.45] text-[#33505F]">{{ p.desc }}</span>
         </NuxtLink>
       </div>
     </section>
 
-    <!-- ── Tools preview ── -->
-    <section class="mx-auto max-w-site p-[72px_40px]">
-      <div class="flex justify-between items-end gap-6 mb-[34px] flex-wrap">
-        <div>
-          <span class="font-mono font-bold tracking-[.14em] uppercase text-clay text-[12px]">Data &amp; computing</span>
-          <h2 class="font-['Schibsted_Grotesk'] font-bold text-[clamp(28px,3.2vw,40px)] leading-[1.08] text-navy tracking-[-.018em] m-[14px_0_0]">Tools built for water science.</h2>
-        </div>
-        <NuxtLink to="/data-platforms" class="arrow-row inline-flex items-center gap-2 font-['Hanken_Grotesk'] font-semibold text-[15px] leading-[normal] text-water">See all platforms <span class="arr">→</span></NuxtLink>
+    <!-- Tools preview -->
+    <section class="mx-auto site-container max-w-site mt-[64px]">
+      <div class="flex justify-between items-end gap-6 mb-[22px] flex-wrap">
+        <h2 class="m-0 font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Tools built for water science.</h2>
+        <NuxtLink to="/data-platforms" class="bg-white rounded-full px-[18px] py-[10px] text-[15px] font-medium hover:bg-pool">See all platforms <span aria-hidden="true">→</span></NuxtLink>
       </div>
-      <div class="grid grid-cols-[1fr] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)] gap-[18px]">
-        <div v-for="t in homeTools" :key="t.name" class="card-lift bg-white flex flex-col rounded-card overflow-hidden border border-[rgba(15,33,43,.1)]">
-          <div class="relative h-[158px] bg-[repeating-linear-gradient(135deg,#e7eef3_0_14px,#dfe8ee_14px_28px)] border-b border-b-[rgba(15,33,43,.08)]">
-            <!-- A screenshot of the service, top left (logo and heading) kept in view; the placeholder label until one exists -->
+      <div class="grid grid-cols-[1fr] gap-[16px] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)]">
+        <div v-for="t in homeTools" :key="t.name" class="bg-white flex flex-col rounded-[22px] overflow-hidden">
+          <div class="relative h-[170px] bg-pool">
+            <!-- A screenshot of the service, top left (logo and heading) kept in view -->
             <img v-if="t.image" :src="t.image.src" :alt="t.image.alt" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-left-top">
-            <span v-else class="absolute font-mono tracking-[.06em] left-[14px] bottom-[12px] text-[10px] text-[#43657c] bg-[rgba(255,255,255,.85)] p-[5px_9px] rounded-[5px]">SCREENSHOT — {{ t.name.toUpperCase() }}</span>
           </div>
-          <div class="flex flex-col flex-1 p-[22px]">
-            <h3 class="font-['Schibsted_Grotesk'] font-bold text-[20px] leading-[normal] text-navy m-[0]">{{ t.name }}</h3>
-            <p class="font-['Hanken_Grotesk'] font-normal text-[14.5px] leading-[1.5] text-muted m-[9px_0_16px] flex-1">{{ t.tagline }}</p>
-            <div class="flex gap-[6px] flex-wrap mb-[18px]">
-              <span v-for="tag in t.tags" :key="tag" class="font-mono text-[11px] text-[#1A5F9A] bg-[rgba(31,111,178,.09)] p-[4px_9px] rounded-[5px]">{{ tag }}</span>
-            </div>
-            <a :href="t.href" target="_blank" class="arrow-row inline-flex items-center gap-[7px] font-['Hanken_Grotesk'] font-semibold text-[14.5px] leading-[normal] text-navy">{{ t.cta }} <span class="arr">→</span></a>
+          <div class="flex flex-col flex-1 p-[22px_24px]">
+            <h3 class="m-0 font-medium text-[21px] leading-[1.2]">{{ t.name }}</h3>
+            <p class="m-[8px_0_10px] flex-1 text-[15px] leading-[1.5] text-steel">{{ t.tagline }}</p>
+            <p class="m-[0_0_16px] text-[14px] text-steel">{{ t.tags.join(' · ') }}</p>
+            <a :href="t.href" target="_blank" rel="noopener" class="self-start text-[15px] font-medium text-water hover:underline">{{ t.cta }} <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── Highlights ── -->
-    <section class="bg-sand border-t border-t-[rgba(15,33,43,.08)] border-b border-b-[rgba(15,33,43,.08)]">
-      <div class="mx-auto max-w-site p-[78px_40px]">
-        <div class="flex justify-between items-end gap-6 mb-[34px] flex-wrap">
-          <div>
-            <span class="font-mono font-bold tracking-[.14em] uppercase text-clay text-[12px]">From the community</span>
-            <h2 class="font-['Schibsted_Grotesk'] font-bold text-[clamp(28px,3.2vw,40px)] leading-[1.08] text-navy tracking-[-.018em] m-[14px_0_0]">Highlights &amp; impact.</h2>
+    <!-- Highlights -->
+    <section class="mx-auto site-container max-w-site mt-[64px]">
+      <div class="flex justify-between items-end gap-6 mb-[22px] flex-wrap">
+        <h2 class="m-0 font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Highlights &amp; impact.</h2>
+        <NuxtLink to="/about/impact" class="bg-white rounded-full px-[18px] py-[10px] text-[15px] font-medium hover:bg-pool">All highlights <span aria-hidden="true">→</span></NuxtLink>
+      </div>
+      <div class="grid grid-cols-[1fr] gap-[16px] min-[900px]:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]" v-if="highlights?.length">
+        <!-- Featured -->
+        <NuxtLink v-if="featured" :to="`/about/impact/${featured.slug}`" class="group bg-white rounded-[28px] overflow-hidden flex flex-col">
+          <div class="relative h-[300px] bg-pool" :class="featured.image ? (featured.image.fit === 'contain' ? 'overflow-hidden !bg-white' : 'overflow-hidden') : ''">
+            <StoryImage v-if="featured.image" :image="featured.image" eager decorative />
+            <span class="absolute left-[14px] top-[14px] bg-white rounded-full px-[10px] py-[4px] text-[13px] font-semibold inline-flex items-center gap-[6px]">
+              <span class="w-[8px] h-[8px] rounded-full" :style="`background:${useCategoryColor(featured.category).color}`"></span>{{ useCategoryColor(featured.category).label }}
+            </span>
           </div>
-          <NuxtLink to="/about/impact" class="arrow-row inline-flex items-center gap-2 font-['Hanken_Grotesk'] font-semibold text-[15px] leading-[normal] text-water">All highlights <span class="arr">→</span></NuxtLink>
-        </div>
-        <div class="grid grid-cols-[1fr] min-[900px]:grid-cols-[1.5fr_1fr] gap-[22px]" v-if="highlights?.length">
-          <!-- Featured -->
-          <NuxtLink v-if="featured" :to="`/about/impact/${featured.slug}`"
-            class="card-lift bg-white rounded-[16px] overflow-hidden flex flex-col text-left border border-[rgba(15,33,43,.1)] no-underline">
-            <div class="relative h-[300px] bg-[linear-gradient(150deg,#10324c,#2A86C9)]" :class="featured.image ? 'overflow-hidden' : ''">
-              <StoryImage v-if="featured.image" :image="featured.image" eager decorative />
-              <span class="absolute font-mono font-bold tracking-[.08em] text-white rounded-[6px]" :style="`left:18px;top:16px;font-size:10.5px;background:${useCategoryColor(featured.category).color};padding:6px 11px;`">
-                {{ useCategoryColor(featured.category).label.toUpperCase() }}
+          <div class="p-[22px_26px_26px]">
+            <p class="m-0 text-[14px] text-steel">{{ fmtDate(featured.date) }}</p>
+            <h3 class="m-[8px_0_10px] font-medium text-[26px] leading-[1.15] tracking-[-.015em] group-hover:text-water">{{ featured.title }}</h3>
+            <p class="m-[0_0_16px] text-[16px] leading-[1.55] text-steel">{{ featured.excerpt }}</p>
+            <span class="text-[15px] font-medium text-water">Read highlight <span aria-hidden="true">→</span></span>
+          </div>
+        </NuxtLink>
+
+        <!-- Side stack -->
+        <div class="flex flex-col gap-[16px]">
+          <NuxtLink v-for="h in sideHighlights" :key="h.slug" :to="`/about/impact/${h.slug}`" class="group bg-white rounded-[22px] flex-1 flex flex-col p-[20px_22px] min-h-0">
+            <span class="flex items-center gap-[10px] flex-wrap">
+              <span class="bg-ground rounded-full px-[10px] py-[3px] text-[13px] font-semibold inline-flex items-center gap-[6px]">
+                <span class="w-[8px] h-[8px] rounded-full" :style="`background:${useCategoryColor(h.category).color}`"></span>{{ useCategoryColor(h.category).label }}
               </span>
-              <span v-if="!featured.image" class="absolute font-mono text-[10px] rounded-[5px] left-[18px] bottom-[14px] text-[rgba(255,255,255,.85)] bg-[rgba(0,0,0,.25)] p-[5px_9px]">PHOTO — {{ featured.title.toUpperCase() }}</span>
-            </div>
-            <div class="p-[24px]">
-              <div class="font-mono text-[11px] tracking-[.06em] text-muted mb-2">{{ fmtDate(featured.date) }}</div>
-              <h3 class="font-['Schibsted_Grotesk'] font-bold text-[24px] leading-[1.2] text-navy m-[0_0_10px] tracking-[-.01em]">{{ featured.title }}</h3>
-              <p class="font-['Hanken_Grotesk'] font-normal text-[15px] leading-[1.55] text-muted m-[0_0_18px]">{{ featured.excerpt }}</p>
-              <span class="arrow-row inline-flex items-center gap-2 font-['Hanken_Grotesk'] font-semibold text-[14.5px] leading-[normal] text-water">Read highlight <span class="arr">→</span></span>
-            </div>
+              <span class="text-[14px] text-steel">{{ fmtDate(h.date) }}</span>
+            </span>
+            <h3 class="m-[10px_0_8px] flex-1 font-medium text-[18px] leading-[1.3] group-hover:text-water">{{ h.title }}</h3>
+            <span class="text-[15px] font-medium text-water">Read <span aria-hidden="true">→</span></span>
           </NuxtLink>
-
-          <!-- Side stack -->
-          <div class="flex flex-col gap-[14px]">
-            <NuxtLink v-for="h in sideHighlights" :key="h.slug" :to="`/about/impact/${h.slug}`"
-              class="card-lift bg-white rounded-card flex-1 flex flex-col border border-[rgba(15,33,43,.1)] p-[18px_20px] no-underline min-h-0">
-              <div class="flex items-center gap-2 mb-2">
-                <span class="font-mono font-bold tracking-[.08em] text-white rounded-[4px]" :style="`font-size:10px;background:${useCategoryColor(h.category).color};padding:3px 8px;`">
-                  {{ useCategoryColor(h.category).label.toUpperCase() }}
-                </span>
-                <span class="font-mono text-[10px] text-muted">{{ fmtDate(h.date) }}</span>
-              </div>
-              <h3 class="font-['Schibsted_Grotesk'] font-bold text-[17px] leading-[1.3] text-navy m-[0_0_6px] flex-1">{{ h.title }}</h3>
-              <span class="arrow-row inline-flex items-center gap-1 mt-2 font-['Hanken_Grotesk'] font-semibold text-[13px] leading-[normal] text-water">Read <span class="arr">→</span></span>
-            </NuxtLink>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- ── Get involved: Events + Cyberseminar ── -->
-    <section class="mx-auto max-w-site p-[78px_40px]">
-      <div class="grid grid-cols-[1fr] min-[900px]:grid-cols-[1fr_1fr] gap-[48px]">
+    <!-- Get involved: Events + Cyberseminar -->
+    <section class="mx-auto site-container max-w-site mt-[64px]">
+      <div class="grid grid-cols-[1fr] gap-[48px] min-[900px]:grid-cols-[1fr_1fr]">
 
         <!-- Events -->
         <div>
-          <span class="font-mono font-bold tracking-[.14em] uppercase text-clay text-[12px]">Get involved</span>
-          <h2 class="font-['Schibsted_Grotesk'] font-bold text-[clamp(22px,2.4vw,32px)] leading-[1.1] text-navy tracking-[-.016em] m-[14px_0_24px]">Upcoming events.</h2>
-          <div class="flex flex-col gap-[1px] bg-[rgba(15,33,43,.08)] rounded-[10px] overflow-hidden">
-            <div v-for="e in upcomingEvents" :key="e.slug" class="bg-paper flex gap-4 items-start p-[16px_18px]">
-              <div class="text-center flex-none rounded-[6px] bg-navy text-white w-[44px] p-[7px_4px]">
-                <div class="font-mono font-bold text-[10px] text-water-soft tracking-[.06em]">{{ fmtEventMon(e.start) }}</div>
-                <div class="font-['Schibsted_Grotesk'] font-bold text-[22px] leading-[1]">{{ fmtEventDay(e.start) }}</div>
+          <h2 class="m-[0_0_22px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Upcoming events.</h2>
+          <div class="bg-white rounded-[22px] overflow-hidden">
+            <div v-for="e in upcomingEvents" :key="e.slug" class="flex gap-[16px] items-start p-[16px_20px] border-b border-b-[rgba(18,48,63,.12)] last:border-b-0">
+              <div class="text-center flex-none rounded-[12px] bg-pool w-[52px] p-[7px_4px]">
+                <div class="text-[12px] font-semibold tracking-[.04em] text-[#33505F]">{{ fmtEventMon(e.start) }}</div>
+                <div class="font-medium text-[22px] leading-[1]">{{ fmtEventDay(e.start) }}</div>
               </div>
               <div class="flex-1 min-w-0">
-                <NuxtLink :to="`/community/events/${e.slug}`" class="font-['Hanken_Grotesk'] font-semibold text-[14.5px] leading-[normal] text-navy no-underline transition-colors">{{ e.title }}</NuxtLink>
-                <div class="flex items-center gap-2 mt-1 flex-wrap">
-                  <span class="font-mono text-[11px] text-muted">{{ e.location?.city || (e.location?.mode === 'virtual' ? 'Virtual' : '') }}</span>
-                  <span class="font-mono text-[10px] rounded-[4px] bg-[rgba(31,111,178,.09)] text-[#1A5F9A] p-[2px_7px]">{{ e.location?.mode }}</span>
-                </div>
+                <NuxtLink :to="`/community/events/${e.slug}`" class="text-[16px] font-medium leading-[1.35] hover:text-water">{{ e.title }}</NuxtLink>
+                <p class="m-[4px_0_0] text-[14px] text-steel">{{ fmtEventPlace(e.location) }}</p>
               </div>
             </div>
           </div>
-          <NuxtLink to="/community/events" class="arrow-row inline-flex items-center gap-2 mt-5 font-['Hanken_Grotesk'] font-semibold text-[14.5px] leading-[normal] text-water">All events <span class="arr">→</span></NuxtLink>
+          <NuxtLink to="/community/events" class="inline-block mt-[16px] bg-white rounded-full px-[18px] py-[10px] text-[15px] font-medium hover:bg-pool">All events <span aria-hidden="true">→</span></NuxtLink>
         </div>
 
         <!-- Latest cyberseminar -->
         <div v-if="latestSeminar">
-          <span class="font-mono font-bold tracking-[.14em] uppercase text-clay text-[12px]">Latest recording</span>
-          <h2 class="font-['Schibsted_Grotesk'] font-bold text-[clamp(22px,2.4vw,32px)] leading-[1.1] text-navy tracking-[-.016em] m-[14px_0_24px]">Cyberseminar archive.</h2>
-          <NuxtLink to="/learn-train/cyberseminars" class="card-lift block bg-white rounded-card overflow-hidden border border-[rgba(15,33,43,.1)] no-underline">
-            <div class="relative flex items-center justify-center bg-[linear-gradient(155deg,#10324c,#1F6FB2)]" :class="latestSeminar.youtube_id ? 'aspect-video' : 'h-[180px]'">
+          <h2 class="m-[0_0_22px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Cyberseminar archive.</h2>
+          <NuxtLink to="/learn-train/cyberseminars" class="group block bg-white rounded-[22px] overflow-hidden">
+            <div class="relative flex items-center justify-center bg-[linear-gradient(155deg,#12303F,#1F6FB2)]" :class="latestSeminar.youtube_id ? 'aspect-video' : 'h-[180px]'">
               <!-- The video's YouTube thumbnail (components/YouTubeThumb.vue), whole at 16:9 so a title slide is not cut. The card is
-                   half the 1240px site less padding and gap from 900px, else the width less 80px. The title follows in the card, so alt is empty. -->
+                   half the 1240px site less padding and gap from 900px, else the width less the page's side padding (40px a side, 20px
+                   to 640px). The title follows in the card, so alt is empty. -->
               <template v-if="latestSeminar.youtube_id">
                 <YouTubeThumb :id="latestSeminar.youtube_id" alt="" wide class="absolute inset-0"
-                  sizes="(min-width: 1240px) 556px, (min-width: 900px) calc((100vw - 128px) / 2), calc(100vw - 80px)" />
+                  sizes="(min-width: 1240px) 556px, (min-width: 900px) calc((100vw - 128px) / 2), (min-width: 641px) calc(100vw - 80px), calc(100vw - 40px)" />
                 <div class="absolute inset-0 bg-[rgba(0,0,0,.25)]"></div>
               </template>
-              <div class="relative rounded-full bg-white flex items-center justify-center w-[52px] h-[52px] opacity-[.9]">
-                <svg width="20" height="20" viewBox="0 0 20 20"><polygon points="7,4 17,10 7,16" fill="#0F2E44"/></svg>
+              <div class="relative rounded-full bg-white flex items-center justify-center w-[56px] h-[56px] transition-transform group-hover:scale-110">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><polygon points="7,4 17,10 7,16" fill="#12303F"/></svg>
               </div>
-              <span v-if="latestSeminar.has_transcript" class="absolute font-mono font-bold text-[10px] tracking-[.06em] rounded-[4px] right-[14px] top-[14px] bg-[#1B7F46] text-white p-[4px_8px]">TRANSCRIPT ✓</span>
-              <span class="absolute font-mono text-[10px] rounded-[5px] left-[14px] bottom-[12px] text-[rgba(255,255,255,.85)] bg-[rgba(0,0,0,.55)] p-[5px_9px]">{{ latestSeminar.series }}</span>
+              <span v-if="latestSeminar.has_transcript" class="absolute right-[14px] top-[14px] bg-white rounded-full px-[10px] py-[3px] text-[13px] font-semibold">Transcript ✓</span>
+              <span class="absolute left-[14px] bottom-[12px] text-[13px] font-semibold text-white bg-[rgba(0,0,0,.45)] px-[10px] py-[3px] rounded-full">{{ latestSeminar.series }}</span>
             </div>
-            <div class="p-[18px_20px]">
-              <div class="font-mono text-[10px] tracking-[.06em] text-muted mb-2">{{ fmtFullDate(latestSeminar.date) }}</div>
-              <h3 class="font-['Schibsted_Grotesk'] font-bold text-[17px] leading-[1.3] text-navy m-[0_0_8px]">{{ latestSeminar.title }}</h3>
-              <p class="line-clamp-2 font-['Hanken_Grotesk'] font-normal text-[13.5px] leading-[1.5] text-muted m-[0_0_14px]">{{ latestSeminar.description }}</p>
-              <span class="arrow-row inline-flex items-center gap-2 font-['Hanken_Grotesk'] font-semibold text-[13.5px] leading-[normal] text-water">Browse archive <span class="arr">→</span></span>
+            <div class="p-[20px_22px_22px]">
+              <p class="m-0 text-[14px] text-steel">{{ fmtFullDate(latestSeminar.date) }}</p>
+              <h3 class="m-[8px_0_8px] font-medium text-[19px] leading-[1.3] group-hover:text-water">{{ latestSeminar.title }}</h3>
+              <p class="m-[0_0_14px] line-clamp-2 text-[15px] leading-[1.5] text-steel">{{ latestSeminar.description }}</p>
+              <span class="text-[15px] font-medium text-water">Browse archive <span aria-hidden="true">→</span></span>
             </div>
           </NuxtLink>
         </div>
       </div>
     </section>
 
-    <!-- ── Newsletter CTA ── -->
-    <section class="bg-navy">
-      <div class="mx-auto max-w-site p-[64px_40px] grid grid-cols-[1fr] min-[900px]:grid-cols-[1fr_1fr] gap-[48px] items-center">
+    <!-- Newsletter: a pale panel (Open Water has no dark bands) -->
+    <section class="mx-auto site-container max-w-site mt-[64px]">
+      <div class="bg-pool rounded-[28px] p-[28px] min-[900px]:p-[44px] grid grid-cols-[1fr] gap-[22px] items-center min-[900px]:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <span class="font-mono font-bold tracking-[.14em] uppercase text-[12px] text-[#e0a384]">Stay connected</span>
-          <h2 class="font-['Schibsted_Grotesk'] font-bold text-[clamp(26px,2.8vw,38px)] leading-[1.1] text-white tracking-[-.016em] m-[14px_0_10px]">Water science news, monthly.</h2>
-          <p class="font-['Hanken_Grotesk'] font-normal text-[15px] leading-[1.55] text-[#7fa4bf] max-w-[440px]">Programs, funding opportunities, community spotlights, and research updates — no spam, unsubscribe anytime.</p>
+          <h2 class="m-0 font-medium text-[clamp(26px,2.8vw,36px)] leading-[1.1] tracking-[-.02em]">Water science news, monthly.</h2>
+          <p class="m-[10px_0_0] text-[16px] leading-[1.55] text-[#33505F] max-w-[440px]">Programs, funding opportunities, community spotlights, and research updates — no spam, unsubscribe anytime.</p>
         </div>
-        <div class="flex gap-3">
-          <a href="https://cuahsi.us3.list-manage.com/subscribe?u=aad7e9257f329c1a46ebbd412&id=e9b95979ca" target="_blank" rel="noopener"
-            class="flex-none rounded-btn font-semibold text-white no-underline font-['Hanken_Grotesk'] text-[15px] leading-[normal] bg-clay p-[14px_24px] whitespace-nowrap">Subscribe ↗</a>
-        </div>
+        <a href="https://cuahsi.us3.list-manage.com/subscribe?u=aad7e9257f329c1a46ebbd412&id=e9b95979ca" target="_blank" rel="noopener"
+          class="justify-self-start inline-block bg-deep text-white rounded-full px-[24px] py-[14px] text-[16px] font-medium hover:bg-water whitespace-nowrap">Subscribe <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
   </div>
 </template>
-
-<style>
-@media (max-width: 640px) {
-  .gauge-card { left: 12px !important; right: 12px; bottom: -20px !important; width: auto !important; }
-}
-.card-lift { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-.card-lift:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(15,46,68,.35); }
-.arrow-row:hover .arr { transform: translateX(5px); }
-.arr { transition: transform .18s ease; display: inline-block; }
-</style>

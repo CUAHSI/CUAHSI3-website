@@ -111,25 +111,26 @@ const srNote = computed(() => {
 </script>
 
 <template>
-  <div class="absolute bg-white rounded-[12px] gauge-card left-[-22px] bottom-[-24px] [box-shadow:0_20px_40px_-18px_rgba(15,46,68,.4)] border border-[rgba(15,33,43,.08)] w-[236px] card-lift">
-  <a :href="monitoringUrl(gage.id)" target="_blank" rel="noopener" :inert="editing || undefined" class="block no-underline rounded-[12px] p-[16px_18px]">
+  <!-- On the home page photo: across the foot on a phone, over the lower left corner from 641px (the page's old .gauge-card rule) -->
+  <div class="absolute bg-white rounded-[18px] font-dm text-deep left-[12px] right-[12px] bottom-[-20px] min-[641px]:left-[-22px] min-[641px]:right-auto min-[641px]:bottom-[-24px] min-[641px]:w-[248px] [box-shadow:0_20px_40px_-18px_rgba(18,48,63,.35)]">
+  <a :href="monitoringUrl(gage.id)" target="_blank" rel="noopener" :inert="editing || undefined" class="block no-underline rounded-[18px] p-[16px_18px]">
     <div class="flex items-center gap-[7px] mb-[10px] pr-[24px]"><!-- room for the pencil in the corner -->
       <span class="w-[8px] h-[8px] rounded-[50%] inline-block" :class="isLive ? 'animate-livePulse bg-[#1f9d55]' : 'bg-[#9aa8b1]'"></span>
-      <span class="font-mono font-bold tracking-[.1em] text-muted text-[10.5px]">{{ label }} · USGS {{ gage.id }}</span>
+      <span class="text-[12px] font-semibold tracking-[.02em] text-steel">{{ label }} · USGS {{ gage.id }}</span>
     </div>
-    <span v-if="status === 'ok' && flood" class="inline-block rounded-[99px] font-mono font-bold tracking-[.06em] uppercase text-[10px] leading-[normal] p-[3px_9px] mb-[8px]" :class="FLOOD_STYLE[flood.category]">{{ FLOOD_LABEL[flood.category] }} · NWS</span>
-    <div v-if="status === 'ok' && reading" class="font-['Schibsted_Grotesk'] font-bold text-[26px] text-navy leading-[1]">{{ valueText }} <span class="font-mono text-[13px] text-muted">{{ flood ? 'ft · river stage' : unitLabel(reading.unit) }}</span></div>
-    <div v-else-if="status === 'loading'" class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[26px] text-muted">Loading the latest reading…</div>
-    <div v-else class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[1.3] text-muted">Reading unavailable right now</div>
-    <div class="font-['Hanken_Grotesk'] font-normal text-[12px] leading-[normal] text-muted m-[3px_0_12px]">{{ gage.name }}<template v-if="gage.state">, {{ gage.state }}</template>{{ context }}</div>
+    <span v-if="status === 'ok' && flood" class="inline-block rounded-full font-semibold uppercase text-[11px] tracking-[.03em] leading-[normal] p-[3px_9px] mb-[8px]" :class="FLOOD_STYLE[flood.category]">{{ FLOOD_LABEL[flood.category] }} · NWS</span>
+    <div v-if="status === 'ok' && reading" class="font-medium text-[28px] tracking-[-.02em] leading-[1]">{{ valueText }} <span class="text-[13px] font-normal tracking-normal text-steel">{{ flood ? 'ft · river stage' : unitLabel(reading.unit) }}</span></div>
+    <div v-else-if="status === 'loading'" class="text-[14px] leading-[26px] text-steel">Loading the latest reading…</div>
+    <div v-else class="text-[14px] leading-[1.3] text-steel">Reading unavailable right now</div>
+    <div class="text-[13px] leading-[1.35] text-steel m-[4px_0_12px]">{{ gage.name }}<template v-if="gage.state">, {{ gage.state }}</template>{{ context }}</div>
     <template v-if="status === 'ok' && reading">
       <div class="flex items-end gap-[2px] h-[34px]" aria-hidden="true">
         <span v-for="(h, i) in reading.bars" :key="i" class="flex-1 rounded-sm" :style="`height:${h}%;background:${i < 8 ? '#cfe0ee' : i < 16 ? '#9cc4e2' : '#2A86C9'};`"></span>
       </div>
-      <div class="flex justify-between font-mono text-[9px] leading-[normal] text-muted m-[3px_0_0]" aria-hidden="true"><span>48 H AGO</span><span>{{ isLive ? 'NOW' : 'LATEST' }}</span></div>
+      <div class="flex justify-between text-[11px] leading-[normal] text-steel m-[3px_0_0]" aria-hidden="true"><span>48 h ago</span><span>{{ isLive ? 'now' : 'latest' }}</span></div>
     </template>
-    <div v-else class="h-[34px] rounded-sm bg-[rgba(15,33,43,.05)]" aria-hidden="true"></div>
-    <div class="font-mono text-[10px] leading-[normal] text-muted m-[8px_0_0]">
+    <div v-else class="h-[34px] rounded-sm bg-ground" aria-hidden="true"></div>
+    <div class="text-[12px] leading-[1.4] text-steel m-[8px_0_0]">
       <template v-if="status === 'ok'">Updated {{ when }}<template v-if="reading?.provisional"> · provisional</template> · USGS ↗<template v-if="flood"><br>Flood category: NWS, {{ floodWhen }}</template></template>
       <template v-else>View this gage on USGS ↗</template>
       <span class="sr-only">{{ srNote }}</span>
@@ -137,17 +138,17 @@ const srNote = computed(() => {
   </a>
     <!-- outside the link (a button inside a link is not valid): set or clear the visitor's own gage -->
     <div class="absolute right-[6px] top-[6px] flex" :inert="editing || undefined">
-      <button ref="pencil" type="button" class="w-[24px] h-[24px] font-mono text-[14px] leading-[normal] text-muted opacity-70 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1F6FB2] rounded-[4px]" title="Set my preferred gage" aria-label="Set my preferred gage" @click="openEditor">✎</button>
+      <button ref="pencil" type="button" class="w-[26px] h-[26px] text-[15px] leading-[normal] text-steel opacity-70 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1F6FB2] rounded-full" title="Set my preferred gage" aria-label="Set my preferred gage" @click="openEditor">✎</button>
     </div>
-    <form v-if="editing" class="absolute inset-x-0 top-0 min-h-full z-10 bg-white rounded-[12px] p-[14px_16px] flex flex-col gap-[7px] [box-shadow:0_20px_40px_-18px_rgba(15,46,68,.4)] border border-[rgba(15,33,43,.08)]" aria-label="Set my preferred gage" @submit.prevent="save" @keydown.esc="closeEditor">
-      <label for="gage-code" class="font-mono font-bold tracking-[.1em] text-muted text-[10.5px]">MY USGS GAGE NUMBER</label>
-      <input id="gage-code" ref="codeInput" v-model="code" type="text" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="e.g. 05407000" class="border border-[rgba(15,33,43,.2)] rounded-[6px] p-[5px_8px] font-mono text-[13px] text-ink w-full">
-      <p v-if="error" role="alert" class="font-['Hanken_Grotesk'] text-[11.5px] leading-[1.3] text-[#9a3412] m-0">{{ error }}</p>
-      <p v-else class="font-['Hanken_Grotesk'] text-[11.5px] leading-[1.3] text-muted m-0">{{ saved ? `You have a gage saved${preferred ? ', ' + gage.id : ''}. Enter another number to change it, or clear it to go back to the automatic gage.` : 'Shown here on your future visits. Saved in this browser only.' }}</p>
-      <div class="flex items-center gap-[12px] font-mono text-[11px] leading-[normal] mt-auto">
+    <form v-if="editing" class="absolute inset-x-0 top-0 min-h-full z-10 bg-white rounded-[18px] p-[14px_16px] flex flex-col gap-[7px] [box-shadow:0_20px_40px_-18px_rgba(18,48,63,.35)]" aria-label="Set my preferred gage" @submit.prevent="save" @keydown.esc="closeEditor">
+      <label for="gage-code" class="text-[12px] font-semibold tracking-[.02em] text-steel">My USGS gage number</label>
+      <input id="gage-code" ref="codeInput" v-model="code" type="text" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="e.g. 05407000" class="border border-steel rounded-[10px] p-[6px_10px] text-[14px] text-deep w-full [font-variant-numeric:tabular-nums]">
+      <p v-if="error" role="alert" class="text-[12.5px] leading-[1.35] text-[#9a3412] m-0">{{ error }}</p>
+      <p v-else class="text-[12.5px] leading-[1.35] text-steel m-0">{{ saved ? `You have a gage saved${preferred ? ', ' + gage.id : ''}. Enter another number to change it, or clear it to go back to the automatic gage.` : 'Shown here on your future visits. Saved in this browser only.' }}</p>
+      <div class="flex items-center gap-[12px] text-[13px] leading-[normal] mt-auto">
         <button type="submit" :disabled="busy" class="font-bold text-water underline">{{ busy ? 'Checking…' : 'Save' }}</button>
-        <button type="button" class="text-muted underline" @click="closeEditor">Cancel</button>
-        <button v-if="saved" type="button" class="text-muted underline ml-auto" @click="clear">Clear</button>
+        <button type="button" class="text-steel underline" @click="closeEditor">Cancel</button>
+        <button v-if="saved" type="button" class="text-steel underline ml-auto" @click="clear">Clear</button>
       </div>
     </form>
   </div>

@@ -19,7 +19,7 @@ const extras = [
       <template #lead>From first-year graduate students to senior faculty, CUAHSI offers field schools, online courses, summer institutes, fellowships, and free recordings — open to all.</template>
     </OwTitle>
 
-    <StatsBand tiles />
+    <StatsBand />
 
     <p class="mx-auto site-container max-w-site m-[14px_auto_0] text-[14px] leading-[1.5] text-steel">
       Programs are described on this page. When a session has a date, it also appears on

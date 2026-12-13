@@ -127,7 +127,7 @@ pages/
 components/
 ├── AppHeader.vue      Sticky nav — logo, the section pill with its opening panels, search, the phone menu
 ├── AppFooter.vue       Light footer: 4 columns from 900px, 2 from 640px, 1 below
-└── StatsBand.vue       Reusable navy stats strip, used on several page heroes
+└── StatsBand.vue       Four white figure tiles (members, HydroShare users, cyberseminars, subscribers)
 ```
 
 `AppHeader.vue` and `AppFooter.vue` are used on every page — layout/nav changes go here, not per-page.
