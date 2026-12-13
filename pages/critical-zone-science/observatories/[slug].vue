@@ -22,27 +22,22 @@ useHead({
 </script>
 
 <template>
-  <div>
-    <PageHero v-if="known" container-class="mx-auto max-w-site p-[40px_40px_44px]"
-      title-class="font-['Schibsted_Grotesk'] font-bold text-[clamp(30px,3.6vw,44px)] leading-[1.06] tracking-[-.022em] text-navy m-[16px_0_16px] max-w-[720px]"
-      lead-class="font-['Hanken_Grotesk'] font-normal text-[17px] leading-[1.6] text-[#3a4d57] max-w-[680px]">
-      <template #before>
-        <p class="font-mono text-[12px] leading-[normal] text-muted m-[0_0_28px]">
-          <NuxtLink to="/critical-zone-science" class="text-water">Critical Zone Science</NuxtLink> / {{ name }}
-        </p>
-      </template>
-      <template #kicker>Critical Zone Observatory</template>
+  <div class="font-dm text-deep">
+    <OwTitle v-if="known" :crumbs="[{ label: 'Home', to: '/' }, { label: 'Data & Computing', to: '/data-platforms' }, { label: 'Critical Zone Science', to: '/critical-zone-science' }, { label: name }]">
       <template #title>{{ name }}</template>
       <template #lead>{{ narrative?.summary ?? 'Datasets, papers and reports listed for this observatory, each linking to where it lives today.' }}</template>
-      <p class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[normal] text-muted m-[22px_0_0]">
-        Also: <a :href="`https://czo-archive.criticalzone.org/${slug}/`" target="_blank" rel="noopener" class="text-water font-medium">this observatory's pages on the CZO archive ↗</a> (the archive is being retired, August 2027 at the latest)
-        &nbsp;·&nbsp; <NuxtLink to="/critical-zone-science/datasets" class="text-water font-medium">All datasets</NuxtLink>
-        &nbsp;·&nbsp; <NuxtLink to="/critical-zone-science/papers" class="text-water font-medium">All papers</NuxtLink>
-      </p>
-    </PageHero>
+      <p class="m-[0_0_16px] inline-block bg-pool rounded-full px-[12px] py-[4px] text-[13px] font-semibold">Critical Zone Observatory</p>
+      <div class="flex gap-[8px] flex-wrap items-center">
+        <span class="text-[15px] text-steel mr-[4px]">Also:</span>
+        <span class="inline-flex flex-wrap items-center gap-x-[8px]"><a :href="`https://czo-archive.criticalzone.org/${slug}/`" target="_blank" rel="noopener" class="bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">this observatory's pages on the CZO archive ↗</a>
+        <span class="text-[15px] text-steel">(the archive is being retired, August 2027 at the latest)</span></span>
+        <NuxtLink to="/critical-zone-science/datasets" class="bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">All datasets</NuxtLink>
+        <NuxtLink to="/critical-zone-science/papers" class="bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">All papers</NuxtLink>
+      </div>
+    </OwTitle>
 
-    <div v-if="known" class="mx-auto site-container max-w-site py-[48px]">
-      <article v-if="narrative" class="program-prose max-w-[720px] mb-[48px]">
+    <div v-if="known" class="mx-auto site-container max-w-site">
+      <article v-if="narrative" class="ow-prose max-w-[900px] mb-[48px] bg-white rounded-[28px] p-[24px] min-[900px]:p-[40px_48px]">
         <ContentRenderer :value="narrative" />
       </article>
       <CzProductList :site="slug" :label="`${name} products`" />
@@ -50,8 +45,8 @@ useHead({
     </div>
 
     <div v-else class="mx-auto site-container max-w-site py-[80px]">
-      <h1 class="font-['Schibsted_Grotesk'] font-bold text-[32px] leading-[1.1] text-navy m-[0_0_12px]">This page was not found.</h1>
-      <p class="font-['Hanken_Grotesk'] text-[16px] leading-[1.6] text-[#3a4d57]">
+      <h1 class="font-medium text-[40px] leading-[1.05] tracking-[-.03em] m-[0_0_12px]">This page was not found.</h1>
+      <p class="text-[17px] leading-[1.55] text-steel">
         <NuxtLink to="/critical-zone-science" class="text-water font-medium">Critical Zone Science</NuxtLink> lists the observatories.
       </p>
     </div>

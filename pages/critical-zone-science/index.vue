@@ -81,61 +81,53 @@ const places = [
 </script>
 
 <template>
-  <div>
-    <PageHero container-class="mx-auto max-w-site p-[40px_40px_52px]"
-      title-class="font-['Schibsted_Grotesk'] font-bold text-[clamp(32px,4vw,48px)] leading-[1.06] tracking-[-.022em] text-navy m-[16px_0_16px] max-w-[640px]"
-      lead-class="font-['Hanken_Grotesk'] font-normal text-[17px] leading-[1.6] text-[#3a4d57] max-w-[600px]">
-      <template #before>
-        <p class="font-mono text-[12px] leading-[normal] text-muted m-[0_0_28px]">
-          <NuxtLink to="/data-platforms" class="text-water">Data &amp; Computing</NuxtLink> / Critical Zone Science
-        </p>
-      </template>
-      <template #kicker>Critical Zone Science</template>
+  <div class="font-dm text-deep">
+    <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Data & Computing', to: '/data-platforms' }, { label: 'Critical Zone Science' }]">
       <template #title>Two decades of critical zone research, and where to find it.</template>
       <template #lead>A guide to the NSF Critical Zone Observatories (2007 to 2020) and the Critical Zone Collaborative Network (2020 on): what they were, and where the data and papers live today.</template>
       <img src="/newsletter-images/2026-august/cznet-logo.png" alt="Critical Zone Collaborative Network (CZNet) logo" width="420" height="160"
-        class="block mt-[28px] w-[210px] max-w-full h-auto bg-white border border-[rgba(15,33,43,.1)] rounded-[6px] p-[10px_14px]">
-    </PageHero>
+        class="block w-[210px] max-w-full h-auto bg-white rounded-[14px] p-[10px_14px]">
+    </OwTitle>
 
     <!-- Numbers -->
-    <section class="bg-navy text-white" aria-label="The Critical Zone program in numbers">
-      <div class="mx-auto site-container max-w-site py-[36px] grid grid-cols-[1fr] gap-[20px] sm:grid-cols-[repeat(3,1fr)]">
-        <div v-for="s in band" :key="s.l" class="px-[6px]">
-          <div class="font-['Schibsted_Grotesk'] font-bold text-[clamp(34px,3.6vw,46px)] leading-[1] text-water-soft">{{ s.n }}</div>
-          <div class="font-mono text-[13px] tracking-[.04em] mt-2 text-[#bcd4e6]">{{ s.l }}</div>
+    <section class="mx-auto site-container max-w-site" aria-label="The Critical Zone program in numbers">
+      <div class="grid grid-cols-[1fr] gap-[12px] sm:grid-cols-[repeat(3,minmax(0,1fr))] min-[900px]:gap-[16px]">
+        <div v-for="s in band" :key="s.l" class="bg-white rounded-[22px] p-[22px] min-[900px]:p-[28px]">
+          <p class="m-0 font-medium text-[clamp(34px,4vw,52px)] leading-[1] tracking-[-.035em] [font-variant-numeric:tabular-nums]">{{ s.n }}</p>
+          <p class="m-[10px_0_0] text-[15px] min-[900px]:text-[17px] text-steel">{{ s.l }}</p>
         </div>
       </div>
-      <p v-if="asOf" class="mx-auto site-container max-w-site pb-[28px] font-mono text-[12px] leading-[normal] text-[#9fbdd2]">
+      <p v-if="asOf" class="m-[12px_0_0] text-[14px] text-steel">
         The list ({{ nf(stats!.datasets) }} datasets, {{ nf(stats!.papers) }} papers) is added to in batches; last addition {{ asOf }}.
       </p>
     </section>
 
     <!-- What the critical zone is, and the two programs (ticket T9; each sentence's source is in agent/reports/261127_cz-narrative-proposal.md) -->
     <div class="mx-auto site-container max-w-site pt-[48px]">
-      <h2 class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_8px]">What the critical zone is</h2>
-      <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] max-w-[640px] m-[0_0_28px]">
+      <h2 class="font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em] m-[0_0_10px]">What the critical zone is</h2>
+      <p class="text-[17px] leading-[1.55] text-steel max-w-[40em] m-[0_0_28px]">
         The critical zone is Earth's outer skin: the permeable layer from the tops of the trees to the bottom of the groundwater, where rock,
         soil, water, air and living things interact and shape the land surface. It supports all life on land, and its processes run on time
         scales from seconds to geologic time.
       </p>
       <div class="grid grid-cols-[1fr] gap-[18px] sm:grid-cols-[repeat(2,1fr)]">
-        <div v-for="p in programs" :key="p.title" class="border border-[rgba(15,33,43,.1)] rounded-[10px] p-[20px_22px] bg-white">
-          <p class="font-mono font-bold tracking-[.12em] uppercase text-water text-[11px] m-[0_0_8px]">{{ p.kicker }}</p>
-          <h3 class="font-['Schibsted_Grotesk'] font-bold text-[18px] leading-[1.2] text-navy m-[0_0_8px]">{{ p.title }}</h3>
-          <p class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[1.55] text-muted m-0">{{ p.text }}</p>
+        <div v-for="p in programs" :key="p.title" class="bg-white rounded-[22px] p-[22px_24px]">
+          <p class="inline-block bg-pool rounded-full px-[12px] py-[4px] text-[13px] font-semibold lowercase first-letter:uppercase m-[0_0_10px]">{{ p.kicker }}</p>
+          <h3 class="font-medium text-[21px] leading-[1.2] m-[0_0_8px]">{{ p.title }}</h3>
+          <p class="text-[16px] leading-[1.55] text-steel m-0">{{ p.text }}</p>
         </div>
       </div>
     </div>
 
     <!-- The people (ticket T20): the co-authorship network of content/critical-zone/people.json, laid out by scripts/cz_network.mjs -->
     <div class="mx-auto site-container max-w-site pt-[48px]">
-      <h2 class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_8px]">The people</h2>
-      <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] max-w-[640px] m-[0_0_8px]">
+      <h2 class="font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em] m-[0_0_10px]">The people</h2>
+      <p class="text-[17px] leading-[1.55] text-steel max-w-[40em] m-[0_0_8px]">
         Each dot is a researcher: a PI or co-PI of a Critical Zone award, or one of the co-authors who worked most often with them. A line
         joins two people who are authors of the same paper, dataset or software on the list. Groups that co-authored with each other tend to
         sit near each other; the distances are not to scale, and the few people with no co-author on the list are not shown.
       </p>
-      <p class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[1.55] text-muted max-w-[640px] m-[0_0_20px]">
+      <p class="text-[15px] leading-[1.5] text-steel max-w-[44em] m-[0_0_20px]">
         Double-click (on a phone, double-tap) a group to zoom in, and again to zoom out. With the keyboard, select the diagram and press Enter; the arrow keys move
         between groups and Escape returns to the whole network.
       </p>
@@ -144,17 +136,17 @@ const places = [
 
     <!-- The full lists -->
     <div class="mx-auto site-container max-w-site pt-[48px]">
-      <h2 class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_8px]">The full list</h2>
-      <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] max-w-[640px] m-[0_0_28px]">
+      <h2 class="font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em] m-[0_0_10px]">The full list</h2>
+      <p class="text-[17px] leading-[1.55] text-steel max-w-[40em] m-[0_0_28px]">
         Every known dataset and paper in one table you can search, filter by observatory and sort, each linking to where it lives.
       </p>
       <div class="grid grid-cols-[1fr] gap-[18px] sm:grid-cols-[repeat(2,1fr)]">
         <NuxtLink v-for="l in lists" :key="l.to" :to="l.to"
-          class="arrow-row border-[1.5px] border-[rgba(31,111,178,.45)] rounded-[10px] p-[20px_22px] no-underline block bg-white">
-          <p class="font-mono font-bold tracking-[.12em] uppercase text-water text-[11px] m-[0_0_8px]">{{ l.kicker }}</p>
-          <p class="font-['Schibsted_Grotesk'] font-bold text-[30px] leading-[1.1] tracking-[-.016em] text-navy m-[0_0_8px]">{{ l.title }}</p>
-          <p class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[1.55] text-muted m-[0_0_12px]">{{ l.text }}</p>
-          <p class="font-['Hanken_Grotesk'] font-medium text-[15px] leading-[normal] text-water m-0">{{ l.go }} <span class="arr">→</span></p>
+          class="group block bg-white rounded-[22px] p-[22px_24px] hover:bg-ground">
+          <p class="inline-block bg-pool rounded-full px-[12px] py-[4px] text-[13px] font-semibold lowercase first-letter:uppercase m-[0_0_10px]">{{ l.kicker }}</p>
+          <p class="font-medium text-[34px] leading-[1.05] tracking-[-.025em] m-[0_0_8px]">{{ l.title }}</p>
+          <p class="text-[16px] leading-[1.55] text-steel m-[0_0_12px]">{{ l.text }}</p>
+          <p class="text-[15px] font-medium text-water m-0">{{ l.go }} →</p>
         </NuxtLink>
       </div>
     </div>
@@ -164,50 +156,50 @@ const places = [
 
     <!-- The observatories -->
     <div class="mx-auto site-container max-w-site pt-[48px]">
-      <h2 class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_8px]">The observatories</h2>
-      <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] max-w-[640px] m-[0_0_20px]">
+      <h2 class="font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em] m-[0_0_10px]">The observatories</h2>
+      <p class="text-[17px] leading-[1.55] text-steel max-w-[40em] m-[0_0_20px]">
         The datasets, papers and reports listed for each of the ten Critical Zone Observatories.
       </p>
       <ul class="list-none p-0 m-0 flex flex-wrap gap-[10px]">
         <li v-for="o in observatories" :key="o.slug">
           <NuxtLink :to="`/critical-zone-science/observatories/${o.slug}`"
-            class="inline-block font-['Hanken_Grotesk'] text-[14px] leading-[normal] text-navy bg-[rgba(31,111,178,.09)] rounded-[999px] p-[8px_16px] no-underline">{{ o.name }}</NuxtLink>
+            class="inline-block bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">{{ o.name }}</NuxtLink>
         </li>
       </ul>
     </div>
 
     <!-- The network -->
     <div class="mx-auto site-container max-w-site pt-[48px]">
-      <h2 class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_8px]">The network</h2>
-      <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] max-w-[640px] m-[0_0_20px]">
+      <h2 class="font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em] m-[0_0_10px]">The network</h2>
+      <p class="text-[17px] leading-[1.55] text-steel max-w-[40em] m-[0_0_20px]">
         The datasets, papers and software listed for the Critical Zone Collaborative Network's Hub and nine thematic clusters.
       </p>
-      <NuxtLink to="/critical-zone-science/network" class="inline-block font-['Hanken_Grotesk'] text-[14px] leading-[normal] text-navy bg-[rgba(31,111,178,.09)] rounded-[999px] p-[8px_16px] no-underline">The Critical Zone Collaborative Network →</NuxtLink>
+      <NuxtLink to="/critical-zone-science/network" class="inline-block bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">The Critical Zone Collaborative Network →</NuxtLink>
     </div>
 
     <!-- Where the work lives now -->
     <div class="mx-auto site-container max-w-site py-[64px]">
-      <h2 class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_8px]">Where the work lives today</h2>
-      <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] max-w-[640px] m-[0_0_28px]">
+      <h2 class="font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em] m-[0_0_10px]">Where the work lives today</h2>
+      <p class="text-[17px] leading-[1.55] text-steel max-w-[40em] m-[0_0_28px]">
         The original sites remain the place to look for now. All three are being retired, the last by August 2027 at the latest.
       </p>
       <div class="grid grid-cols-[1fr] gap-[18px] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)]">
         <a v-for="p in places" :key="p.href" :href="p.href" target="_blank" rel="noopener"
-          class="arrow-row border border-[rgba(15,33,43,.1)] rounded-[10px] p-[20px_22px] no-underline block bg-white">
-          <p class="font-mono font-bold tracking-[.12em] uppercase text-water text-[11px] m-[0_0_10px]">{{ p.kicker }}</p>
-          <p class="font-['Schibsted_Grotesk'] font-bold text-[18px] leading-[1.2] text-navy m-[0_0_8px]">{{ p.title }} <span class="arr text-water">→</span></p>
-          <p class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[1.55] text-muted m-0">{{ p.text }}</p>
+          class="group block bg-white rounded-[22px] p-[22px_24px] hover:bg-ground">
+          <p class="inline-block bg-pool rounded-full px-[12px] py-[4px] text-[13px] font-semibold m-[0_0_10px]">{{ p.kicker }}</p>
+          <p class="font-medium text-[21px] leading-[1.2] m-[0_0_8px]">{{ p.title }} <span class="text-water">→</span></p>
+          <p class="text-[16px] leading-[1.55] text-steel m-0">{{ p.text }}</p>
         </a>
       </div>
-      <NuxtLink to="/critical-zone-science/about" class="inline-block mt-[28px] font-['Hanken_Grotesk'] text-[14px] leading-[normal] text-navy bg-[rgba(31,111,178,.09)] rounded-[999px] p-[8px_16px] no-underline">About this section and CUAHSI's role →</NuxtLink>
+      <NuxtLink to="/critical-zone-science/about" class="inline-block mt-[28px] bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">About this section and CUAHSI's role →</NuxtLink>
     </div>
 
     <!-- Missing something -->
     <div class="mx-auto site-container max-w-site pb-[80px]">
-      <div class="rounded-[16px] bg-sand p-[40px] flex items-center justify-between gap-[32px] flex-wrap">
+      <div class="rounded-[28px] bg-white p-[28px] min-[900px]:p-[40px_48px] flex items-center justify-between gap-[32px] flex-wrap">
         <div>
-          <h2 class="font-['Schibsted_Grotesk'] font-bold text-[24px] leading-[normal] text-navy m-[0_0_10px]">Know of something missing?</h2>
-          <p class="font-['Hanken_Grotesk'] font-normal text-[15px] leading-[1.55] text-muted max-w-[520px] m-0">Email the title, a DOI or link, and the award or observatory to <a href="mailto:help@cuahsi.org" class="text-water font-medium">help@cuahsi.org</a>, and it will be considered for the list.</p>
+          <h2 class="font-medium text-[28px] leading-[1.1] tracking-[-.02em] m-[0_0_10px]">Know of something missing?</h2>
+          <p class="text-[17px] leading-[1.55] text-steel max-w-[36em] m-0">Email the title, a DOI or link, and the award or observatory to <a href="mailto:help@cuahsi.org" class="text-water font-medium">help@cuahsi.org</a>, and it will be considered for the list.</p>
         </div>
       </div>
     </div>

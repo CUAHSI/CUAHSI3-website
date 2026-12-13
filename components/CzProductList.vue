@@ -189,60 +189,60 @@ watch([q, siteFilter, sortKey, sortDir], () => {
 
 <template>
   <div>
-    <p v-if="asOf" class="font-mono text-[12px] leading-[normal] text-muted m-[0_0_20px]">
+    <p v-if="asOf" class="text-[14px] text-steel m-[0_0_20px]">
       <span aria-live="polite">{{ filtered ? `${nf(shown.length)} of ${nf(all.length)} shown` : `${nf(all.length)} listed` }}.</span>
       The list is added to in batches; last addition {{ asOf }}.
     </p>
 
-    <p v-if="!all.length" class="font-['Hanken_Grotesk'] text-[15px] leading-[1.6] text-[#3a4d57]">Nothing is listed here yet.</p>
+    <p v-if="!all.length" class="text-[16px] leading-[1.55] text-steel">Nothing is listed here yet.</p>
 
     <!-- Controls: only once the page is running in the browser, because they do nothing without it -->
     <div v-if="all.length && mounted && !compact" class="flex flex-wrap items-end gap-[16px] mb-[20px]">
       <div class="flex flex-col gap-[4px] grow min-w-[220px] max-w-[420px]">
-        <label :for="pid('search')" class="font-mono text-[11px] tracking-[.08em] uppercase text-muted">Search</label>
+        <label :for="pid('search')" class="text-[14px] font-semibold text-steel">Search</label>
         <input :id="pid('search')" v-model="q" type="search" placeholder="Title, journal, observatory, award or highlight"
-          class="font-['Hanken_Grotesk'] text-[15px] leading-[normal] text-ink bg-white border border-[rgba(15,33,43,.25)] rounded-[8px] p-[9px_12px]">
+          class="text-[15px] text-deep bg-white border border-steel rounded-full px-[16px] py-[10px]">
       </div>
       <div v-if="!site" class="flex flex-col gap-[4px] min-w-[220px]">
-        <label :for="pid('site')" class="font-mono text-[11px] tracking-[.08em] uppercase text-muted">Observatory or cluster</label>
+        <label :for="pid('site')" class="text-[14px] font-semibold text-steel">Observatory or cluster</label>
         <select :id="pid('site')" v-model="siteFilter"
-          class="font-['Hanken_Grotesk'] text-[15px] leading-[normal] text-ink bg-white border border-[rgba(15,33,43,.25)] rounded-[8px] p-[9px_12px]">
+          class="text-[15px] text-deep bg-white border border-steel rounded-full px-[16px] py-[10px]">
           <option value="">All ({{ nf(all.length) }})</option>
           <option v-for="o in siteOptions" :key="o.slug" :value="o.slug">{{ o.name }} ({{ nf(o.n) }})</option>
         </select>
       </div>
-      <button v-if="filtered" type="button" class="font-['Hanken_Grotesk'] text-[14px] leading-[normal] text-water font-medium bg-transparent border-0 p-[10px_4px] cursor-pointer" @click="clearFilters">Clear</button>
+      <button v-if="filtered" type="button" class="text-[15px] text-water font-medium bg-transparent border-0 p-[10px_4px] cursor-pointer" @click="clearFilters">Clear</button>
     </div>
 
     <div v-else-if="all.length && !compact" class="min-h-[66px] mb-[20px]" aria-hidden="true" />
 
-    <p v-if="all.length && !shown.length" class="font-['Hanken_Grotesk'] text-[15px] leading-[1.6] text-[#3a4d57]">
+    <p v-if="all.length && !shown.length" class="text-[16px] leading-[1.55] text-steel">
       Nothing matches. <button type="button" class="text-water font-medium bg-transparent border-0 p-0 cursor-pointer" @click="clearFilters">Clear the search and filter</button>.
     </p>
 
-    <div v-if="shown.length" class="overflow-x-auto">
-      <table :id="pid('table')" :aria-label="label" :class="{ 'table-fixed': compact }" class="w-full border-collapse text-left font-['Hanken_Grotesk'] text-[14.5px] leading-[1.45] text-[#3a4d57]">
+    <div v-if="shown.length" class="overflow-x-auto bg-white rounded-[22px] p-[6px_10px]">
+      <table :id="pid('table')" :aria-label="label" :class="{ 'table-fixed': compact }" class="w-full border-collapse text-left text-[15px] leading-[1.45] text-[#24414F]">
         <thead>
-          <tr class="font-mono text-[11.5px] tracking-[.05em] uppercase text-muted">
-            <th scope="col" :aria-sort="mounted && !compact ? ariaSort('title') : undefined" class="font-normal p-[8px_10px] border-b border-b-[rgba(15,33,43,.15)]">
+          <tr class="text-[14px] text-steel">
+            <th scope="col" :aria-sort="mounted && !compact ? ariaSort('title') : undefined" class="font-semibold p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)]">
               <button v-if="mounted && !compact" type="button" class="sortbtn" @click="sortBy('title')">Title <span aria-hidden="true">{{ arrow('title') }}</span></button>
               <template v-else>Title</template>
             </th>
-            <th v-if="showType" scope="col" :class="{ 'w-[88px]': compact }" class="font-normal p-[8px_10px] border-b border-b-[rgba(15,33,43,.15)] hidden sm:table-cell">Type</th>
-            <th scope="col" :class="{ 'w-[20%]': compact }" class="font-normal p-[8px_10px] border-b border-b-[rgba(15,33,43,.15)] hidden sm:table-cell">Where</th>
-            <th v-if="!site" scope="col" :aria-sort="mounted && !compact ? ariaSort('site') : undefined" class="font-normal p-[8px_10px] border-b border-b-[rgba(15,33,43,.15)] hidden sm:table-cell">
+            <th v-if="showType" scope="col" :class="{ 'w-[88px]': compact }" class="font-semibold p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)] hidden sm:table-cell">Type</th>
+            <th scope="col" :class="{ 'w-[20%]': compact }" class="font-semibold p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)] hidden sm:table-cell">Where</th>
+            <th v-if="!site" scope="col" :aria-sort="mounted && !compact ? ariaSort('site') : undefined" class="font-semibold p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)] hidden sm:table-cell">
               <button v-if="mounted && !compact" type="button" class="sortbtn" @click="sortBy('site')">Observatory or cluster <span aria-hidden="true">{{ arrow('site') }}</span></button>
               <template v-else>Observatory or cluster</template>
             </th>
-            <th scope="col" :aria-sort="mounted && !compact ? ariaSort('award') : undefined" :class="{ 'w-[24%]': compact }" class="font-normal p-[8px_10px] border-b border-b-[rgba(15,33,43,.15)] hidden min-[900px]:table-cell">
+            <th scope="col" :aria-sort="mounted && !compact ? ariaSort('award') : undefined" :class="{ 'w-[24%]': compact }" class="font-semibold p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)] hidden min-[900px]:table-cell">
               <button v-if="mounted && !compact" type="button" class="sortbtn" @click="sortBy('award')">Award <span aria-hidden="true">{{ arrow('award') }}</span></button>
               <template v-else>Award</template>
             </th>
-            <th v-if="showPeriod" scope="col" :aria-sort="mounted && !compact ? ariaSort('period') : undefined" class="font-normal p-[8px_10px] border-b border-b-[rgba(15,33,43,.15)] hidden sm:table-cell text-right">
+            <th v-if="showPeriod" scope="col" :aria-sort="mounted && !compact ? ariaSort('period') : undefined" class="font-semibold p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)] hidden sm:table-cell text-right">
               <button v-if="mounted && !compact" type="button" class="sortbtn" @click="sortBy('period')">Data period <span aria-hidden="true">{{ arrow('period') }}</span></button>
               <template v-else>Data period</template>
             </th>
-            <th scope="col" :aria-sort="mounted && !compact ? ariaSort('year') : undefined" :class="{ 'w-[96px]': compact }" class="font-normal p-[8px_10px] border-b border-b-[rgba(15,33,43,.15)] hidden sm:table-cell text-right">
+            <th scope="col" :aria-sort="mounted && !compact ? ariaSort('year') : undefined" :class="{ 'w-[96px]': compact }" class="font-semibold p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)] hidden sm:table-cell text-right">
               <button v-if="mounted && !compact" type="button" class="sortbtn" @click="sortBy('year')">Published <span aria-hidden="true">{{ arrow('year') }}</span></button>
               <template v-else>Published</template>
             </th>
@@ -250,23 +250,23 @@ watch([q, siteFilter, sortKey, sortDir], () => {
         </thead>
         <tbody>
           <tr v-for="r in shown" :key="r.i" class="align-top">
-            <td class="p-[8px_10px] border-b border-b-[rgba(15,33,43,.08)]">
+            <td class="p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)]">
               <a :href="link(r)" target="_blank" rel="noopener" class="text-water font-medium">{{ r.title }}</a>
-              <span v-if="r.highlight" class="inline-block align-middle ml-[8px] font-mono font-bold text-[10px] leading-[normal] tracking-[.1em] uppercase text-[#8F3F1F] bg-[rgba(192,96,60,.12)] rounded-[4px] p-[2px_6px]"><span class="sr-only">, </span>Highlight</span>
+              <span v-if="r.highlight" class="inline-block align-middle ml-[8px] font-semibold text-[12px] leading-[normal] text-deep bg-pool rounded-full px-[8px] py-[2px]"><span class="sr-only">, </span>Highlight</span>
               <!-- Phone width: the columns that follow are hidden and their values go here -->
-              <span class="block sm:hidden font-mono text-[11.5px] text-muted mt-[4px]">{{ [showType ? r.type : '', r.where, r.siteText, showPeriod && r.period ? `Data ${r.period}` : '', r.year ? `Published ${r.year}` : ''].filter(Boolean).join(' · ') }}</span>
+              <span class="block sm:hidden text-[13px] text-steel mt-[4px]">{{ [showType ? r.type : '', r.where, r.siteText, showPeriod && r.period ? `Data ${r.period}` : '', r.year ? `Published ${r.year}` : ''].filter(Boolean).join(' · ') }}</span>
             </td>
-            <td v-if="showType" class="p-[8px_10px] border-b border-b-[rgba(15,33,43,.08)] capitalize whitespace-nowrap hidden sm:table-cell">{{ r.type }}</td>
-            <td class="p-[8px_10px] border-b border-b-[rgba(15,33,43,.08)] hidden sm:table-cell">{{ r.where }}</td>
-            <td v-if="!site" class="p-[8px_10px] border-b border-b-[rgba(15,33,43,.08)] hidden sm:table-cell">{{ r.siteText }}</td>
-            <td class="p-[8px_10px] border-b border-b-[rgba(15,33,43,.08)] hidden min-[900px]:table-cell max-w-[280px]">
+            <td v-if="showType" class="p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)] capitalize whitespace-nowrap hidden sm:table-cell">{{ r.type }}</td>
+            <td class="p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)] hidden sm:table-cell">{{ r.where }}</td>
+            <td v-if="!site" class="p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)] hidden sm:table-cell">{{ r.siteText }}</td>
+            <td class="p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)] hidden min-[900px]:table-cell max-w-[280px]">
               <span v-for="a in r.awardList" :key="a.numbers[0]" class="block text-[12.5px] leading-[1.4] mb-[4px]">
                 <span v-if="a.title" :title="a.title" class="block line-clamp-3">{{ a.title }}</span>
-                <span class="block font-mono text-[11px] text-muted">{{ a.numbers.join(', ') }}</span>
+                <span class="block text-[12px] text-steel">{{ a.numbers.join(', ') }}</span>
               </span>
             </td>
-            <td v-if="showPeriod" class="p-[8px_10px] border-b border-b-[rgba(15,33,43,.08)] hidden sm:table-cell text-right whitespace-nowrap [font-variant-numeric:tabular-nums]">{{ r.period }}</td>
-            <td class="p-[8px_10px] border-b border-b-[rgba(15,33,43,.08)] hidden sm:table-cell text-right [font-variant-numeric:tabular-nums]">{{ r.year ?? '' }}</td>
+            <td v-if="showPeriod" class="p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)] hidden sm:table-cell text-right whitespace-nowrap [font-variant-numeric:tabular-nums]">{{ r.period }}</td>
+            <td class="p-[12px_12px] border-b border-b-[rgba(18,48,63,.12)] hidden sm:table-cell text-right [font-variant-numeric:tabular-nums]">{{ r.year ?? '' }}</td>
           </tr>
         </tbody>
       </table>
@@ -276,5 +276,5 @@ watch([q, siteFilter, sortKey, sortDir], () => {
 
 <style scoped>
 .sortbtn { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-.sortbtn:hover { color: #0F2E44; }
+.sortbtn:hover { color: #12303F; }
 </style>

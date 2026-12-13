@@ -25,38 +25,32 @@ const clusters = [
 </script>
 
 <template>
-  <div>
-    <PageHero container-class="mx-auto max-w-site p-[40px_40px_44px]"
-      title-class="font-['Schibsted_Grotesk'] font-bold text-[clamp(30px,3.6vw,44px)] leading-[1.06] tracking-[-.022em] text-navy m-[16px_0_16px] max-w-[720px]"
-      lead-class="font-['Hanken_Grotesk'] font-normal text-[17px] leading-[1.6] text-[#3a4d57] max-w-[680px]">
-      <template #before>
-        <p class="font-mono text-[12px] leading-[normal] text-muted m-[0_0_28px]">
-          <NuxtLink to="/critical-zone-science" class="text-water">Critical Zone Science</NuxtLink> / The network
-        </p>
-      </template>
-      <template #kicker>Critical Zone Science</template>
+  <div class="font-dm text-deep">
+    <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Data & Computing', to: '/data-platforms' }, { label: 'Critical Zone Science', to: '/critical-zone-science' }, { label: 'The network' }]">
       <template #title>The Critical Zone Collaborative Network</template>
       <template #lead>The Critical Zone Collaborative Network (CZNet) is the next phase of NSF's critical zone research. It has nine thematic clusters, research collaborations working in a wide range of geological, climatic and land-use settings, and a Coordinating Hub, housed at CUAHSI, that provides cyberinfrastructure, data management and community services to the clusters. Below are the datasets, papers and software listed for the Hub and each cluster, with links to where they live today.</template>
-      <p class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[normal] text-muted m-[22px_0_0]">
-        Also: <a href="https://criticalzone.org" target="_blank" rel="noopener" class="text-water font-medium">criticalzone.org ↗</a> (the network's site, being retired, August 2027 at the latest)
-        &nbsp;·&nbsp; <NuxtLink to="/critical-zone-science/datasets" class="text-water font-medium">All datasets</NuxtLink>
-        &nbsp;·&nbsp; <NuxtLink to="/critical-zone-science/papers" class="text-water font-medium">All papers</NuxtLink>
-      </p>
-    </PageHero>
+      <div class="flex gap-[8px] flex-wrap items-center">
+        <span class="text-[15px] text-steel mr-[4px]">Also:</span>
+        <span class="inline-flex flex-wrap items-center gap-x-[8px]"><a href="https://criticalzone.org" target="_blank" rel="noopener" class="bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">criticalzone.org ↗</a>
+        <span class="text-[15px] text-steel">(the network's site, being retired, August 2027 at the latest)</span></span>
+        <NuxtLink to="/critical-zone-science/datasets" class="bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">All datasets</NuxtLink>
+        <NuxtLink to="/critical-zone-science/papers" class="bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">All papers</NuxtLink>
+      </div>
+    </OwTitle>
 
-    <div class="mx-auto site-container max-w-site py-[48px]">
+    <div class="mx-auto site-container max-w-site">
       <nav aria-label="Jump to a cluster" class="mb-[40px]">
         <ul class="list-none p-0 m-0 flex flex-wrap gap-[8px]">
           <li v-for="c in clusters" :key="c.slug">
-            <a :href="`#${c.id}`" class="inline-block font-['Hanken_Grotesk'] text-[13px] leading-[normal] text-navy bg-[rgba(31,111,178,.09)] rounded-[999px] p-[5px_12px] no-underline">{{ c.name }}</a>
+            <a :href="`#${c.id}`" class="inline-block bg-white rounded-full px-[14px] py-[7px] text-[14px] font-medium hover:bg-pool">{{ c.name }}</a>
           </li>
         </ul>
       </nav>
 
       <section v-for="c in clusters" :id="c.id" :key="c.slug" class="mb-[64px] scroll-mt-[96px]">
-        <h2 class="font-['Schibsted_Grotesk'] font-bold text-[30px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_8px]">{{ c.name }}</h2>
-        <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] max-w-[640px] m-[0_0_8px]">{{ c.line }}</p>
-        <p class="font-['Hanken_Grotesk'] text-[14px] leading-[normal] text-muted m-[0_0_24px]">
+        <h2 class="font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em] m-[0_0_10px]">{{ c.name }}</h2>
+        <p class="text-[17px] leading-[1.55] text-steel max-w-[40em] m-[0_0_8px]">{{ c.line }}</p>
+        <p class="text-[15px] text-steel m-[0_0_20px]">
           <a :href="`https://criticalzone.org/${c.path}/`" target="_blank" rel="noopener" class="text-water font-medium">This cluster's pages on criticalzone.org ↗</a>
         </p>
         <CzProductList :site="c.slug" :id-prefix="c.slug" :label="c.name" compact />
