@@ -72,138 +72,144 @@ function fmtDate(d: string) {
 </script>
 
 <template>
-  <div>
-    <!-- Nav -->
+  <div class="font-dm text-deep">
     <!-- Not found state -->
-    <div v-if="notFound" class="max-w-[720px] m-[80px_auto] p-[0_24px] text-center">
-      <p class="text-[14px] text-muted mb-[12px]">404</p>
-      <h1 class="text-[22px] font-medium mb-[12px]">Page not found</h1>
-      <p class="text-[14px] text-[#6b7280] mb-[24px]">That newsletter issue doesn't exist.</p>
-      <NuxtLink to="/community/newsletter" class="text-[13px] text-[#0F7A57] no-underline">← Back to the newsletter archive</NuxtLink>
+    <div v-if="notFound" class="mx-auto text-center max-w-[720px] p-[80px_20px]">
+      <p class="m-[0_0_12px] text-[15px] text-steel">404</p>
+      <h1 class="m-[0_0_12px] text-[28px] font-medium">Page not found</h1>
+      <p class="m-[0_0_24px] text-[17px] text-steel">That newsletter issue doesn't exist.</p>
+      <NuxtLink to="/community/newsletter" class="text-[15px] font-medium text-water">← Back to the newsletter archive</NuxtLink>
     </div>
 
-    <div v-else-if="issue" class="max-w-[1024px] m-[0_auto] p-[0_24px]">
-      <div class="grid gap-[48px] p-[36px_0_48px] grid-cols-[1fr] min-[900px]:grid-cols-[minmax(0,1fr)_220px]">
+    <div v-else-if="issue" class="mx-auto site-container max-w-site">
+      <div class="grid gap-[24px] min-[900px]:gap-[32px] pt-[20px] min-[900px]:pt-[28px] grid-cols-[1fr] min-[900px]:grid-cols-[minmax(0,1fr)_300px]">
 
         <!-- Main content -->
-        <article>
-          <NuxtLink to="/community/newsletter" class="text-[12px] text-muted no-underline block mb-[16px]">← Newsletter archive</NuxtLink>
+        <article class="min-w-0">
+          <nav aria-label="Breadcrumb" class="text-[14px] text-steel">
+            <ol class="list-none m-0 p-0 flex flex-wrap items-center gap-x-[8px] gap-y-[2px]">
+              <li class="flex items-center gap-x-[8px]"><NuxtLink to="/" class="hover:text-water">Home</NuxtLink><span aria-hidden="true">›</span></li>
+              <li class="flex items-center gap-x-[8px]"><NuxtLink to="/community" class="hover:text-water">Community</NuxtLink><span aria-hidden="true">›</span></li>
+              <li class="flex items-center gap-x-[8px]"><NuxtLink to="/community/newsletter" class="hover:text-water">Newsletter</NuxtLink><span aria-hidden="true">›</span></li>
+              <li aria-current="page" class="max-w-[24em] truncate">{{ issue.title }}</li>
+            </ol>
+          </nav>
 
-          <p class="text-[11px] text-muted mb-[6px]">{{ fmtDate(issue.date) }}</p>
-          <h1 class="text-[26px] font-medium mb-[10px] leading-[1.25]">{{ issue.title }}</h1>
-          <p class="text-[14px] text-[#6b7280] leading-[1.6] mb-[14px]">{{ issue.summary }}</p>
+          <p class="m-[16px_0_0] text-[15px] text-steel">{{ fmtDate(issue.date) }}</p>
+          <h1 class="m-[8px_0_0] font-medium text-[clamp(34px,5vw,52px)] leading-[1.05] tracking-[-.03em]">{{ issue.title }}</h1>
+          <p class="m-[14px_0_0] text-[19px] leading-[1.5] text-steel">{{ issue.summary }}</p>
 
-          <div class="flex flex-wrap gap-[5px] mb-[28px] pb-[24px] border-b-[0.5px] border-b-[#f3f4f6]">
+          <div class="flex flex-wrap gap-[6px] mt-[16px]">
             <span v-for="t in issue.topics" :key="t"
-              class="text-[11px] p-[2px_8px] rounded-[99px] bg-[#f0fdf4] text-[#166534] border-[0.5px] border-[#bbf7d0]">
+              class="text-[13px] font-semibold px-[10px] py-[3px] rounded-full bg-white">
               {{ t.replace(/-/g,' ') }}
             </span>
           </div>
 
           <!-- Rendered markdown body -->
-          <div class="text-[14px] leading-[1.75] text-[#374151]">
+          <div class="mt-[24px] bg-white rounded-[22px] p-[24px] min-[900px]:p-[36px_40px]">
             <ContentRenderer :value="issueGrouped" class="newsletter-prose" />
           </div>
 
           <!-- Prev/next -->
-          <div class="flex justify-between mt-[48px] pt-[24px] border-t-[0.5px] border-t-[#f3f4f6]">
+          <div class="flex justify-between gap-[16px] mt-[24px]">
             <NuxtLink v-if="prevIssue" :to="`/community/newsletter/${prevIssue.slug}`"
-              class="text-[13px] text-[#6b7280] no-underline">
+              class="text-[15px] font-medium text-water">
               ← {{ prevIssue.title }}
             </NuxtLink>
             <span v-else></span>
             <NuxtLink v-if="nextIssue" :to="`/community/newsletter/${nextIssue.slug}`"
-              class="text-[13px] text-[#6b7280] no-underline">
+              class="text-[15px] font-medium text-water text-right">
               {{ nextIssue.title }} →
             </NuxtLink>
           </div>
         </article>
 
         <!-- Sidebar -->
-        <aside class="pt-[68px]">
+        <aside class="flex flex-col gap-[16px] min-[900px]:pt-[150px]">
 
           <!-- People mentioned -->
-          <div v-if="people?.length" class="mb-[24px]">
-            <p class="text-[11px] font-medium tracking-[.06em] uppercase text-muted mb-[10px]">People in this issue</p>
+          <div v-if="people?.length" class="bg-white rounded-[22px] p-[20px_22px]">
+            <p class="m-[0_0_10px] text-[14px] font-semibold text-steel">People in this issue</p>
             <template v-for="person in people" :key="person.slug">
             <NuxtLink v-if="person.has_profile"
               :key="`person-link-${person.slug}`"
               :to="`/about/team/${person.slug}`"
-              class="flex items-start gap-[10px] p-[8px_0] border-b-[0.5px] border-b-[#f3f4f6] no-underline text-inherit">
+              class="flex items-start gap-[10px] p-[8px_0] border-b border-b-[rgba(18,48,63,.12)] last:border-b-0">
               <div :style="`width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;background:${person._contentType==='board'?'#EEF2FF':person._contentType==='community'?'#FFF7ED':'#F0FDF4'};color:${person._contentType==='board'?'#4338CA':person._contentType==='community'?'#C2410C':'#166534'};`">
                 {{ person.name.split(' ').map((n:string) => n[0]).join('').slice(0,2) }}
               </div>
               <div class="flex-1">
-                <p class="text-[12px] font-medium mb-[1px]">{{ person.name }} <span class="text-[10px] text-[#0F7A57]">→</span></p>
-                <p class="text-[11px] text-muted">{{ person.role }}</p>
+                <p class="m-[0_0_1px] text-[15px] font-medium">{{ person.name }} <span class="text-water">→</span></p>
+                <p class="m-0 text-[13px] text-steel">{{ person.role }}</p>
               </div>
             </NuxtLink>
             <div v-else :key="`person-div-${person.slug}`"
-              class="flex items-start gap-[10px] p-[8px_0] border-b-[0.5px] border-b-[#f3f4f6]">
+              class="flex items-start gap-[10px] p-[8px_0] border-b border-b-[rgba(18,48,63,.12)] last:border-b-0">
               <div :style="`width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;background:${person._contentType==='board'?'#EEF2FF':person._contentType==='community'?'#FFF7ED':'#F0FDF4'};color:${person._contentType==='board'?'#4338CA':person._contentType==='community'?'#C2410C':'#166534'};`">
                 {{ person.name.split(' ').map((n:string) => n[0]).join('').slice(0,2) }}
               </div>
               <div>
-                <p class="text-[12px] font-medium mb-[1px]">{{ person.name }}</p>
-                <p class="text-[11px] text-muted">{{ person.role }}</p>
-                <p v-if="person.institution" class="text-[11px] text-muted">{{ person.institution }}</p>
+                <p class="m-[0_0_1px] text-[15px] font-medium">{{ person.name }}</p>
+                <p class="m-0 text-[13px] text-steel">{{ person.role }}</p>
+                <p v-if="person.institution" class="m-0 text-[13px] text-steel">{{ person.institution }}</p>
               </div>
             </div>
             </template>
           </div>
 
           <!-- Topics -->
-          <div class="mb-[24px]">
-            <p class="text-[11px] font-medium tracking-[.06em] uppercase text-muted mb-[10px]">Topics</p>
+          <div class="bg-white rounded-[22px] p-[20px_22px]">
+            <p class="m-[0_0_10px] text-[14px] font-semibold text-steel">Topics</p>
             <div class="flex flex-col gap-[4px]">
               <span v-for="t in issue.topics" :key="t"
-                class="text-[12px] text-[#6b7280]">
+                class="text-[15px]">
                 {{ t.replace(/-/g,' ') }}
               </span>
             </div>
           </div>
 
           <!-- Events mentioned -->
-          <div v-if="relatedEvents?.length" class="mb-[24px]">
-            <p class="text-[11px] font-medium tracking-[.06em] uppercase text-muted mb-[10px]">Events in this issue</p>
+          <div v-if="relatedEvents?.length" class="bg-white rounded-[22px] p-[20px_22px]">
+            <p class="m-[0_0_10px] text-[14px] font-semibold text-steel">Events in this issue</p>
             <NuxtLink v-for="event in relatedEvents" :key="event.slug"
               :to="`/community/events/${event.slug}`"
-              class="block p-[8px_0] border-b-[0.5px] border-b-[#f3f4f6] no-underline text-inherit">
+              class="group block p-[10px_0] border-b border-b-[rgba(18,48,63,.12)] last:border-b-0">
               <div class="flex items-start justify-between gap-[6px]">
-                <p class="text-[12px] font-medium leading-[1.35] flex-1">{{ event.title }}</p>
+                <p class="m-0 text-[15px] font-medium leading-[1.35] flex-1 group-hover:text-water">{{ event.title }}</p>
                 <span :style="`font-size:10px;padding:1px 6px;border-radius:99px;flex-shrink:0;background:${event.type==='deadline'?'#FEF9C3':event.type==='webinar'?'#E1F5EE':event.type==='workshop'?'#EDE9FE':'#EFF6FF'};color:${event.type==='deadline'?'#854D0E':event.type==='webinar'?'#0F6E56':event.type==='workshop'?'#5B21B6':'#1E40AF'};`">
                   {{ event.type }}
                 </span>
               </div>
-              <p class="text-[11px] text-muted mt-[2px]">
+              <p class="m-[3px_0_0] text-[14px] text-steel">
                 {{ eventDay(event.start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) }}
                 <span v-if="event.location?.city"> · {{ event.location.city }}</span>
                 <span v-else-if="event.location?.mode === 'virtual'"> · Virtual</span>
-                <span class="text-[#0F7A57] ml-[4px]">→</span>
+                <span class="text-water ml-[4px]">→</span>
               </p>
             </NuxtLink>
           </div>
 
           <!-- Other issues -->
-          <div class="mb-[24px]">
-            <p class="text-[11px] font-medium tracking-[.06em] uppercase text-muted mb-[10px]">Other issues</p>
+          <div class="bg-white rounded-[22px] p-[20px_22px]">
+            <p class="m-[0_0_10px] text-[14px] font-semibold text-steel">Other issues</p>
             <div class="flex flex-col gap-[6px]">
               <NuxtLink v-if="prevIssue" :to="`/community/newsletter/${prevIssue.slug}`"
-                class="text-[12px] text-[#6b7280] no-underline">
+                class="text-[15px] text-water">
                 ← {{ fmtDate(prevIssue.date) }}
               </NuxtLink>
               <NuxtLink v-if="nextIssue" :to="`/community/newsletter/${nextIssue.slug}`"
-                class="text-[12px] text-[#6b7280] no-underline">
+                class="text-[15px] text-water">
                 {{ fmtDate(nextIssue.date) }} →
               </NuxtLink>
             </div>
           </div>
 
           <!-- Original Mailchimp link -->
-          <div v-if="issue.mailchimp_url" class="pt-[16px] border-t-[0.5px] border-t-[#f3f4f6]">
-            <p class="text-[11px] text-muted mb-[4px]">Original version</p>
+          <div v-if="issue.mailchimp_url" class="bg-pool rounded-[22px] p-[18px_22px]">
+            <p class="m-[0_0_4px] text-[14px] font-semibold text-[#33505F]">Original version</p>
             <a :href="issue.mailchimp_url" target="_blank" rel="noopener"
-              class="text-[11px] text-muted [word-break:break-all]">
+              class="text-[15px] font-medium text-deep hover:underline [word-break:break-all]">
               Mailchimp archive ↗
             </a>
           </div>

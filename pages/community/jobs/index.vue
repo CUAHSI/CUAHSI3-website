@@ -138,7 +138,7 @@ function credit(job: any): { name: string; href: string } | null {
 
 function typeStyle(type: string) {
   const c = typeColors[type] ?? { bg: '#F3F4F6', text: '#5C6E78' }
-  return `font-size:11px;padding:2px 9px;border-radius:99px;font-weight:500;white-space:nowrap;background:${c.bg};color:${c.text};`
+  return `font-size:12px;padding:2px 9px;border-radius:99px;font-weight:600;white-space:nowrap;background:${c.bg};color:${c.text};`
 }
 
 function fmtDate(d: string) {
@@ -160,117 +160,107 @@ watch(sectorFilters, list => { if (!list.includes(activeSector.value)) activeSec
 </script>
 
 <template>
-  <div>
+  <div class="font-dm text-deep">
+    <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Community', to: '/community' }, { label: 'Job board' }]">
+      <template #title>Job board</template>
+      <template #lead>
+        Find and share water science opportunities — postdocs, permanent positions, fellowships,
+        and internships. Postings remain active for 60 days. Open to the full water science community.
+      </template>
+      <a href="https://cuahsi.jotform.com/222235514170142" target="_blank" rel="noopener"
+        class="inline-block text-[15px] font-medium px-[20px] py-[10px] bg-deep text-white rounded-full whitespace-nowrap hover:bg-water">
+        Post a job →
+      </a>
+    </OwTitle>
 
-    <div class="max-w-[1024px] m-[0_auto] p-[0_24px]">
-
-      <!-- Header -->
-      <div class="grid gap-[24px] [align-items:end] p-[36px_0_28px] border-b-[0.5px] border-b-[#f3f4f6] mb-[28px] grid-cols-[1fr] min-[900px]:grid-cols-[minmax(0,1fr)_auto]">
-        <div>
-          <p class="text-[11px] text-muted mb-[8px]">
-            <NuxtLink to="/community" class="no-underline text-muted">Get involved</NuxtLink> / Job board
-          </p>
-          <h1 class="text-[28px] font-medium mb-[10px]">Job board</h1>
-          <p class="text-[14px] text-[#6b7280] leading-[1.65] max-w-[520px]">
-            Find and share water science opportunities — postdocs, permanent positions, fellowships,
-            and internships. Postings remain active for 60 days. Open to the full water science community.
-          </p>
-        </div>
-        <a href="https://cuahsi.jotform.com/222235514170142" target="_blank" rel="noopener"
-          class="shrink-0 text-[13px] font-medium p-[10px_18px] bg-[#111827] text-white rounded-[8px] no-underline whitespace-nowrap">
-          Post a job →
-        </a>
-      </div>
-
+    <div class="mx-auto site-container max-w-site">
       <!-- Filters -->
-      <div class="flex items-center gap-[6px] flex-wrap mb-[24px]">
-        <span class="text-[12px] text-muted mr-[4px]">Type</span>
+      <div class="flex items-center gap-[8px] flex-wrap mb-[14px]">
+        <span class="text-[14px] font-semibold text-steel mr-[4px]">Type</span>
         <FilterChip v-for="f in typeFilters" :key="f" variant="gray" :active="activeFilter===f" @click="activeFilter=f">
           {{ f === 'all' ? 'All types' : typeLabels[f] ?? f }}
         </FilterChip>
       </div>
-      <div v-if="sectorFilters.length" class="flex items-center gap-[6px] flex-wrap mb-[24px] -mt-[12px]">
-        <span class="text-[12px] text-muted mr-[4px]">Sector</span>
+      <div v-if="sectorFilters.length" class="flex items-center gap-[8px] flex-wrap mb-[14px]">
+        <span class="text-[14px] font-semibold text-steel mr-[4px]">Sector</span>
         <FilterChip v-for="f in sectorFilters" :key="f" variant="gray" :active="activeSector===f" @click="activeSector=f">
           {{ f === 'all' ? 'All sectors' : sectorLabels[f] }}
         </FilterChip>
       </div>
 
       <!-- Listings -->
-      <div class="mb-[32px]">
-        <div v-if="filtered?.length">
+      <div class="mt-[24px] mb-[24px]">
+        <div v-if="filtered?.length" class="flex flex-col gap-[10px]">
           <div v-for="job in filtered" :key="job._path"
-            class="relative block border-b-[0.5px] border-b-[#f3f4f6] no-underline text-inherit"
-            :class="isMember(job) ? 'p-[20px_16px] -mx-[16px] bg-[#EAF3FB] rounded-[10px] mb-[6px]' : 'p-[20px_0]'">
+            class="group relative block rounded-[22px] p-[20px_22px]"
+            :class="isMember(job) ? 'bg-[#EEF6FC] shadow-[inset_0_0_0_1px_#BFDDF3]' : 'bg-white'">
             <div class="flex items-start justify-between gap-[16px]">
               <div class="flex-1 min-w-[0]">
-                <div class="flex items-center gap-[8px] mb-[5px] flex-wrap">
-                  <p class="text-[15px] font-medium leading-[1.3]"><a :href="job.url" target="_blank" rel="noopener" class="no-underline text-inherit after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-[#1E40AF]">{{ job.title }}</a></p>
+                <div class="flex items-center gap-[8px] mb-[6px] flex-wrap">
+                  <p class="m-0 text-[19px] font-medium leading-[1.3]"><a :href="job.url" target="_blank" rel="noopener" class="group-hover:text-water after:absolute after:inset-0 after:rounded-[22px] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-water">{{ job.title }}</a></p>
                   <span :style="typeStyle(job.type)">{{ typeLabels[job.type] ?? job.type }}</span>
                   <span v-if="job.deadline && daysUntil(job.deadline)"
-                    class="text-[11px] p-[2px_8px] rounded-[99px] bg-[#FEF2F2] text-[#DC2626] border-[0.5px] border-[#FECACA]">
+                    class="text-[12px] font-semibold px-[9px] py-[2px] rounded-full bg-[#FEF2F2] text-[#B91C1C]">
                     {{ daysUntil(job.deadline) }}
                   </span>
                 </div>
-                <p class="text-[13px] text-[#374151] font-medium mb-[4px] flex items-center gap-[8px] flex-wrap">
+                <p class="m-[0_0_6px] text-[16px] font-medium flex items-center gap-[8px] flex-wrap">
                   {{ job.organization }}
-                  <span v-if="isMember(job)" class="text-[11px] font-medium p-[2px_8px] rounded-[99px] bg-[#CFE3F5] text-[#0F2E44]">CUAHSI member</span>
+                  <span v-if="isMember(job)" class="text-[12px] font-semibold px-[9px] py-[2px] rounded-full bg-pool">CUAHSI member</span>
                 </p>
-                <div class="flex gap-[12px] text-[12px] text-muted mb-[8px] flex-wrap">
+                <div class="flex gap-x-[14px] gap-y-[2px] text-[14px] text-steel mb-[8px] flex-wrap">
                   <span v-if="job.location">📍 {{ job.location }}</span>
                   <span>Posted {{ fmtDate(job.posted) }}</span>
                   <span v-if="job.deadline">Deadline {{ fmtDate(job.deadline) }}</span>
                 </div>
-                <p class="text-[13px] leading-[1.55]" :class="isMember(job) ? 'text-[#4b5563]' : 'text-[#6b7280]'">{{ job.body?.children?.[0]?.children?.[0]?.value ?? '' }}</p>
-                <div class="flex gap-[5px] flex-wrap mt-[8px]">
-                  <span v-for="t in job.tags" :key="t"
-                    class="text-[11px] p-[2px_7px] rounded-[99px] bg-[#f3f4f6] text-muted">
+                <p class="m-0 text-[16px] leading-[1.55] text-steel">{{ job.body?.children?.[0]?.children?.[0]?.value ?? '' }}</p>
+                <div class="flex gap-[6px] flex-wrap mt-[10px]">
+                  <span v-for="t in job.tags" :key="t" class="text-[13px] px-[10px] py-[2px] rounded-full bg-ground text-steel">
                     {{ t.replace(/-/g,' ') }}
                   </span>
                 </div>
-                <p v-if="credit(job)" class="text-[11px] text-muted mt-[8px]">
+                <p v-if="credit(job)" class="m-[10px_0_0] text-[13px] text-steel">
                   via <a :href="credit(job)!.href" target="_blank" rel="noopener" class="relative z-10 underline text-inherit">{{ credit(job)!.name }}</a>
                 </p>
               </div>
-              <span aria-hidden="true" class="text-[13px] text-[#d1d5db] shrink-0 pt-[2px]">↗</span>
+              <span aria-hidden="true" class="text-[15px] text-steel shrink-0 pt-[2px]">↗</span>
             </div>
           </div>
         </div>
-        <p v-else class="text-[14px] text-muted p-[24px_0]">No current listings match this filter.</p>
+        <p v-else class="text-[16px] text-steel p-[24px_0]">No current listings match this filter.</p>
       </div>
 
       <!-- Show/hide expired toggle -->
-      <div v-if="expiredCount > 0" class="mb-[48px]">
+      <div v-if="expiredCount > 0" class="mb-[32px]">
         <button @click="showPast=!showPast"
-          class="text-[12px] text-muted bg-[none] border-0 cursor-pointer p-[0] underline">
+          class="text-[15px] text-steel bg-[none] border-0 cursor-pointer p-[0] underline hover:text-water">
           {{ showPast ? 'Hide' : 'Show' }} {{ expiredCount }} expired listing{{ expiredCount === 1 ? '' : 's' }}
         </button>
       </div>
 
       <!-- Post a job CTA -->
-      <div class="bg-[#f9fafb] rounded-[12px] p-[22px_24px] mb-[48px] grid gap-[20px] items-center grid-cols-[1fr] min-[900px]:grid-cols-[minmax(0,1fr)_auto]">
+      <div class="bg-pool rounded-[22px] p-[24px_26px] mb-[32px] grid gap-[20px] items-center grid-cols-[1fr] min-[900px]:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <p class="text-[14px] font-medium mb-[4px]">Have a position to share?</p>
-          <p class="text-[13px] text-[#6b7280] leading-[1.6]">
+          <p class="m-[0_0_6px] text-[20px] font-medium">Have a position to share?</p>
+          <p class="m-0 text-[16px] text-[#33505F] leading-[1.55]">
             CUAHSI welcomes job postings relevant to the water science community — faculty positions,
             postdocs, fellowships, internships, and industry roles. Postings are free and remain active for 60 days.
           </p>
         </div>
         <a href="https://cuahsi.jotform.com/222235514170142" target="_blank" rel="noopener"
-          class="shrink-0 text-[13px] font-medium p-[9px_18px] border-[0.5px] border-[#d1d5db] rounded-[8px] no-underline text-inherit whitespace-nowrap">
+          class="justify-self-start shrink-0 text-[15px] font-medium px-[20px] py-[10px] bg-white rounded-full whitespace-nowrap hover:text-water">
           Submit a listing →
         </a>
       </div>
 
       <!-- Terms of use of the list -->
-      <p class="text-[12px] text-muted leading-[1.65] max-w-[760px] mb-[64px]">
-        <strong class="font-medium">Terms of use.</strong> CUAHSI compiles the listings on this page to help job seekers in the water
+      <p class="text-[14px] text-steel leading-[1.6] max-w-[760px]">
+        <strong class="font-semibold text-deep">Terms of use.</strong> CUAHSI compiles the listings on this page to help job seekers in the water
         science community. This compilation may not be copied, scraped, republished or redistributed without CUAHSI's written permission.
         Where a listing comes from another provider, such as Josh's Water Jobs, which shares its listings under its own permission, anyone
         who reuses or cites that listing must honor that provider's terms. To ask about reuse, write to
         <a href="mailto:connect@cuahsi.org" class="underline text-inherit">connect@cuahsi.org</a>.
       </p>
-
     </div>
   </div>
 </template>

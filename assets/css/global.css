@@ -18,28 +18,27 @@ a { color: inherit; text-decoration: none; }
 .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* Prose styles for content pages (programs, team profiles, impact stories, newsletter issues) */
-.program-prose h2, .newsletter-prose h2, .profile-prose h2 { font: 700 18px/1.3 'Schibsted Grotesk'; color: #0F2E44; margin: 28px 0 10px; letter-spacing: -.008em; }
-.program-prose h3, .newsletter-prose h3, .profile-prose h3 { font: 600 15px/1.3 'Hanken Grotesk'; color: #15212B; margin: 18px 0 6px; }
-.program-prose p, .newsletter-prose p, .profile-prose p { font: 400 15px/1.75 'Hanken Grotesk'; color: #3a4d57; margin-bottom: 14px; }
-.program-prose a, .newsletter-prose a, .profile-prose a { color: #1F6FB2; }
-.program-prose a:hover, .newsletter-prose a:hover, .profile-prose a:hover { text-decoration: underline; }
-.program-prose ul, .newsletter-prose ul, .profile-prose ul { padding-left: 20px; margin-bottom: 14px; }
-.program-prose li, .newsletter-prose li, .profile-prose li { font: 400 15px/1.65 'Hanken Grotesk'; color: #3a4d57; margin-bottom: 5px; list-style: disc; }
-.program-prose strong, .newsletter-prose strong, .profile-prose strong { font-weight: 600; color: #15212B; }
-
-/* Newsletter issues: larger section (h2) and item (h3) headings, a rule above each section, and the text under
-   the headings indented, so the sections can be told apart at a glance (staff feedback, December 2026). */
-.newsletter-prose h2 { font-size: 22px; margin: 44px 0 14px; padding-top: 22px; border-top: 1px solid rgba(15,33,43,.15); }
-.newsletter-prose h3 { font: 600 18px/1.3 'Schibsted Grotesk'; color: #0F2E44; margin: 28px 0 10px; }
+/* Newsletter issues, in the Open Water look (step 6): DM Sans, larger section (h2) and item (h3) headings, a rule above
+   each section, and the text under the headings indented, so the sections can be told apart at a glance (staff feedback,
+   December 2026). The program and profile pages that shared these rules use .ow-prose since steps 3 and 5. */
+.newsletter-prose { font-family: 'DM Sans', sans-serif; color: #24414F; }
+.newsletter-prose h2 { font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -.02em; color: #12303F; margin: 44px 0 14px; padding-top: 24px; border-top: 1px solid rgba(18,48,63,.12); }
+.newsletter-prose h3 { font-weight: 600; font-size: 20px; line-height: 1.3; color: #12303F; margin: 28px 0 10px; }
 .newsletter-prose h2 + h3 { margin-top: 18px; }
-.newsletter-prose h4 { font: 600 16px/1.35 'Hanken Grotesk'; color: #15212B; margin: 22px 0 8px; }
+.newsletter-prose h4 { font-weight: 600; font-size: 17px; line-height: 1.35; color: #12303F; margin: 22px 0 8px; }
+.newsletter-prose p { font-size: 17px; line-height: 1.65; margin: 0 0 16px; }
+.newsletter-prose a { color: #1F6FB2; overflow-wrap: anywhere; }
+.newsletter-prose a:hover { text-decoration: underline; }
+.newsletter-prose ul { padding-left: 22px; margin: 0 0 16px; }
+.newsletter-prose li { font-size: 17px; line-height: 1.6; margin-bottom: 6px; list-style: disc; }
+.newsletter-prose strong { font-weight: 600; color: #12303F; }
+.newsletter-prose img { border-radius: 14px; }
 .newsletter-prose :is(h2, h3, h4) > a[href^="#"] { color: inherit; }
 .newsletter-prose h2 ~ :not(h2):not(h3) { margin-left: 18px; }
 /* An h4 and what follows it are grouped in .nl-sub by the issue page; the text under the h4 is indented once more. */
 .newsletter-prose .nl-sub > :not(h4) { margin-left: 18px; }
 
-/* Research data management guide: the profile prose rules plus what a long guide needs (numbered lists, tables, h4, images). */
+/* Research data management guide (no users since step 4): heading and text rules plus what a long guide needs (numbered lists, tables, h4, images). */
 .guide-prose h2 { font: 700 18px/1.3 'Schibsted Grotesk'; color: #0F2E44; margin: 28px 0 10px; letter-spacing: -.008em; }
 .guide-prose h3 { font: 600 15px/1.3 'Hanken Grotesk'; color: #15212B; margin: 18px 0 6px; }
 .guide-prose h4 { font: 600 14px/1.3 'Hanken Grotesk'; color: #15212B; margin: 14px 0 6px; }
@@ -80,7 +79,7 @@ a { color: inherit; text-decoration: none; }
   .hero-section { padding-top: 44px !important; padding-bottom: 32px !important; }
 }
 
-/* Prose in the Open Water look (direction C): story text and other long reading, DM Sans, larger and calmer than program-prose */
+/* Prose in the Open Water look (direction C): story text and other long reading, DM Sans, larger and calmer than the old reading styles */
 .ow-prose { font-family: 'DM Sans', sans-serif; color: #24414F; font-size: 18px; line-height: 1.65; }
 .ow-prose h2 { font-weight: 500; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; color: #12303F; margin: 40px 0 12px; }
 .ow-prose h3 { font-weight: 600; font-size: 20px; line-height: 1.3; color: #12303F; margin: 28px 0 8px; }
@@ -96,4 +95,6 @@ a { color: inherit; text-decoration: none; }
 .ow-prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 20px; max-width: 100%; }
 .ow-prose th, .ow-prose td { font-size: 16px; line-height: 1.5; border: 1px solid rgba(18,48,63,.15); padding: 8px 12px; text-align: left; vertical-align: top; }
 .ow-prose th { font-weight: 600; color: #12303F; background: #F3F7F8; }
+.ow-prose em { font-style: italic; color: #4A6170; }
+.ow-prose hr { border: none; border-top: 1px solid rgba(18,48,63,.15); margin: 32px 0; }
 @media (min-width: 900px) { .ow-prose { font-size: 19px; } }

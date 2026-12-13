@@ -64,78 +64,67 @@ const targets = [
 </script>
 
 <template>
-  <div>
+  <div class="font-dm text-deep">
+    <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Community', to: '/community' }, { label: 'Campus visits' }]">
+      <template #title>Bring CUAHSI to your campus</template>
+      <template #lead>
+        CUAHSI staff are available for free seminars, hands-on workshops, and consultations at
+        universities, colleges, and research institutions — in person or virtual.
+      </template>
+      <p class="m-[0_0_22px] text-[17px] text-steel leading-[1.6] max-w-[40em]">
+        These visits introduce water scientists and students to CUAHSI programs and tools, support
+        data-ready research practices, and help us connect with new communities. We welcome requests
+        from member institutions, prospective members, and the broader water science community.
+      </p>
+      <div class="flex gap-[10px] flex-wrap">
+        <a href="mailto:connect@cuahsi.org?subject=Campus visit request"
+          class="text-[15px] font-medium px-[20px] py-[10px] bg-deep text-white rounded-full hover:bg-water">
+          Request a visit
+        </a>
+        <a href="/cuahsi-campus-visit-flyer.pdf" target="_blank" rel="noopener"
+          class="text-[15px] font-medium px-[20px] py-[10px] bg-white rounded-full hover:text-water">
+          Download one-pager ↗
+        </a>
+      </div>
+    </OwTitle>
 
-    <div class="max-w-[1024px] m-[0_auto] p-[0_24px]">
-
-      <!-- Hero -->
-      <section class="grid grid-cols-[1fr] min-[900px]:grid-cols-[minmax(0,1fr)_260px] gap-[40px] p-[48px_0_40px] border-b-[0.5px] border-b-[#f3f4f6] [align-items:start]">
-        <div>
-          <p class="text-[11px] text-muted mb-[8px]">
-            <NuxtLink to="/community" class="no-underline text-muted">Get involved</NuxtLink> / Bring CUAHSI to your campus
-          </p>
-          <h1 class="text-[28px] font-medium leading-[1.25] mb-[14px]">
-            Bring CUAHSI to your campus
-          </h1>
-          <p class="text-[15px] text-[#6b7280] leading-[1.7] mb-[12px]">
-            CUAHSI staff are available for free seminars, hands-on workshops, and consultations at
-            universities, colleges, and research institutions — in person or virtual.
-          </p>
-          <p class="text-[14px] text-[#6b7280] leading-[1.7] mb-[24px]">
-            These visits introduce water scientists and students to CUAHSI programs and tools, support
-            data-ready research practices, and help us connect with new communities. We welcome requests
-            from member institutions, prospective members, and the broader water science community.
-          </p>
-          <div class="flex gap-[10px] flex-wrap">
-            <a href="mailto:connect@cuahsi.org?subject=Campus visit request"
-              class="text-[13px] font-medium p-[10px_20px] bg-[#111827] text-white rounded-[8px] no-underline">
-              Request a visit
-            </a>
-            <a href="/cuahsi-campus-visit-flyer.pdf" target="_blank" rel="noopener"
-              class="text-[13px] p-[10px_18px] border-[0.5px] border-[#d1d5db] rounded-[8px] no-underline text-inherit">
-              Download one-pager ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- Recent visits sidebar -->
-        <div class="bg-[#f9fafb] rounded-[12px] p-[18px]">
-          <p class="text-[11px] font-medium tracking-[.06em] uppercase text-muted mb-[14px]">Recent visits</p>
-          <div v-for="(v, i) in recentVisits" :key="v.inst"
-            :style="`padding-bottom:10px;margin-bottom:10px;${i < recentVisits.length-1 ? 'border-bottom:0.5px solid #e5e7eb;' : ''}`">
-            <p class="text-[13px] font-medium mb-[2px]">{{ v.inst }}</p>
-            <p class="text-[12px] text-[#6b7280] mb-[1px]">{{ v.type }}</p>
-            <p class="text-[11px] text-muted">{{ v.context }}</p>
+    <div class="mx-auto site-container max-w-site flex flex-col gap-[56px]">
+      <!-- Recent visits -->
+      <section>
+        <h2 class="m-[0_0_10px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Recent visits</h2>
+        <div class="grid grid-cols-[1fr] sm:grid-cols-[repeat(2,minmax(0,1fr))] min-[900px]:grid-cols-[repeat(3,minmax(0,1fr))] gap-[12px] mt-[16px]">
+          <div v-for="v in recentVisits" :key="v.inst" class="bg-white rounded-[22px] p-[18px_22px]">
+            <p class="m-[0_0_4px] text-[17px] font-medium">{{ v.inst }}</p>
+            <p class="m-[0_0_2px] text-[15px]">{{ v.type }}</p>
+            <p class="m-0 text-[14px] text-steel">{{ v.context }}</p>
           </div>
         </div>
       </section>
 
       <!-- Menu of options -->
-      <section class="p-[40px_0] border-b-[0.5px] border-b-[#f3f4f6]">
-        <p class="text-[11px] font-medium tracking-[.07em] uppercase text-muted mb-[6px]">Menu of options</p>
-        <p class="text-[14px] text-[#6b7280] leading-[1.65] max-w-[560px] mb-[24px]">
+      <section>
+        <h2 class="m-[0_0_10px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Menu of options</h2>
+        <p class="m-[0_0_22px] text-[17px] text-steel leading-[1.55] max-w-[40em]">
           Most visits combine elements — a seminar followed by a hands-on session, or a lab consultation
           after a department talk. We tailor content to your audience and needs.
         </p>
         <div class="grid grid-cols-[1fr] min-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] gap-[14px]">
-          <div v-for="o in offerings" :key="o.title"
-            class="border-[0.5px] border-[#e5e7eb] rounded-[12px] p-[20px] flex flex-col gap-[0]">
+          <div v-for="o in offerings" :key="o.title" class="bg-white rounded-[22px] p-[22px_24px] flex flex-col">
             <div class="flex items-start gap-[12px] mb-[10px]">
-              <span class="text-[22px] shrink-0 mt-[2px]">{{ o.icon }}</span>
+              <span class="text-[24px] shrink-0 mt-[2px]" aria-hidden="true">{{ o.icon }}</span>
               <div>
-                <p class="text-[14px] font-medium leading-[1.3] mb-[4px]">{{ o.title }}</p>
-                <div class="flex gap-[5px] flex-wrap">
-                  <span class="text-[11px] p-[1px_8px] rounded-[99px] bg-[#f3f4f6] text-muted">{{ o.duration }}</span>
-                  <span class="text-[11px] p-[1px_8px] rounded-[99px] bg-[#E1F5EE] text-[#0F6E56]">{{ o.format }}</span>
+                <p class="m-[0_0_6px] text-[19px] font-medium leading-[1.3]">{{ o.title }}</p>
+                <div class="flex gap-[6px] flex-wrap">
+                  <span class="text-[13px] px-[10px] py-[2px] rounded-full bg-ground">{{ o.duration }}</span>
+                  <span class="text-[13px] px-[10px] py-[2px] rounded-full bg-pool">{{ o.format }}</span>
                 </div>
               </div>
             </div>
-            <p class="text-[13px] text-[#6b7280] leading-[1.6] mb-[12px] flex-1">{{ o.desc }}</p>
-            <div class="border-t-[0.5px] border-t-[#f3f4f6] pt-[10px]">
-              <p class="text-[11px] text-muted mb-[5px]">Works well for</p>
-              <div class="flex flex-wrap gap-[4px]">
-                <span v-for="g in o.goodFor" :key="g"
-                  class="text-[11px] p-[2px_8px] rounded-[99px] border-[0.5px] border-[#e5e7eb] text-[#6b7280]">
+            <p class="m-[0_0_14px] text-[16px] text-steel leading-[1.55] flex-1">{{ o.desc }}</p>
+            <div class="border-t border-t-[rgba(18,48,63,.12)] pt-[12px]">
+              <p class="m-[0_0_6px] text-[13px] font-semibold text-steel">Works well for</p>
+              <div class="flex flex-wrap gap-[6px]">
+                <span v-for="g in o.goodFor" :key="g" class="text-[13px] px-[10px] py-[2px] rounded-full bg-ground">
                   {{ g }}
                 </span>
               </div>
@@ -145,35 +134,35 @@ const targets = [
       </section>
 
       <!-- Included with membership vs. Fee-for-service -->
-      <section class="p-[40px_0] border-b-[0.5px] border-b-[#f3f4f6]">
-        <p class="text-[11px] font-medium tracking-[.07em] uppercase text-muted mb-[8px]">What's included, and what isn't</p>
-        <p class="text-[14px] text-[#6b7280] leading-[1.65] max-w-[560px] mb-[20px]">
+      <section>
+        <h2 class="m-[0_0_10px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">What's included, and what isn't</h2>
+        <p class="m-[0_0_22px] text-[17px] text-steel leading-[1.55] max-w-[40em]">
           Campus visits above are free for member institutions. Larger, ongoing, or highly customized engagements
           are fee-for-service work through Hire CUAHSI.
         </p>
         <div class="grid grid-cols-[1fr] min-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] gap-[14px]">
-          <div class="border-[0.5px] border-[#e5e7eb] rounded-[12px] p-[20px]">
-            <p class="text-[11px] font-medium tracking-[.06em] uppercase text-[#0F7A57] mb-[12px]">Included with membership</p>
+          <div class="bg-white rounded-[22px] p-[22px_24px]">
+            <p class="m-[0_0_10px] text-[19px] font-medium">Included with membership</p>
             <div v-for="item in [
               'One seminar, workshop, or consultation visit per year',
               'Standard curriculum from the menu above',
               'Half-day to full-day formats, in-person or virtual',
               'Follow-up email support after the visit'
-            ]" :key="item" class="flex gap-[8px] text-[13px] text-[#374151] p-[6px_0]">
-              <span class="text-[#0F7A57] shrink-0">✓</span> {{ item }}
+            ]" :key="item" class="flex gap-[10px] text-[16px] p-[6px_0]">
+              <span class="text-[#15803D] shrink-0" aria-hidden="true">✓</span> {{ item }}
             </div>
           </div>
-          <div class="border-[0.5px] border-[#e5e7eb] rounded-[12px] p-[20px]">
-            <p class="text-[11px] font-medium tracking-[.06em] uppercase text-clay mb-[12px]">Fee-for-service</p>
+          <div class="bg-white rounded-[22px] p-[22px_24px]">
+            <p class="m-[0_0_10px] text-[19px] font-medium">Fee-for-service</p>
             <div v-for="item in [
               'Multi-day or recurring engagements',
               'Custom software or platform integrations',
               'Dedicated dataset curation and publishing',
               'Work scoped to a specific grant or contract'
-            ]" :key="item" class="flex gap-[8px] text-[13px] text-[#374151] p-[6px_0]">
-              <span class="text-clay shrink-0">$</span> {{ item }}
+            ]" :key="item" class="flex gap-[10px] text-[16px] p-[6px_0]">
+              <span class="text-steel shrink-0" aria-hidden="true">$</span> {{ item }}
             </div>
-            <NuxtLink to="/hire-cuahsi" class="inline-block text-[13px] font-medium text-water mt-[10px] no-underline">
+            <NuxtLink to="/hire-cuahsi" class="inline-block text-[15px] font-medium text-water mt-[10px]">
               Need something beyond the standard visit? See Hire CUAHSI →
             </NuxtLink>
           </div>
@@ -181,33 +170,32 @@ const targets = [
       </section>
 
       <!-- Who we want to reach -->
-      <section class="p-[40px_0] border-b-[0.5px] border-b-[#f3f4f6]">
-        <p class="text-[11px] font-medium tracking-[.07em] uppercase text-muted mb-[8px]">Who we especially want to reach</p>
-        <p class="text-[14px] text-[#6b7280] leading-[1.7] max-w-[600px] mb-[20px]">
+      <section>
+        <h2 class="m-[0_0_10px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Who we especially want to reach</h2>
+        <p class="m-[0_0_22px] text-[17px] text-steel leading-[1.55] max-w-[40em]">
           We are actively working to connect with institutions and communities that have not yet engaged
           deeply with CUAHSI programs. We prioritize building new relationships in year one.
         </p>
         <div class="grid grid-cols-[1fr] min-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] gap-[10px]">
-          <div v-for="t in targets" :key="t.label"
-            class="flex gap-[12px] items-start p-[14px] border-[0.5px] border-[#e5e7eb] rounded-[10px]">
-            <span class="w-[6px] h-[6px] rounded-[50%] bg-[#1D9E75] shrink-0 mt-[5px]"></span>
+          <div v-for="t in targets" :key="t.label" class="flex gap-[12px] items-start p-[16px_20px] bg-white rounded-[22px]">
+            <span class="w-[8px] h-[8px] rounded-[50%] bg-water shrink-0 mt-[8px]"></span>
             <div>
-              <p class="text-[13px] font-medium mb-[3px]">{{ t.label }}</p>
-              <p class="text-[12px] text-[#6b7280] leading-[1.55]">{{ t.desc }}</p>
+              <p class="m-[0_0_3px] text-[17px] font-medium">{{ t.label }}</p>
+              <p class="m-0 text-[15px] text-steel leading-[1.55]">{{ t.desc }}</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Request + Download CTA -->
-      <section class="grid grid-cols-[1fr] min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[16px] p-[40px_0_48px]">
-        <div class="bg-[#f9fafb] rounded-[12px] p-[24px]">
-          <p class="text-[14px] font-medium mb-[8px]">Request a visit</p>
-          <p class="text-[13px] text-[#6b7280] leading-[1.65] mb-[14px]">
+      <section class="grid grid-cols-[1fr] min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[14px]">
+        <div class="bg-pool rounded-[22px] p-[24px_26px]">
+          <p class="m-[0_0_8px] text-[22px] font-medium">Request a visit</p>
+          <p class="m-[0_0_14px] text-[16px] text-[#33505F] leading-[1.6]">
             Email us with your institution, audience, preferred format, and available dates.
             We respond within one week and can typically schedule within 3–4 weeks.
           </p>
-          <p class="text-[12px] text-[#374151] font-medium mb-[6px]">Include in your request:</p>
+          <p class="m-[0_0_6px] text-[15px] font-semibold">Include in your request:</p>
           <div class="flex flex-col gap-[4px] mb-[18px]">
             <div v-for="item in [
               'Your institution and department',
@@ -215,36 +203,35 @@ const targets = [
               'Preferred format from the menu above',
               'Preferred dates or semester window',
               'In-person or virtual preference'
-            ]" :key="item" class="flex gap-[8px] text-[12px] text-[#6b7280]">
-              <span class="text-[#0F7A57] shrink-0">✓</span> {{ item }}
+            ]" :key="item" class="flex gap-[10px] text-[15px] text-[#33505F]">
+              <span class="text-deep shrink-0" aria-hidden="true">✓</span> {{ item }}
             </div>
           </div>
           <a href="mailto:connect@cuahsi.org?subject=Campus visit request"
-            class="inline-block text-[13px] font-medium p-[9px_18px] bg-[#111827] text-white rounded-[8px] no-underline">
+            class="inline-block text-[15px] font-medium px-[20px] py-[10px] bg-deep text-white rounded-full hover:bg-water">
             Email connect@cuahsi.org
           </a>
         </div>
 
-        <div class="border-[0.5px] border-[#e5e7eb] rounded-[12px] p-[24px] flex flex-col gap-[10px]">
-          <p class="text-[14px] font-medium">Share this with a colleague</p>
-          <p class="text-[13px] text-[#6b7280] leading-[1.65]">
+        <div class="bg-white rounded-[22px] p-[24px_26px] flex flex-col gap-[12px]">
+          <p class="m-0 text-[22px] font-medium">Share this with a colleague</p>
+          <p class="m-0 text-[16px] text-steel leading-[1.6]">
             A one-page PDF summarizing what CUAHSI offers — designed for attaching to outreach emails,
             sharing at conferences, and distributing to faculty who host our visits.
           </p>
-          <div class="bg-[#f9fafb] rounded-[8px] p-[14px] flex items-center gap-[12px] flex-1">
-            <span class="text-[28px]">📄</span>
+          <div class="bg-ground rounded-[14px] p-[14px_16px] flex items-center gap-[12px] flex-1">
+            <span class="text-[28px]" aria-hidden="true">📄</span>
             <div>
-              <p class="text-[12px] font-medium mb-[1px]">CUAHSI Campus Engagement</p>
-              <p class="text-[11px] text-muted">One-page overview · PDF</p>
+              <p class="m-[0_0_1px] text-[15px] font-medium">CUAHSI Campus Engagement</p>
+              <p class="m-0 text-[13px] text-steel">One-page overview · PDF</p>
             </div>
           </div>
           <a href="/cuahsi-campus-visit-flyer.pdf" target="_blank" rel="noopener"
-            class="inline-block text-[13px] font-medium p-[9px_18px] border-[0.5px] border-[#d1d5db] rounded-[8px] no-underline text-inherit w-[fit-content]">
+            class="inline-block text-[15px] font-medium px-[20px] py-[10px] bg-ground rounded-full w-[fit-content] hover:text-water">
             Download PDF ↗
           </a>
         </div>
       </section>
-
     </div>
   </div>
 </template>

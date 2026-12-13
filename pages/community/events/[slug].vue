@@ -50,7 +50,7 @@ const typeColors: Record<string, { bg: string; text: string }> = {
 }
 function typeStyle(type: string) {
   const c = typeColors[type] ?? typeColors.default
-  return `font-size:11px;padding:3px 10px;border-radius:99px;background:${c.bg};color:${c.text};font-weight:500;`
+  return `font-size:12px;padding:3px 10px;border-radius:99px;background:${c.bg};color:${c.text};font-weight:600;`
 }
 
 function fmtDate(start: string, end?: string) {
@@ -70,200 +70,202 @@ function fmtShort(d: string) {
 </script>
 
 <template>
-  <div>
+  <div class="font-dm text-deep">
     <!-- Not found state -->
-    <div v-if="notFound" class="max-w-[720px] m-[80px_auto] p-[0_24px] text-center">
-      <p class="text-[14px] text-muted mb-[12px]">404</p>
-      <h1 class="text-[22px] font-medium mb-[12px]">Page not found</h1>
-      <p class="text-[14px] text-[#6b7280] mb-[24px]">That event doesn't exist.</p>
-      <NuxtLink to="/community/events" class="text-[13px] text-[#0F7A57] no-underline">← Back to events</NuxtLink>
+    <div v-if="notFound" class="mx-auto text-center max-w-[720px] p-[80px_20px]">
+      <p class="m-[0_0_12px] text-[15px] text-steel">404</p>
+      <h1 class="m-[0_0_12px] text-[28px] font-medium">Page not found</h1>
+      <p class="m-[0_0_24px] text-[17px] text-steel">That event doesn't exist.</p>
+      <NuxtLink to="/community/events" class="text-[15px] font-medium text-water">← Back to events</NuxtLink>
     </div>
 
-    <div v-else-if="event" class="max-w-[1024px] m-[0_auto] p-[0_24px]">
-      <div class="grid gap-[48px] p-[36px_0_48px] grid-cols-[1fr] min-[900px]:grid-cols-[minmax(0,1fr)_220px]">
+    <div v-else-if="event" class="mx-auto site-container max-w-site">
+      <div class="grid gap-[24px] min-[900px]:gap-[32px] pt-[20px] min-[900px]:pt-[28px] grid-cols-[1fr] min-[900px]:grid-cols-[minmax(0,1fr)_300px]">
 
         <!-- Main -->
-        <article>
-          <NuxtLink to="/community/events" class="text-[12px] text-muted no-underline block mb-[16px]">← All events</NuxtLink>
+        <article class="min-w-0">
+          <nav aria-label="Breadcrumb" class="text-[14px] text-steel">
+            <ol class="list-none m-0 p-0 flex flex-wrap items-center gap-x-[8px] gap-y-[2px]">
+              <li class="flex items-center gap-x-[8px]"><NuxtLink to="/" class="hover:text-water">Home</NuxtLink><span aria-hidden="true">›</span></li>
+              <li class="flex items-center gap-x-[8px]"><NuxtLink to="/community" class="hover:text-water">Community</NuxtLink><span aria-hidden="true">›</span></li>
+              <li class="flex items-center gap-x-[8px]"><NuxtLink to="/community/events" class="hover:text-water">Events</NuxtLink><span aria-hidden="true">›</span></li>
+              <li aria-current="page" class="max-w-[24em] truncate">{{ event.title }}</li>
+            </ol>
+          </nav>
 
           <!-- Past banner -->
-          <div v-if="isPast" class="bg-[#f9fafb] border-[0.5px] border-[#e5e7eb] rounded-[8px] p-[10px_14px] mb-[20px] text-[12px] text-[#6b7280]">
+          <div v-if="isPast" class="mt-[16px] bg-white rounded-full px-[16px] py-[8px] inline-block text-[14px] text-steel">
             This event has already taken place.
           </div>
 
-          <div class="flex items-center gap-[8px] mb-[10px] flex-wrap">
+          <div class="flex items-center gap-[8px] mt-[16px] flex-wrap">
             <span :style="typeStyle(event.type)">{{ event.type }}</span>
-            <span v-if="event.featured" class="text-[11px] p-[3px_10px] rounded-[99px] bg-[#FFF7ED] text-[#C2410C] border-[0.5px] border-[#FED7AA] font-medium">Featured</span>
+            <span v-if="event.featured" class="text-[12px] font-semibold px-[10px] py-[3px] rounded-full bg-[#FFF7ED] text-[#9A3412]">Featured</span>
           </div>
 
-          <h1 class="text-[26px] font-medium mb-[16px] leading-[1.25]">{{ event.title }}</h1>
+          <h1 class="m-[12px_0_0] font-medium text-[clamp(34px,5vw,52px)] leading-[1.05] tracking-[-.03em]">{{ event.title }}</h1>
 
           <!-- Key details strip -->
-          <div class="grid gap-[12px] mb-[28px] p-[16px] bg-[#f9fafb] rounded-[12px] grid-cols-[1fr] min-[900px]:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
+          <div class="grid gap-[14px] mt-[24px] p-[18px_22px] bg-white rounded-[22px] grid-cols-[1fr] min-[900px]:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
             <div>
-              <p class="text-[10px] uppercase tracking-[.06em] text-muted mb-[3px]">Date</p>
-              <p class="text-[13px] font-medium">{{ fmtDate(event.start, event.end) }}</p>
+              <p class="m-[0_0_3px] text-[13px] text-steel">Date</p>
+              <p class="m-0 text-[16px] font-medium">{{ fmtDate(event.start, event.end) }}</p>
             </div>
             <!-- Time when it can be worked out (it names the time zone); otherwise the time zone on its own -->
             <div v-if="eventTime(event.start, event.end, event.timezone)">
-              <p class="text-[10px] uppercase tracking-[.06em] text-muted mb-[3px]">Time</p>
-              <p class="text-[13px] font-medium">{{ eventTime(event.start, event.end, event.timezone) }}</p>
+              <p class="m-[0_0_3px] text-[13px] text-steel">Time</p>
+              <p class="m-0 text-[16px] font-medium">{{ eventTime(event.start, event.end, event.timezone) }}</p>
             </div>
             <div v-if="event.location?.city || event.location?.mode">
-              <p class="text-[10px] uppercase tracking-[.06em] text-muted mb-[3px]">Location</p>
-              <p class="text-[13px] font-medium">
+              <p class="m-[0_0_3px] text-[13px] text-steel">Location</p>
+              <p class="m-0 text-[16px] font-medium">
                 {{ event.location.city ?? (event.location.mode === 'virtual' ? 'Virtual' : event.location.mode) }}
               </p>
             </div>
             <div v-if="event.registration">
-              <p class="text-[10px] uppercase tracking-[.06em] text-muted mb-[3px]">Cost</p>
-              <p class="text-[13px] font-medium capitalize">{{ event.registration.cost ?? 'See details' }}</p>
+              <p class="m-[0_0_3px] text-[13px] text-steel">Cost</p>
+              <p class="m-0 text-[16px] font-medium capitalize">{{ event.registration.cost ?? 'See details' }}</p>
             </div>
             <div v-if="event.timezone && !eventTime(event.start, event.end, event.timezone)">
-              <p class="text-[10px] uppercase tracking-[.06em] text-muted mb-[3px]">Timezone</p>
-              <p class="text-[13px] font-medium">{{ eventZone(event.start, event.timezone) }}</p>
+              <p class="m-[0_0_3px] text-[13px] text-steel">Timezone</p>
+              <p class="m-0 text-[16px] font-medium">{{ eventZone(event.start, event.timezone) }}</p>
             </div>
           </div>
 
           <!-- Picture (optional): a photo, cropped to 16:9 (the default fit, cover), or one graphic such as a flyer or slide with
                fit: contain, shown whole at its own shape (a portrait flyer in a 16:9 frame would print too small to read) -->
-          <figure v-if="event.image" class="m-[0_0_28px]">
-            <div v-if="event.image.fit === 'contain'" class="overflow-hidden rounded-[12px] border border-[rgba(15,33,43,.1)] bg-white">
+          <figure v-if="event.image" class="m-[16px_0_0]">
+            <div v-if="event.image.fit === 'contain'" class="overflow-hidden rounded-[22px] bg-white">
               <img :src="event.image.src" :alt="event.image.alt" loading="eager" decoding="async" class="block w-full h-auto max-h-[720px] object-contain" />
             </div>
-            <div v-else class="relative aspect-video overflow-hidden rounded-[12px] border border-[rgba(15,33,43,.1)] bg-[#e7eef3]">
+            <div v-else class="relative aspect-video overflow-hidden rounded-[22px] bg-[#e7eef3]">
               <StoryImage :image="event.image" eager />
             </div>
-            <figcaption v-if="event.image.caption || event.image.credit" class="mt-[8px] text-[12px] text-muted leading-[1.5]">
+            <figcaption v-if="event.image.caption || event.image.credit" class="m-[10px_0_0_8px] text-[14px] text-steel leading-[1.5]">
               <span v-if="event.image.caption">{{ event.image.caption }}</span><span v-if="event.image.caption && event.image.credit"> · </span><span v-if="event.image.credit">{{ event.image.credit }}</span>
             </figcaption>
           </figure>
 
-          <!-- Description -->
-          <div class="text-[14px] text-[#374151] leading-[1.75] mb-[28px]">
-            <p>{{ event.description }}</p>
-          </div>
+          <div class="mt-[16px] bg-white rounded-[22px] p-[24px] min-[900px]:p-[32px_36px]">
+            <!-- Description -->
+            <p class="m-0 text-[18px] leading-[1.65] text-[#24414F]">{{ event.description }}</p>
 
-          <!-- Related events -->
-          <div v-if="relatedEvents.length" class="mb-[24px]">
-            <p class="text-[12px] font-medium mb-[8px]">Related events</p>
-            <ul class="list-none p-0 m-0 flex flex-col gap-[6px]">
-              <li v-for="r in relatedEvents" :key="r.slug">
-                <NuxtLink :to="`/community/events/${r.slug}`" class="text-[13px] text-[#0F7A57] no-underline">{{ r.title }}</NuxtLink>
-                <span class="text-[12px] text-muted"> · {{ fmtDate(r.start, r.end) }}</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Audience -->
-          <div v-if="event.audience?.length" class="mb-[24px]">
-            <p class="text-[12px] font-medium mb-[8px]">Who should attend</p>
-            <div class="flex gap-[6px] flex-wrap">
-              <span v-for="a in event.audience" :key="a"
-                class="text-[12px] p-[3px_10px] rounded-[99px] border-[0.5px] border-[#e5e7eb] text-[#6b7280]">
-                {{ a }}
-              </span>
+            <!-- Related events -->
+            <div v-if="relatedEvents.length" class="mt-[28px]">
+              <p class="m-[0_0_10px] text-[14px] font-semibold text-steel">Related events</p>
+              <ul class="list-none p-0 m-0 flex flex-col gap-[8px]">
+                <li v-for="r in relatedEvents" :key="r.slug" class="text-[16px]">
+                  <NuxtLink :to="`/community/events/${r.slug}`" class="text-water font-medium">{{ r.title }}</NuxtLink>
+                  <span class="text-[14px] text-steel"> · {{ fmtDate(r.start, r.end) }}</span>
+                </li>
+              </ul>
             </div>
-          </div>
 
-          <!-- Tags -->
-          <div v-if="event.tags?.length" class="mb-[28px]">
-            <p class="text-[12px] font-medium mb-[8px]">Tags</p>
-            <div class="flex gap-[6px] flex-wrap">
-              <span v-for="t in event.tags" :key="t"
-                class="text-[11px] p-[2px_8px] rounded-[99px] bg-[#f3f4f6] text-muted">
-                {{ t }}
-              </span>
+            <!-- Audience -->
+            <div v-if="event.audience?.length" class="mt-[28px]">
+              <p class="m-[0_0_10px] text-[14px] font-semibold text-steel">Who should attend</p>
+              <div class="flex gap-[6px] flex-wrap">
+                <span v-for="a in event.audience" :key="a" class="text-[14px] px-[11px] py-[4px] rounded-full bg-ground">
+                  {{ a }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Tags -->
+            <div v-if="event.tags?.length" class="mt-[28px]">
+              <p class="m-[0_0_10px] text-[14px] font-semibold text-steel">Tags</p>
+              <div class="flex gap-[6px] flex-wrap">
+                <span v-for="t in event.tags" :key="t" class="text-[13px] px-[10px] py-[3px] rounded-full bg-ground text-steel">
+                  {{ t }}
+                </span>
+              </div>
             </div>
           </div>
 
           <!-- Register CTA -->
-          <div v-if="event.registration?.url && !isPast"
-            class="p-[20px] bg-[#f0fdf4] rounded-[12px] border-[0.5px] border-[#bbf7d0] mb-[32px]">
-            <p class="text-[14px] font-medium mb-[4px]">Registration is open</p>
-            <p class="text-[13px] text-[#6b7280] mb-[12px]">
+          <div v-if="event.registration?.url && !isPast" class="mt-[16px] p-[22px_24px] bg-pool rounded-[22px]">
+            <p class="m-[0_0_4px] text-[20px] font-medium">Registration is open</p>
+            <p class="m-[0_0_14px] text-[16px] text-[#33505F]">
               {{ event.registration.cost === 'free' ? 'This event is free to attend.' : 'See the registration page for pricing details.' }}
             </p>
             <a :href="event.registration.url" target="_blank" rel="noopener"
-              class="inline-block text-[13px] font-medium p-[9px_20px] bg-[#111827] text-white rounded-[8px] no-underline">
+              class="inline-block text-[15px] font-medium px-[20px] py-[10px] bg-deep text-white rounded-full hover:bg-water">
               Register →
             </a>
           </div>
 
           <!-- Prev/next -->
-          <div class="flex justify-between pt-[24px] border-t-[0.5px] border-t-[#f3f4f6]">
+          <div class="flex justify-between gap-[16px] mt-[24px]">
             <NuxtLink v-if="prevEvent" :to="`/community/events/${prevEvent.slug}`"
-              class="text-[12px] text-[#6b7280] no-underline max-w-[200px]">
+              class="text-[15px] font-medium text-water max-w-[260px]">
               ← {{ prevEvent.title }}
             </NuxtLink>
             <span v-else></span>
             <NuxtLink v-if="nextEvent" :to="`/community/events/${nextEvent.slug}`"
-              class="text-[12px] text-[#6b7280] no-underline max-w-[200px] text-right">
+              class="text-[15px] font-medium text-water max-w-[260px] text-right">
               {{ nextEvent.title }} →
             </NuxtLink>
           </div>
         </article>
 
         <!-- Sidebar -->
-        <aside class="pt-[68px]">
+        <aside class="flex flex-col gap-[16px] min-[900px]:pt-[150px]">
 
           <!-- Quick facts -->
-          <div class="bg-[#f9fafb] rounded-[12px] p-[16px] mb-[20px]">
-            <p class="text-[11px] font-medium tracking-[.06em] uppercase text-muted mb-[12px]">Quick facts</p>
+          <div class="bg-white rounded-[22px] p-[20px_22px]">
+            <p class="m-[0_0_10px] text-[14px] font-semibold text-steel">Quick facts</p>
             <div class="flex flex-col gap-[10px]">
               <div>
-                <p class="text-[11px] text-muted mb-[1px]">Type</p>
-                <p class="text-[12px] font-medium capitalize">{{ event.type }}</p>
+                <p class="m-[0_0_1px] text-[13px] text-steel">Type</p>
+                <p class="m-0 text-[15px] font-medium capitalize">{{ event.type }}</p>
               </div>
               <div>
-                <p class="text-[11px] text-muted mb-[1px]">Date</p>
-                <p class="text-[12px] font-medium">{{ fmtDate(event.start, event.end) }}</p>
+                <p class="m-[0_0_1px] text-[13px] text-steel">Date</p>
+                <p class="m-0 text-[15px] font-medium">{{ fmtDate(event.start, event.end) }}</p>
               </div>
               <div v-if="event.location">
-                <p class="text-[11px] text-muted mb-[1px]">Format</p>
-                <p class="text-[12px] font-medium capitalize">{{ event.location.mode }}</p>
+                <p class="m-[0_0_1px] text-[13px] text-steel">Format</p>
+                <p class="m-0 text-[15px] font-medium capitalize">{{ event.location.mode }}</p>
               </div>
               <div v-if="event.location?.city">
-                <p class="text-[11px] text-muted mb-[1px]">Location</p>
-                <p class="text-[12px] font-medium">{{ event.location.city }}</p>
+                <p class="m-[0_0_1px] text-[13px] text-steel">Location</p>
+                <p class="m-0 text-[15px] font-medium">{{ event.location.city }}</p>
               </div>
             </div>
           </div>
 
           <!-- Mentioned in newsletters -->
-          <div v-if="event.newsletter_source?.length" class="mb-[20px]">
-            <p class="text-[11px] font-medium tracking-[.06em] uppercase text-muted mb-[10px]">In the newsletter</p>
+          <div v-if="event.newsletter_source?.length" class="bg-white rounded-[22px] p-[20px_22px]">
+            <p class="m-[0_0_10px] text-[14px] font-semibold text-steel">In the newsletter</p>
             <div class="flex flex-col gap-[6px]">
               <NuxtLink v-for="slug in event.newsletter_source" :key="slug"
                 :to="`/community/newsletter/${slug}`"
-                class="text-[12px] text-[#6b7280] no-underline flex items-center gap-[4px]">
-                <span class="w-[5px] h-[5px] rounded-[50%] bg-[#1D9E75] shrink-0"></span>
+                class="text-[15px] text-water flex items-center gap-[6px]">
+                <span class="w-[6px] h-[6px] rounded-[50%] bg-water shrink-0"></span>
                 {{ slug.replace('-', ' ').replace(/(\d{4})\s(\w+)/, '$2 $1') }}
               </NuxtLink>
             </div>
           </div>
 
           <!-- Audience -->
-          <div v-if="event.audience?.length" class="mb-[20px]">
-            <p class="text-[11px] font-medium tracking-[.06em] uppercase text-muted mb-[10px]">Audience</p>
+          <div v-if="event.audience?.length" class="bg-white rounded-[22px] p-[20px_22px]">
+            <p class="m-[0_0_10px] text-[14px] font-semibold text-steel">Audience</p>
             <div class="flex flex-col gap-[4px]">
-              <span v-for="a in event.audience" :key="a" class="text-[12px] text-[#6b7280] capitalize">{{ a }}</span>
+              <span v-for="a in event.audience" :key="a" class="text-[15px] capitalize">{{ a }}</span>
             </div>
           </div>
 
           <!-- Nearby events -->
-          <div v-if="prevEvent || nextEvent" class="mb-[20px]">
-            <p class="text-[11px] font-medium tracking-[.06em] uppercase text-muted mb-[10px]">Other events</p>
-            <div class="flex flex-col gap-[8px]">
-              <NuxtLink v-if="prevEvent" :to="`/community/events/${prevEvent.slug}`"
-                class="no-underline">
-                <p class="text-[12px] text-[#6b7280] leading-[1.35]">← {{ prevEvent.title }}</p>
-                <p class="text-[11px] text-muted">{{ fmtShort(prevEvent.start) }}</p>
+          <div v-if="prevEvent || nextEvent" class="bg-white rounded-[22px] p-[20px_22px]">
+            <p class="m-[0_0_10px] text-[14px] font-semibold text-steel">Other events</p>
+            <div class="flex flex-col gap-[10px]">
+              <NuxtLink v-if="prevEvent" :to="`/community/events/${prevEvent.slug}`" class="group">
+                <p class="m-0 text-[15px] font-medium leading-[1.35] group-hover:text-water">← {{ prevEvent.title }}</p>
+                <p class="m-0 text-[13px] text-steel">{{ fmtShort(prevEvent.start) }}</p>
               </NuxtLink>
-              <NuxtLink v-if="nextEvent" :to="`/community/events/${nextEvent.slug}`"
-                class="no-underline">
-                <p class="text-[12px] text-[#6b7280] leading-[1.35]">{{ nextEvent.title }} →</p>
-                <p class="text-[11px] text-muted">{{ fmtShort(nextEvent.start) }}</p>
+              <NuxtLink v-if="nextEvent" :to="`/community/events/${nextEvent.slug}`" class="group">
+                <p class="m-0 text-[15px] font-medium leading-[1.35] group-hover:text-water">{{ nextEvent.title }} →</p>
+                <p class="m-0 text-[13px] text-steel">{{ fmtShort(nextEvent.start) }}</p>
               </NuxtLink>
             </div>
           </div>
