@@ -149,9 +149,15 @@ Fonts: `Schibsted Grotesk` (headings), `Hanken Grotesk` (body), `Space Mono` (la
 
 Colors: ink `#15212B`, navy `#0F2E44`, navy-deep `#0A2032`, water `#1F6FB2`,
 water-bright `#2A86C9`, water-soft `#7FC0EE`, clay `#C0603C` (accent), paper `#FBFAF7`
-(page background), sand `#F3EEE4` (panel background), muted `#5C6E78`. Category colors
+(page background until Open Water step 1; many sections still paint it), sand `#F3EEE4` (panel background), muted `#5C6E78`. Category colors
 are `oklch()` values in `composables/useCategoryColor.ts`.
+
+**Open Water (direction C, Jordan 12 December 2026)**, applied one section per PR, so both sets live side by side
+until every section is converted: font `DM Sans` (`font-dm`); ground `#F3F7F8` (page background since step 1, set on the wrapper in `app.vue`), deep
+`#12303F` (text), steel `#4A6170` (secondary text), pool `#DCEEFA` (highlight); not `slate` or `sky`, which would replace Tailwind's scales of those names; white tiles and cards, rounded 22px
+(28px for large ones). The plan is in `agent/reports/261212_visual-directions.md`.
 
 `app.vue` wraps every page with `AppHeader`, `NuxtPage` and `AppFooter`. Pages contain
 no nav or footer markup. Nav has five items: About, Data & Computing, Learn & Train,
-Community, Hire CUAHSI.
+Community, Hire CUAHSI. Each but Hire CUAHSI opens a panel of its pages; the list is `siteMenu` in
+`composables/useSiteMenu.ts`, the one place to change a menu entry.

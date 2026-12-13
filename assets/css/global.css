@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { font-family: 'Hanken Grotesk', sans-serif; color: #15212B; background: #FBFAF7; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Hanken Grotesk', sans-serif; color: #15212B; background: #F3F7F8; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 ::selection { background: #C0603C; color: #fff; }
 
