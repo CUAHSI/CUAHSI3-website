@@ -85,6 +85,8 @@ for (const [name, route, label] of [['home newsletter box', '/', /^Subscribe$/],
   page.on('request', r => reqs.push(r.method() + ' ' + new URL(r.url()).pathname))
   await go(page, route); const before = new URL(page.url()).pathname + new URL(page.url()).search; reqs.length = 0
   const b = page.getByRole('button', { name: label }).first()
+  // both are gone now (home's Subscribe is a link, the hire form went in org PR 227): record that rather than wait and throw
+  if (!(await b.count())) { obs[name] = { button_on_page: false }; await page.context().close(); continue }
   await b.scrollIntoViewIfNeeded(); await b.click({ noWaitAfter: true }); await page.waitForTimeout(1500)
   obs[name] = { clicked_with_empty_fields: true, requests_after_click: reqs.filter(r => !/\.(js|css|woff2?|png|jpg|svg)$/.test(r)), url_changed: before !== new URL(page.url()).pathname + new URL(page.url()).search, outward_requests_refused: page.external, visible_message_after_click: await page.getByText(/thank|received|sent|success|subscribed/i).count() }
   await page.context().close()
@@ -98,8 +100,9 @@ for (const [name, route, label] of [['home newsletter box', '/', /^Subscribe$/],
   await go(page, '/community/jobs'); obs['jobs /community/jobs'] = { post_a_job_links: await page.locator('a[href*=jotform]').evaluateAll(a => [...new Set(a.map(x => new URL(x.href).hostname + new URL(x.href).pathname.replace(/\d{10,}/, '<id>')))]), job_cards: await page.locator('main a[target=_blank]').count() }
   await go(page, '/about/documents'); obs['documents /about/documents'] = { links: await page.locator('main a[href$=".pdf"]').count(), distinct_pdf_links: await page.locator('main a[href$=".pdf"]').evaluateAll(a => new Set(a.map(x => x.getAttribute('href'))).size), first_five: await page.locator('main a[href$=".pdf"]').evaluateAll(a => a.slice(0, 5).map(x => x.getAttribute('href'))) }
   await go(page, '/learn-train/cyberseminars')
+  // one card per seminar in the page's grid, each with its title as an h2 (the card-lift class this once counted went with the Open Water look)
   const playSel = '[aria-label^="Play video:"]', play = page.locator(playSel).first()
-  obs['recordings /learn-train/cyberseminars'] = { seminars_on_page: await page.locator('main [class*="card-lift"]').count(), play_controls: await page.locator(playSel).count() }
+  obs['recordings /learn-train/cyberseminars'] = { seminars_on_page: await page.locator('main .grid > div h2').count(), play_controls: await page.locator(playSel).count() }
   if (await play.count()) { await play.click(); await page.waitForTimeout(800); obs['recordings /learn-train/cyberseminars'].iframe_after_click = await page.locator('iframe').evaluateAll(f => f.map(x => new URL(x.src).hostname)) ; obs['recordings /learn-train/cyberseminars'].outward_requests_refused = page.external }
   await page.context().close()
 }
