@@ -9,3 +9,4 @@
 261212 | task/open-water-foundation | defect | Escape in the phone menu dropped focus to the page; now returns to the menu button; a link to the current page left the panel open; any link click now closes it; caught: reviewer
 261212 | task/open-water-foundation | defect | tokens named slate and sky replaced Tailwind's slate and sky scales; renamed steel and pool; current-page marks missed trailing-slash paths; caught: reviewer
 261212 | task/open-water-foundation | defect | at 960px the pill's labels wrapped to two lines; phone menu below 1080px, labels nowrap; caught: self-check
+261212 | task/open-water-foundation | pr | opened CUAHSI/CUAHSI3-website#197
