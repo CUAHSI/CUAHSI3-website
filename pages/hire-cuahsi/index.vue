@@ -6,9 +6,9 @@ useHead({
 
 // Issue 9: institution lookup replaces the plain toggle.
 // Member roster: the registry, through composables/useMembers.ts.
-type Member = { name: string }
-const { names: memberNames } = await useMembers()
-const memberInstitutions = computed<Member[]>(() => [...memberNames.value].sort().map(name => ({ name })))
+type Member = { name: string; aliases?: string[] }
+const { institutions: memberRegistry } = await useMembers()
+const memberInstitutions = computed<Member[]>(() => memberRegistry.value)
 
 const institutionQuery = ref('')
 const matchedInstitution = ref<Member | null>(null)
@@ -16,11 +16,28 @@ const showLookupResults = ref(false)
 const useLegacyToggle = ref(false) // no-JS fallback path
 const isMember = ref(false) // drives the legacy toggle only
 
-const lookupMatches = computed(() => {
-  if (!institutionQuery.value.trim()) return []
-  const q = institutionQuery.value.toLowerCase()
-  // Every match, in a list that scrolls (it was cut at the first 8 with no sign of the rest)
-  return memberInstitutions.value.filter(i => i.name.toLowerCase().includes(q))
+// Every match, in a list that scrolls (it was cut at the first 8 with no sign of the rest). Ranked (Jordan, 13 December 2026):
+// names that start with the text first, then names with a word that starts with it, then the rest; A to Z within each. A
+// member's other names in the registry (aliases: "Penn State", "UNC Charlotte") are tried only when the name does not match,
+// and the list then says which one matched.
+type LookupMatch = Member & { via?: string }
+const lookupMatches = computed<LookupMatch[]>(() => {
+  const q = institutionQuery.value.trim().toLowerCase()
+  if (!q) return []
+  const wordStart = new RegExp(`(^|[^a-z0-9])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`)
+  const rank = (text: string) => {
+    const t = text.toLowerCase()
+    return t.startsWith(q) ? 0 : wordStart.test(t) ? 1 : t.includes(q) ? 2 : 3
+  }
+  return memberInstitutions.value
+    .map(m => {
+      let best = rank(m.name); let via: string | undefined
+      if (best === 3) for (const a of m.aliases ?? []) { const r = rank(a); if (r < best) { best = r; via = a } }
+      return { m, best, via }
+    })
+    .filter(x => x.best < 3)
+    .sort((a, b) => a.best - b.best || a.m.name.localeCompare(b.m.name))
+    .map(x => ({ ...x.m, via: x.via }))
 })
 
 const isMemberConfirmed = computed(() => !!matchedInstitution.value || (useLegacyToggle.value && isMember.value))
@@ -152,7 +169,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
               <div class="max-h-[320px] overflow-y-auto overscroll-contain">
               <button v-for="m in lookupMatches" :key="m.name" @click="selectInstitution(m)"
                 class="block w-full text-left p-[10px_14px] text-[15px] bg-white border-b border-b-[rgba(18,48,63,.12)] last:border-b-0 cursor-pointer hover:bg-ground">
-                {{ m.name }}
+                {{ m.name }}<span v-if="m.via" class="text-[13px] text-steel"> · matches “{{ m.via }}”</span>
               </button>
               </div>
             </div>

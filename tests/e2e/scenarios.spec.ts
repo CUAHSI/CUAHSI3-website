@@ -199,7 +199,7 @@ test('hire CUAHSI: the member lookup confirms a member, and offers membership fo
   await box.fill('Utah')
   const match = page.locator('main button', { hasText: /Utah/ }).first()
   await expect(match).toBeVisible()
-  const name = (await match.innerText()).trim()
+  const name = (await match.innerText()).split(' · matches ')[0].trim() // without a matched other name, if one is shown
   await match.click()
   await expect(page.getByText(`✓ ${name} — member institution`)).toBeVisible()
 })
@@ -215,6 +215,8 @@ test('hire CUAHSI: the member lookup lists every match and closes when left', as
   const matches = page.locator('main button', { hasText: /University/ })
   await expect(matches.first()).toBeVisible()
   expect(await matches.count(), 'matches for "University"').toBeGreaterThan(8)
+  // Ranked (Jordan, 13 December 2026): names that start with the text come first
+  await expect(matches.first()).toHaveText(/^University/)
   await page.keyboard.press('Escape')
   await expect(matches.first()).toBeHidden()
   await expect(box).toBeFocused()
@@ -222,6 +224,9 @@ test('hire CUAHSI: the member lookup lists every match and closes when left', as
   await expect(matches.first()).toBeVisible()
   await page.getByRole('heading', { level: 1 }).click()
   await expect(matches.first()).toBeHidden()
+  // A member's other name in the registry finds it, and the list says which name matched
+  await box.fill('Penn State')
+  await expect(page.locator('main button', { hasText: 'Pennsylvania State University' })).toContainText('Penn State')
   expect(errors, 'page errors').toEqual([])
 })
 
