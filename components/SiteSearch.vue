@@ -151,14 +151,12 @@ const quickLinks = [
 
 <template>
   <div>
-    <!-- Trigger -->
-    <button ref="triggerEl" type="button" aria-haspopup="dialog" @click="open"
-      class="flex items-center gap-[6px] p-[4px_10px] border-[0.5px] border-[#e5e7eb] rounded-[6px] bg-white cursor-pointer text-muted text-[12px]">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+    <!-- Trigger: the round white button in the header (Open Water look) -->
+    <button ref="triggerEl" type="button" aria-haspopup="dialog" aria-label="Search" @click="open"
+      class="flex items-center justify-center w-[48px] h-[48px] rounded-full bg-white cursor-pointer text-deep">
+      <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" />
       </svg>
-      <span>Search</span>
-      <span class="hidden md:inline text-[10px] text-[#6b7280] ml-[2px]">⌘K</span>
     </button>
 
     <Teleport to="body">

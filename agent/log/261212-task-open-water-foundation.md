@@ -1,0 +1,12 @@
+261212 | task/open-water-foundation | start | by: Jordan Read; Phase 2, step 1 of the Open Water redesign (direction C, agent/reports/261212_visual-directions.md): DM Sans and the C colour tokens, page ground, the pill header with opening menus (option B), the light footer
+261212 | task/open-water-foundation | note | Jordan, 12 December 2026: chose direction C (Open Water) after judging the menu mock-up (options B + A) "the same type of thinking for design"; said the problem is "the layout and visual style"
+261212 | task/open-water-foundation | intervention | Jordan rejected the B + A menu mock-up as "the same type of thinking for design"; the agent had offered layout fixes when the complaint was the look
+261212 | task/open-water-foundation | note | Jordan, 12 December 2026: rule 8 yes to DM Sans in nuxt.config.ts and the C colour tokens in tailwind.config.ts; accepted a mixed look while sections are converted one PR at a time; asked for the menu labels doc to be updated for staff
+261212 | task/open-water-foundation | note | merged since the last code branch's log: PR 196 (front-matter excerpts)
+261212 | task/open-water-foundation | defect | the page background change did not show: app.vue's wrapper paints bg-paper over the body; moved to the wrapper (bg-ground); caught: reviewer
+261212 | task/open-water-foundation | defect | Member Portal added as a new footer link, against the deliberate oddity and the open roadmap decision; removed, kept in the phone menu as before; caught: reviewer
+261212 | task/open-water-foundation | defect | menu panel came after every header button in focus order and stayed open when focus left it; each panel now follows its button and closes when focus leaves its section; caught: reviewer
+261212 | task/open-water-foundation | defect | Escape in the phone menu dropped focus to the page; now returns to the menu button; a link to the current page left the panel open; any link click now closes it; caught: reviewer
+261212 | task/open-water-foundation | defect | tokens named slate and sky replaced Tailwind's slate and sky scales; renamed steel and pool; current-page marks missed trailing-slash paths; caught: reviewer
+261212 | task/open-water-foundation | defect | at 960px the pill's labels wrapped to two lines; phone menu below 1080px, labels nowrap; caught: self-check
+261212 | task/open-water-foundation | pr | opened CUAHSI/CUAHSI3-website#197

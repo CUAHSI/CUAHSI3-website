@@ -21,11 +21,18 @@ export default {
         sand:         '#F3EEE4',
         muted:        '#5C6E78',
         line:         'rgba(15,33,43,0.10)',
+        // Open Water (direction C, Jordan 12 December 2026): the new look, applied section by section. Names that are not
+        // Tailwind palettes: a key here such as `slate` would replace Tailwind's whole slate-50..950 scale.
+        ground:       '#F3F7F8',
+        deep:         '#12303F',
+        steel:        '#4A6170',
+        pool:         '#DCEEFA',
       },
       fontFamily: {
         display: ['"Schibsted Grotesk"', 'sans-serif'],
         body:    ['"Hanken Grotesk"', 'sans-serif'],
         mono:    ['"Space Mono"', 'monospace'],
+        dm:      ['"DM Sans"', 'sans-serif'],
       },
       borderRadius: {
         card: '14px',
