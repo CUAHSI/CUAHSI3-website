@@ -314,3 +314,19 @@ test('an address with no page answers 404 and says so', async ({ page, baseURL }
   expect(res?.status()).toBe(404)
   await expect(page.getByText(/not found/i).first()).toBeVisible()
 })
+
+// Footgun 21 (13 December 2026): a link in content markdown to a file the site serves (an annual-report PDF, a full-size
+// picture) was routed inside the app, which has no page there, so a click showed the 404 page. The browser must fetch the
+// file itself. Here the Virtual University map, whose link opens the full-size picture.
+test('a content link to a file loads the file, not the 404 page', async ({ page, baseURL }) => {
+  await open(page, baseURL, '/learn-train/programs/virtual-university/')
+  const link = page.locator('main .ow-prose a[href$=".png"]').first()
+  const href = await link.getAttribute('href')
+  expect(href, 'the map links to its full-size picture').toMatch(/^\/program-images\/.+\.png$/)
+  const [res] = await Promise.all([
+    page.waitForResponse(r => new URL(r.url()).pathname === href && r.request().resourceType() === 'document'),
+    link.click()
+  ])
+  expect(res.status()).toBe(200)
+  expect(res.headers()['content-type']).toMatch(/^image\/png/)
+})

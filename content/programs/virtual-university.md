@@ -26,7 +26,7 @@ Because the CVU is built on a reciprocal teaching model, only students from part
 
 [![Map of the 28 universities that have taken part in the CUAHSI Virtual University, joined by blue lines. Each university is a dark dot sized by its students from 2017 to 2025, ringed in orange because its faculty have taught a module. Lines join a teaching university to the universities of that module's students, heavier with more enrolments. The largest dots are Wisconsin–Madison, Washington, Utah State, and Nevada, Reno with DRI, drawn as one dot. Boise State, Kansas, Virginia Tech, Kent State, Indiana, Zurich, Michigan State and UC Santa Barbara follow. The others are Delaware, Nevada, Las Vegas, Buffalo, Penn State, San Diego State, Tulane, Idaho, Florida, Old Dominion, Oregon State, Auburn, Northern Arizona, Alaska, Arizona and UCLA. Alaska and Zurich sit off the map's edge.](/program-images/virtual-university-map.png)](/program-images/virtual-university-map-full.png)
 
-*Every university that has taken part, 2017 to 2026: 457 students took 1,143 modules between 2017 and 2025, and faculty at all 28 universities have taught. Select the map to open it at full size.*
+*Every university that has taken part, 2017 to 2026: between 2017 and 2025, 457 students made 1,143 module enrolments, and faculty at all 28 universities have taught. Select the map to open it at full size.*
 
 ## For faculty
 

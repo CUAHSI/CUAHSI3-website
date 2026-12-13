@@ -121,6 +121,12 @@ what is unverified) in `docs/footguns.md`. Check the changed files against every
     `clearTimeout`, `clearInterval`, `window.`, `document.`, `localStorage`, `sessionStorage`, `navigator.`, `alert(` or `fetch(`. It does
     not see an expression split across lines, a single-quoted attribute, `window?.`, or other globals (`location.`, `history.`,
     `globalThis`); a string that ends a sentence with "window." or "document." is a false alarm.
+21. **A link in content markdown to a file the site serves opens the 404 page, and the build passes.** The content module renders
+    every markdown link as a `NuxtLink`, which routes a site path inside the app; `/documents/annual-reports/annual-report-2025.pdf`
+    or `/program-images/x.png` has no page there, so a click shows the 404 page, though the file is served (a typed address or
+    a reload loads it). `components/content/ProseA.vue` replaces the module's link and renders a plain `<a>` for a path whose last
+    part has an extension. Keep that branch if you change it. The smoke test's scenario "a content link to a file loads the file"
+    clicks one (the Virtual University map); the link check does not see this (the target exists).
 
 ## Layout: never put `grid-template-columns` in a `style` attribute
 

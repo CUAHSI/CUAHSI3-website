@@ -188,3 +188,17 @@ Every one of these cost real debugging time. Most failed silently; the third is 
     failed the old page and passed the fixed one; in a test file it flagged `@click="window.scrollTo(0,0)"`, `{{ localStorage.x }}` and
     `v-if="window.innerWidth > 640"`, and not `mywindow.x`, `doTimeout()`, `{{ windowSize }}`, `xlink:href` or `xml:lang`. It was tested
     with macOS awk only; CI runs on ubuntu-latest, whose awk was not tried locally.
+
+21. **A link in content markdown to a file the site serves opens the 404 page, and the build passes.** Found on 13 December 2026 by
+    Jordan, on PR 210's deploy preview: selecting the Virtual University map, linked to its full-size picture, showed "We can't find
+    that page." The picture was served (status 200 at that address). `@nuxtjs/mdc`'s `ProseA` renders every markdown link as a
+    `NuxtLink`, so a click on a site path is a client-side route change, and the router has no page for a `.png` or `.pdf`. The same
+    held for every markdown link to a file: 23 links in 22 files that day, namely 15 to the 2024 and 2025 annual reports (14 impact
+    stories), 6 to other PDFs (the data management guide, three news items, the November 2026 newsletter and the near-surface
+    geophysics story) and 2 to pictures (this map and the skills certificate schedule); PR 207's preview, from before the site had its own 404 page, showed Nuxt's default
+    404 for the annual report the same way, so the fault predates that page. The link check passes, because each target exists;
+    the smoke test never clicks a content link. The change in PR 210: `components/content/ProseA.vue` renders a plain `<a>` for a site path
+    whose last part has an extension. Its pattern matches all 23 file links and none of the 154 links to pages (images, which do not
+    go through this component, were left out of the count). A scenario test clicks the map and expects the browser to fetch the
+    picture as a document; it passed at 390 and 1280 with the component and failed at both without it (timed out waiting for the request). No `verify.sh` check: the fix
+    is one component, and the test covers it.
