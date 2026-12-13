@@ -54,7 +54,7 @@ const unit = computed(() => view.value[2] / pixelWidth.value)   // SVG units per
 // dots shrink with the drawing on a narrow screen (half size on a phone), so the groups still read
 const dotScale = computed(() => Math.min(1, Math.max(0.5, pixelWidth.value / 1120)))
 const dotRadius = (n: Node) => (n.role === 'co-author' ? 3 : 5) * dotScale.value * unit.value
-const colour = (n: Node) => (n.role === 'pi' ? '#0F2E44' : n.role === 'co-pi' ? '#1F6FB2' : '#C0603C')
+const colour = (n: Node) => (n.role === 'pi' ? '#12303F' : n.role === 'co-pi' ? '#1F6FB2' : '#C0603C')
 
 const animating = ref(false)
 // Names' widths: estimated from their length until the font has loaded in the browser, then measured with it (12 px, weight 600).
@@ -143,7 +143,10 @@ onMounted(() => {
   measure()
   resize = new ResizeObserver(measure)
   const ctx = document.createElement('canvas').getContext('2d')
-  if (ctx) document.fonts.ready.then(() => { ctx.font = '600 12px "Hanken Grotesk", sans-serif'; measureText.value = (t: string) => ctx.measureText(t).width })
+  // DM Sans has an optical-size axis: the labels pin it at 12 (the class on <text> below), the size measured here, so a
+  // label's drawn width matches this measure at every zoom (unpinned, it drifted up to 9% on a phone). load() asks for the
+  // face itself; fonts.ready alone only waits for loads already under way.
+  if (ctx) document.fonts.load('600 12px "DM Sans"').catch(() => {}).then(() => { ctx.font = '600 12px "DM Sans", sans-serif'; measureText.value = (t: string) => ctx.measureText(t).width })
   if (svg.value) resize.observe(svg.value)
 })
 onBeforeUnmount(() => { resize?.disconnect(); cancelAnimationFrame(frame); clearTimeout(finish) })
@@ -152,19 +155,19 @@ onBeforeUnmount(() => { resize?.disconnect(); cancelAnimationFrame(frame); clear
 <template>
   <figure class="m-0">
     <div class="mb-[14px]" role="group" aria-label="Highlight the people of an observatory or cluster">
-      <p class="font-['Hanken_Grotesk'] text-[14px] leading-[1.55] text-muted m-[0_0_8px]">Highlight the people of an observatory or cluster (choose several to see how they worked together):</p>
+      <p class="text-[14px] leading-[1.55] text-steel m-[0_0_8px]">Highlight the people of an observatory or cluster (choose several to see how they worked together):</p>
       <ul class="list-none p-0 m-0 flex flex-wrap gap-[6px]">
         <li v-for="b in siteButtons" :key="b.site">
           <button type="button" :aria-pressed="selected.includes(b.site)" :aria-label="`${b.name}, ${b.count} people`" @click="toggle(b.site)"
-            :class="selected.includes(b.site) ? 'bg-water text-white' : 'bg-[rgba(31,111,178,.09)] text-navy'"
-            class="font-['Hanken_Grotesk'] text-[13px] leading-[normal] rounded-[999px] p-[5px_12px] border-0 cursor-pointer">{{ b.name }} <span class="opacity-70">{{ b.count }}</span></button>
+            :class="selected.includes(b.site) ? 'bg-deep text-white' : 'bg-white text-deep'"
+            class="text-[13px] leading-[normal] rounded-[999px] p-[5px_12px] border-0 cursor-pointer">{{ b.name }} <span class="opacity-70">{{ b.count }}</span></button>
         </li>
         <li>
           <!-- always present, and marked unavailable (aria-disabled, not disabled) when nothing is highlighted: a disabled button loses
                keyboard focus, so pressing it would drop the reader's place -->
           <button type="button" :aria-disabled="!selected.length" @click="selected = []"
             :class="selected.length ? 'cursor-pointer' : 'opacity-40 cursor-default'"
-            class="font-['Hanken_Grotesk'] text-[13px] leading-[normal] rounded-[999px] p-[5px_12px] border border-[rgba(15,33,43,.2)] bg-white text-navy">Show everyone</button>
+            class="text-[13px] leading-[normal] rounded-[999px] p-[5px_12px] border border-steel bg-white text-deep">Show everyone</button>
         </li>
       </ul>
     </div>
@@ -181,15 +184,15 @@ onBeforeUnmount(() => { resize?.disconnect(); cancelAnimationFrame(frame); clear
         <circle v-for="n in nodes" :key="n.id" :cx="n.x" :cy="n.y" :r="dotRadius(n)" :fill="colour(n)"
           :fill-opacity="(current === null || n.group === current ? 1 : 0.35) * (isOn(n) ? 1 : 0.15)" />
         <text v-for="l in labels" :key="`${current}-${l.i}`" :x="l.x" :y="l.y" :text-anchor="l.anchor" :font-size="12 * unit"
-          font-family="Hanken Grotesk, sans-serif" font-weight="600" fill="#15212B" :stroke="'#fff'" :stroke-width="3 * unit"
-          paint-order="stroke">{{ l.text }}</text>
+          font-family="DM Sans, sans-serif" font-weight="600" fill="#12303F" :stroke="'#fff'" :stroke-width="3 * unit"
+          paint-order="stroke" class="[font-variation-settings:'opsz'_12]">{{ l.text }}</text>
       </svg>
     </div>
-    <figcaption class="mt-[12px] font-['Hanken_Grotesk'] text-[14px] leading-[1.55] text-muted max-w-[720px]">
+    <figcaption class="mt-[12px] text-[14px] leading-[1.55] text-steel max-w-[720px]">
       <span aria-live="polite">{{ caption }}</span>
       <span v-if="current !== null" class="block">Escape returns to the whole network; the arrow keys move to the next group.</span>
       <span class="block mt-[6px]">
-        <span class="inline-block w-[10px] h-[10px] rounded-full bg-[#0F2E44] align-middle mr-[4px]"></span>PI
+        <span class="inline-block w-[10px] h-[10px] rounded-full bg-[#12303F] align-middle mr-[4px]"></span>PI
         <span class="inline-block w-[10px] h-[10px] rounded-full bg-[#1F6FB2] align-middle ml-[12px] mr-[4px]"></span>co-PI
         <span class="inline-block w-[8px] h-[8px] rounded-full bg-[#C0603C] align-middle ml-[12px] mr-[4px]"></span>co-author
       </span>

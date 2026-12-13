@@ -146,7 +146,7 @@ const srNote = computed(() => {
       <p v-if="error" role="alert" class="text-[12.5px] leading-[1.35] text-[#9a3412] m-0">{{ error }}</p>
       <p v-else class="text-[12.5px] leading-[1.35] text-steel m-0">{{ saved ? `You have a gage saved${preferred ? ', ' + gage.id : ''}. Enter another number to change it, or clear it to go back to the automatic gage.` : 'Shown here on your future visits. Saved in this browser only.' }}</p>
       <div class="flex items-center gap-[12px] text-[13px] leading-[normal] mt-auto">
-        <button type="submit" :disabled="busy" class="font-bold text-water underline">{{ busy ? 'Checking…' : 'Save' }}</button>
+        <button type="submit" :disabled="busy" class="font-semibold text-water underline">{{ busy ? 'Checking…' : 'Save' }}</button>
         <button type="button" class="text-steel underline" @click="closeEditor">Cancel</button>
         <button v-if="saved" type="button" class="text-steel underline ml-auto" @click="clear">Clear</button>
       </div>

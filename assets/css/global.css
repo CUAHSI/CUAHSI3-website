@@ -1,14 +1,9 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { font-family: 'Hanken Grotesk', sans-serif; color: #15212B; background: #F3F7F8; -webkit-font-smoothing: antialiased; }
+body { font-family: 'DM Sans', sans-serif; color: #12303F; background: #F3F7F8; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-::selection { background: #C0603C; color: #fff; }
-
-/* Card hover + arrow-link interactions, used site-wide */
-.card-lift { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-.card-lift:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(15,46,68,.35); }
-.arrow-row:hover .arr { transform: translateX(5px); }
-.arr { transition: transform .18s ease; display: inline-block; }
+/* pool with deep text: shows on the white and pale pages and on the deep panels and buttons (white text) alike */
+::selection { background: #DCEEFA; color: #12303F; }
 
 /* Live pulse animation (homepage gauge card) */
 @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
@@ -37,36 +32,6 @@ a { color: inherit; text-decoration: none; }
 .newsletter-prose h2 ~ :not(h2):not(h3) { margin-left: 18px; }
 /* An h4 and what follows it are grouped in .nl-sub by the issue page; the text under the h4 is indented once more. */
 .newsletter-prose .nl-sub > :not(h4) { margin-left: 18px; }
-
-/* Research data management guide (no users since step 4): heading and text rules plus what a long guide needs (numbered lists, tables, h4, images). */
-.guide-prose h2 { font: 700 18px/1.3 'Schibsted Grotesk'; color: #0F2E44; margin: 28px 0 10px; letter-spacing: -.008em; }
-.guide-prose h3 { font: 600 15px/1.3 'Hanken Grotesk'; color: #15212B; margin: 18px 0 6px; }
-.guide-prose h4 { font: 600 14px/1.3 'Hanken Grotesk'; color: #15212B; margin: 14px 0 6px; }
-.guide-prose p { font: 400 15px/1.75 'Hanken Grotesk'; color: #3a4d57; margin-bottom: 14px; }
-.guide-prose a { color: #1F6FB2; overflow-wrap: anywhere; }
-.guide-prose a:hover { text-decoration: underline; }
-.guide-prose ul, .guide-prose ol { padding-left: 22px; margin-bottom: 14px; }
-.guide-prose li { font: 400 15px/1.65 'Hanken Grotesk'; color: #3a4d57; margin-bottom: 5px; }
-.guide-prose ul > li { list-style: disc; }
-.guide-prose ol > li { list-style: decimal; }
-.guide-prose strong { font-weight: 600; color: #15212B; }
-.guide-prose table { display: block; overflow-x: auto; border-collapse: collapse; margin-bottom: 14px; max-width: 100%; }
-.guide-prose th, .guide-prose td { font: 400 14px/1.5 'Hanken Grotesk'; color: #3a4d57; border: 1px solid rgba(15,33,43,.15); padding: 6px 10px; text-align: left; vertical-align: top; }
-.guide-prose th { font-weight: 600; color: #15212B; background: rgba(15,33,43,.04); }
-.guide-prose img { max-width: 100%; height: auto; }
-
-/* News articles: the shared prose style above with the news page's own overrides folded in. Before this was
-   one definition here plus a second, conflicting one in pages/community/news/[slug].vue, and the page's won. */
-.news-prose h2 { font-style: normal; font-family: 'Schibsted Grotesk'; font-size: 16px; font-weight: 600; line-height: 1.3; color: #111827; margin: 28px 0 10px; letter-spacing: -.008em; }
-.news-prose h3 { font-style: normal; font-family: 'Hanken Grotesk'; font-size: 14px; font-weight: 600; line-height: 1.3; color: #374151; margin: 20px 0 8px; }
-.news-prose p { font-style: normal; font-family: 'Hanken Grotesk'; font-size: 15px; font-weight: 400; line-height: 1.75; color: #374151; margin-bottom: 16px; }
-.news-prose a { color: #0F7A57; text-decoration: none; }
-.news-prose a:hover { text-decoration: underline; }
-.news-prose ul { padding-left: 20px; margin-bottom: 16px; }
-.news-prose li { font-style: normal; font-family: 'Hanken Grotesk'; font-size: 15px; font-weight: 400; line-height: 1.7; color: #374151; margin-bottom: 6px; list-style: disc; }
-.news-prose strong { font-weight: 600; color: #111827; }
-.news-prose em { font-style: italic; color: #6b7280; }
-.news-prose hr { border: none; border-top: 1px solid rgba(15,33,43,.15); margin: 32px 0; }
 
 /* Container padding shrinks on small screens */
 .site-container { padding-left: 40px; padding-right: 40px; }

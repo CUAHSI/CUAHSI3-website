@@ -178,7 +178,7 @@ const quickLinks = [
               placeholder="Search highlights, news, team, events…"
               class="flex-1 text-[15px] text-[#111827] bg-transparent" />
             <button type="button" aria-label="Close search" @click="close"
-              class="text-[11px] text-muted border-[0.5px] border-[#e5e7eb] rounded-[4px] p-[2px_6px] bg-white cursor-pointer">
+              class="text-[11px] text-steel border-[0.5px] border-[#e5e7eb] rounded-[4px] p-[2px_6px] bg-white cursor-pointer">
               Esc
             </button>
           </div>
@@ -197,7 +197,7 @@ const quickLinks = [
 
           <!-- No results -->
           <div v-else-if="query.length > 1" class="p-[24px_16px] text-center">
-            <p class="text-[13px] text-muted">
+            <p class="text-[13px] text-steel">
               No results for <strong class="text-[#374151]">{{ query }}</strong>
             </p>
           </div>
@@ -205,7 +205,7 @@ const quickLinks = [
           <!-- Idle: quick links -->
           <div v-else class="p-[16px] flex flex-wrap gap-[6px]">
             <NuxtLink v-for="link in quickLinks" :key="link.to" :to="link.to" @click="reset"
-              class="text-[12px] p-[4px_10px] rounded-[99px] bg-[#f3f4f6] text-muted no-underline">
+              class="text-[12px] p-[4px_10px] rounded-[99px] bg-[#f3f4f6] text-steel no-underline">
               {{ link.label }}
             </NuxtLink>
           </div>

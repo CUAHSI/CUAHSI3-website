@@ -82,22 +82,22 @@ const columns = computed(() => [
 
 <template>
   <section v-if="highlighted.length" aria-labelledby="cz-sample" class="mx-auto site-container max-w-site pt-[56px]">
-    <h2 id="cz-sample" class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-navy tracking-[-.016em] m-[0_0_8px]">The most used: a sample</h2>
-    <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] max-w-[640px] m-[0_0_8px]">
+    <h2 id="cz-sample" class="font-medium text-[28px] leading-[1.1] tracking-[-.02em] m-[0_0_8px]">The most used: a sample</h2>
+    <p class="text-[16px] leading-[1.6] text-steel max-w-[640px] m-[0_0_8px]">
       {{ nf(papers.length) }} of the {{ nf(file?.papers ?? 0) }} papers and {{ nf(datasets.length) }} of the {{ nf(file?.datasets ?? 0) }} datasets,
       <template v-if="ranked">ranked by how much each has been used, from figures gathered on 30 and 31 October 2026.</template>
       <template v-else>chosen by how much each has been used, from figures gathered on 30 and 31 October 2026, and listed by title.</template>
       Dataset downloads are counted from 2019, when most were added to HydroShare. The full lists above hold everything.
     </p>
     <details class="max-w-[640px] m-[0_0_28px]">
-      <summary class="font-['Hanken_Grotesk'] text-[14px] leading-[normal] text-water font-medium cursor-pointer">How they were chosen</summary>
-      <p class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[1.6] text-[#3a4d57] m-[10px_0_8px]">
+      <summary class="text-[14px] leading-[normal] text-water font-medium cursor-pointer">How they were chosen</summary>
+      <p class="text-[14px] leading-[1.6] text-steel m-[10px_0_8px]">
         Papers: at each observatory, the two with the most citations per year; at each network cluster and the Hub, the one with the most.
         Datasets: the ten with the highest score, which is downloads per year plus 100 times citations per year, among datasets at least three
         years old (603 of the 796 then in the list could be scored). Downloads are HydroShare's, counted from 2019, when most were added there;
         citations are DataCite's for datasets and OpenAlex's for papers.
       </p>
-      <p class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[1.6] text-muted m-0">
+      <p class="text-[14px] leading-[1.6] text-steel m-0">
         A network paper is placed in the cluster whose NSF award it credits (the cluster is named in the award's title), and is never one
         already chosen for an observatory.
       </p>
@@ -105,29 +105,29 @@ const columns = computed(() => [
 
     <div class="grid grid-cols-[1fr] gap-[40px] min-[900px]:grid-cols-[repeat(2,minmax(0,1fr))]">
       <div v-for="c in columns" :key="c.id">
-        <h3 class="font-['Schibsted_Grotesk'] font-bold text-[20px] leading-[1.2] text-navy m-[0_0_12px]">
+        <h3 class="font-medium text-[20px] leading-[1.2] m-[0_0_12px]">
           {{ c.heading }}
-          <span class="align-middle ml-[6px] font-mono font-normal text-[11.5px] leading-[normal] tracking-[.02em] text-water bg-[rgba(31,111,178,.09)] rounded-[4px] p-[2px_7px]">{{ c.of }}</span>
+          <span class="align-middle ml-[6px] font-semibold text-[12px] leading-[normal] bg-pool rounded-full p-[2px_9px]">{{ c.of }}</span>
         </h3>
         <div v-for="l in c.lists" :key="l.id" class="mb-[24px] last:mb-0">
-          <h4 v-if="l.label" class="font-mono font-bold tracking-[.1em] uppercase text-muted text-[11px] leading-[normal] m-[0_0_6px]">{{ l.label }}</h4>
+          <h4 v-if="l.label" class="font-semibold text-steel text-[13px] leading-[normal] m-[0_0_6px]">{{ l.label }}</h4>
           <ol role="list" class="list-none p-0 m-0">
             <li v-for="(r, n) in l.items.slice(0, l.show)" :key="r.doi || r.url || r.title" class="flex gap-[10px] py-[9px] border-t border-t-[rgba(15,33,43,.1)]">
-              <span v-if="ranked" class="font-mono text-[11.5px] leading-[1.7] text-muted min-w-[16px]" aria-hidden="true">{{ n + 1 }}</span>
+              <span v-if="ranked" class="text-[13px] leading-[1.55] text-steel min-w-[16px] [font-variant-numeric:tabular-nums]" aria-hidden="true">{{ n + 1 }}</span>
               <span>
-                <a :href="link(r)" target="_blank" rel="noopener" class="font-['Hanken_Grotesk'] text-[14.5px] leading-[1.4] text-navy font-medium rounded-[2px] hover:text-water hover:underline focus-visible:text-water focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water">{{ r.title }}<span aria-hidden="true" class="font-mono text-[11.5px] text-muted">&nbsp;&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
-                <span class="block font-mono text-[11.5px] leading-[1.5] text-muted mt-[2px]">{{ meta(r) }}</span>
+                <a :href="link(r)" target="_blank" rel="noopener" class="text-[14.5px] leading-[1.4] text-deep font-medium rounded-[2px] hover:text-water hover:underline focus-visible:text-water focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water">{{ r.title }}<span aria-hidden="true" class="text-[12px] text-steel">&nbsp;&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+                <span class="block text-[13px] leading-[1.45] text-steel mt-[2px]">{{ meta(r) }}</span>
               </span>
             </li>
           </ol>
           <details v-if="l.items.length > l.show" class="border-t border-t-[rgba(15,33,43,.1)]">
-            <summary class="font-['Hanken_Grotesk'] text-[14px] leading-[normal] text-water font-medium cursor-pointer py-[10px]">Show the other {{ l.items.length - l.show }}</summary>
+            <summary class="text-[14px] leading-[normal] text-water font-medium cursor-pointer py-[10px]">Show the other {{ l.items.length - l.show }}</summary>
             <ol role="list" :start="l.show + 1" class="list-none p-0 m-0">
               <li v-for="(r, n) in l.items.slice(l.show)" :key="r.doi || r.url || r.title" class="flex gap-[10px] py-[9px] border-t border-t-[rgba(15,33,43,.1)]">
-                <span v-if="ranked" class="font-mono text-[11.5px] leading-[1.7] text-muted min-w-[16px]" aria-hidden="true">{{ l.show + n + 1 }}</span>
+                <span v-if="ranked" class="text-[13px] leading-[1.55] text-steel min-w-[16px] [font-variant-numeric:tabular-nums]" aria-hidden="true">{{ l.show + n + 1 }}</span>
                 <span>
-                  <a :href="link(r)" target="_blank" rel="noopener" class="font-['Hanken_Grotesk'] text-[14.5px] leading-[1.4] text-navy font-medium rounded-[2px] hover:text-water hover:underline focus-visible:text-water focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water">{{ r.title }}<span aria-hidden="true" class="font-mono text-[11.5px] text-muted">&nbsp;&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
-                  <span class="block font-mono text-[11.5px] leading-[1.5] text-muted mt-[2px]">{{ meta(r) }}</span>
+                  <a :href="link(r)" target="_blank" rel="noopener" class="text-[14.5px] leading-[1.4] text-deep font-medium rounded-[2px] hover:text-water hover:underline focus-visible:text-water focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water">{{ r.title }}<span aria-hidden="true" class="text-[12px] text-steel">&nbsp;&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+                  <span class="block text-[13px] leading-[1.45] text-steel mt-[2px]">{{ meta(r) }}</span>
                 </span>
               </li>
             </ol>

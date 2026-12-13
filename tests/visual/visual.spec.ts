@@ -41,16 +41,13 @@ for (const r of routes) {
     // The site loads its fonts from Google Fonts. Load every face we use and require that they are ready,
     // otherwise a slow font request changes the page height and the run fails at random (seen in trial runs).
     const fontsReady = await page.evaluate(async () => {
-      const faces = [
-        ...[500, 600, 700, 800].map(w => `${w} 20px "Schibsted Grotesk"`),
-        ...[400, 500, 600, 700].map(w => `${w} 16px "Hanken Grotesk"`),
-        ...[400, 700].map(w => `${w} 12px "Space Mono"`)
-      ]
+      // DM Sans is the site's one typeface since the old fonts were removed (13 December 2026)
+      const faces = [400, 500, 600].map(w => `${w} 16px "DM Sans"`)
       await Promise.all(faces.map(f => document.fonts.load(f, 'AaBbZz09')))
       await document.fonts.ready
       // check() is also true when a family has no @font-face at all, so also require loaded faces per family.
       const loaded = [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/["']/g, ''))
-      return ['Schibsted Grotesk', 'Hanken Grotesk', 'Space Mono'].every(fam => loaded.includes(fam))
+      return ['DM Sans'].every(fam => loaded.includes(fam))
         && faces.every(f => document.fonts.check(f, 'AaBbZz09'))
     })
     expect(fontsReady, 'web fonts did not load (needs network access to Google Fonts)').toBe(true)

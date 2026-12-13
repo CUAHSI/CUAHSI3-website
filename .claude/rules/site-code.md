@@ -61,8 +61,8 @@ what is unverified) in `docs/footguns.md`. Check the changed files against every
     was exact: `grid-cols-N` is `minmax(0,1fr)`, not `1fr`; `items-start` is `flex-start`, not `start`;
     `antialiased` adds a property; the build adds `-webkit-backdrop-filter`. An old `font:` shorthand
     needs `leading-[normal]`, never with an explicit `leading-*` on the same element. For text that had
-    a plain inline `font-family`, write `font-['Hanken_Grotesk']`, not `font-display` / `font-body`
-    (their `sans-serif` fallback changes arrows and ticks). No pattern finds this: check with
+    a plain inline `font-family`, write that family as an arbitrary value (`font-['DM_Sans']`), so the
+    fallback list stays the one the inline style had (a different fallback changes arrows and ticks). No pattern finds this: check with
     `node scripts/style-compare.mjs` and `npm run visual:compare`.
 11. **A build modified a tracked file: `public/robots.txt`.** `@nuxtjs/robots` renames
     `public/robots.txt` to `public/_robots.txt` on every build or dev run. The source lives at
@@ -154,20 +154,20 @@ as mobile-first utilities, with the same breakpoints the old helpers had:
 
 ## Design tokens
 
-Fonts: `Schibsted Grotesk` (headings), `Hanken Grotesk` (body), `Space Mono` (labels).
+One typeface, `DM Sans` (`font-dm`, also the base font on the wrapper in `app.vue` and on `body`; Google Fonts loads
+weights 400, 500 and 600 only, so use `font-medium` or `font-semibold`, not `font-bold`).
 
-Colors: ink `#15212B`, navy `#0F2E44`, navy-deep `#0A2032`, water `#1F6FB2`,
-water-bright `#2A86C9`, water-soft `#7FC0EE`, clay `#C0603C` (accent), paper `#FBFAF7`
-(page background until Open Water step 1; many sections still paint it), sand `#F3EEE4` (panel background), muted `#5C6E78`. Category colors
-are `oklch()` values in `composables/useCategoryColor.ts`.
-
-**Open Water (direction C, Jordan 12 December 2026)**, applied one section per PR, so both sets live side by side
-until every section is converted: font `DM Sans` (`font-dm`); ground `#F3F7F8` (page background since step 1, set on the wrapper in `app.vue`), deep
-`#12303F` (text), steel `#4A6170` (secondary text), pool `#DCEEFA` (highlight); not `slate` or `sky`, which would replace Tailwind's scales of those names; white tiles and cards, rounded 22px
-(28px for large ones). The plan is in `agent/reports/261212_visual-directions.md`.
-Converted sections use `OwTitle` (breadcrumbs, heading, lead; it replaced `PageHero`, removed in step 8), `OwTile` (a photo tile with a white
+Colours (the Open Water look, direction C, Jordan 12 December 2026): ground `#F3F7F8` (page background), deep `#12303F`
+(text), steel `#4A6170` (secondary text), pool `#DCEEFA` (highlight), water `#1F6FB2` (links); not `slate` or `sky`,
+which would replace Tailwind's scales of those names. White tiles and cards, rounded 22px (28px for large ones).
+Category colors are `oklch()` values in `composables/useCategoryColor.ts`. The older fonts (Schibsted Grotesk, Hanken
+Grotesk, Space Mono) and the older palette's Tailwind names (ink, navy, clay, sand, paper, muted and others) were removed
+on 13 December 2026, once no class used them; a few pages still write some old values as hex (`#15212B`, `#0F2E44`,
+`#5C6E78`). `<code>` now takes Tailwind's default monospace stack (it was Space Mono). The plan is in `agent/reports/261212_visual-directions.md`.
+Shared pieces: `OwTitle` (breadcrumbs, heading, lead; it replaced `PageHero`, removed in step 8), `OwTile` (a photo tile with a white
 label card, or a pool text tile), `StatsBand` (white figure tiles) and the `.ow-prose` class for long text (in `assets/css/global.css`).
-Converted: About (step 3); Data & Computing and Critical Zone Science, with the product table `CzProductList` (step 4); Learn & Train, with `CyberseminarCard`, and program photos from `composables/useProgramPhotos.ts` (step 5); Community, with `FilterChip` (all its users) and the newsletter reading style `.newsletter-prose` (step 6); Hire CUAHSI, Support, Contact and the member portal (step 7); the home page, with `GageCard` and `JobsStrip` (step 8). Every page is converted.
+Also `CzProductList`, `CyberseminarCard`, program photos from `composables/useProgramPhotos.ts`, `FilterChip` and the newsletter
+reading style `.newsletter-prose`. Every page was converted section by section (steps 1 to 8, PRs 197 to 204).
 
 `app.vue` wraps every page with `AppHeader`, `NuxtPage` and `AppFooter`. Pages contain
 no nav or footer markup. Nav has five items: About, Data & Computing, Learn & Train,
