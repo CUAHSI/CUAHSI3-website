@@ -10,17 +10,13 @@ useHead({
 })
 </script>
 <template>
-  <div>
-    <PageHero container-class="mx-auto max-w-site p-[64px_40px_52px]"
-      title-class="font-['Schibsted_Grotesk'] font-bold text-[clamp(32px,4vw,48px)] leading-[1.05] tracking-[-.02em] text-navy m-[14px_0_14px]"
-      lead-class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] max-w-[560px]">
-      <template #kicker>About · Code of Conduct</template>
+  <div class="font-dm text-deep">
+    <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'About', to: '/about' }, { label: 'Documents & policies', to: '/about/documents' }, { label: 'Code of Conduct' }]">
       <template #title>Code of Conduct.</template>
       <template #lead>CUAHSI's Code of Conduct provides guiding principles and community standards for all CUAHSI activities and participants.</template>
-      <template #top><SectionNav section="about" fixed /></template>
-    </PageHero>
-    <div class="mx-auto max-w-site p-[52px_40px_80px]">
-      <article class="guide-prose max-w-[760px]">
+    </OwTitle>
+    <div class="mx-auto site-container max-w-site">
+      <article class="ow-prose max-w-[860px] bg-white rounded-[28px] p-[24px] min-[900px]:p-[40px_48px]">
         <h2 id="code-of-conduct"><strong>Code of Conduct<sup>1</sup></strong></h2>
         <h3><strong>Contents</strong></h3>
         <ul>

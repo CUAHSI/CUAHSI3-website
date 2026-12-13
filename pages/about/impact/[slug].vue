@@ -22,43 +22,44 @@ const acknowledgments = computed(() => {
 function fmtDate(d: string) { return new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) }
 </script>
 <template>
-  <div>
+  <div class="font-dm text-deep">
     <div v-if="notFound" class="mx-auto text-center max-w-[720px] p-[80px_40px]">
-      <NuxtLink to="/about/impact" class="font-['Hanken_Grotesk'] font-semibold text-[14px] leading-[normal] text-water">← Back to Impact</NuxtLink>
+      <NuxtLink to="/about/impact" class="text-[15px] font-medium text-water">← Back to Impact</NuxtLink>
     </div>
-    <div v-else-if="item">
-      <PageHero container-class="mx-auto max-w-site p-[52px_40px_48px]"
-        title-class="font-['Schibsted_Grotesk'] font-bold text-[clamp(28px,3.5vw,44px)] leading-[1.1] tracking-[-.018em] text-navy max-w-[760px] m-[0_0_16px]"
-        lead-class="font-['Hanken_Grotesk'] font-normal text-[17px] leading-[1.6] text-[#3a4d57] max-w-[640px]">
-        <template #before>
-          <p class="font-mono text-[11px] text-muted mb-3"><NuxtLink to="/about/impact" class="text-muted">← Impact</NuxtLink></p>
-          <div class="flex items-center gap-3 mb-4">
-            <span class="font-mono font-bold text-white rounded-[5px]" :style="`font-size:11px;background:${useCategoryColor(item.category).color};padding:5px 11px;`">{{ useCategoryColor(item.category).label.toUpperCase() }}</span>
-            <span class="font-mono text-[11px] text-muted">{{ fmtDate(item.date) }}</span>
-          </div>
-        </template>
-        <template #title>{{ item.title }}</template>
-        <template #lead>{{ item.excerpt }}</template>
-      </PageHero>
-      <div class="mx-auto max-w-[760px] p-[52px_40px_80px]">
-        <figure v-if="item.image" class="m-[0_0_32px]">
-          <div class="relative aspect-video overflow-hidden rounded-[12px] border border-[rgba(15,33,43,.1)]" :class="item.image.fit === 'contain' ? 'bg-white' : 'bg-[#e7eef3]'">
-            <StoryImage :image="item.image" eager />
-          </div>
-          <figcaption v-if="item.image.caption || item.image.credit" class="mt-[8px] font-['Hanken_Grotesk'] font-normal text-[12.5px] leading-[1.5] text-muted">
-            <span v-if="item.image.caption">{{ item.image.caption }}</span><span v-if="item.image.caption && item.image.credit"> · </span><span v-if="item.image.credit">{{ item.image.credit }}</span>
-          </figcaption>
-        </figure>
-        <ContentRenderer v-if="item.body?.children?.length" :value="item" class="program-prose" />
-        <p v-else class="font-['Hanken_Grotesk'] font-normal text-[15px] leading-[1.75] text-[#3a4d57]">{{ item.excerpt }}</p>
+    <article v-else-if="item">
+      <!-- Open Water story: the picture first, wide and rounded, then the title, the summary and the text in one column -->
+      <figure v-if="item.image" class="mx-auto site-container max-w-site m-0 pt-[8px] min-[900px]:pt-[12px]">
+        <div class="relative aspect-[4/3] sm:aspect-video min-[900px]:aspect-[2/1] overflow-hidden rounded-[22px] min-[900px]:rounded-[28px]" :class="item.image.fit === 'contain' ? 'bg-white' : 'bg-[#e7eef3]'">
+          <StoryImage :image="item.image" eager />
+        </div>
+        <figcaption v-if="item.image.caption || item.image.credit" class="m-[10px_0_0_8px] text-[14px] leading-[1.5] text-steel">
+          <span v-if="item.image.caption">{{ item.image.caption }}</span><span v-if="item.image.caption && item.image.credit"> · </span><span v-if="item.image.credit">{{ item.image.credit }}</span>
+        </figcaption>
+      </figure>
+      <div class="mx-auto max-w-[860px] px-[20px] min-[900px]:px-[20px] pt-[36px] min-[900px]:pt-[52px]">
+        <nav aria-label="Breadcrumb" class="text-[14px] text-steel">
+          <ol class="list-none m-0 p-0 flex flex-wrap items-center gap-x-[8px] gap-y-[2px]">
+            <li class="flex items-center gap-x-[8px]"><NuxtLink to="/" class="hover:text-water">Home</NuxtLink><span aria-hidden="true">›</span></li>
+            <li class="flex items-center gap-x-[8px]"><NuxtLink to="/about" class="hover:text-water">About</NuxtLink><span aria-hidden="true">›</span></li>
+            <li class="flex items-center gap-x-[8px]"><NuxtLink to="/about/impact" class="hover:text-water">Impact</NuxtLink><span aria-hidden="true">›</span></li>
+            <li aria-current="page" class="max-w-[24em] truncate">{{ item.title }}</li>
+          </ol>
+        </nav>
+        <p class="m-[16px_0_0] flex flex-wrap items-center gap-x-[10px] gap-y-[4px] text-[14px] text-steel">
+          <span class="inline-flex items-center gap-[6px] bg-white rounded-full px-[10px] py-[4px] font-semibold text-deep"><span class="w-[8px] h-[8px] rounded-full" :style="`background:${useCategoryColor(item.category).color}`"></span>{{ useCategoryColor(item.category).label }}</span>
+          <span>{{ fmtDate(item.date) }}</span>
+        </p>
+        <h1 class="m-[12px_0_0] font-medium text-[clamp(34px,5vw,52px)] leading-[1.05] tracking-[-.03em]">{{ item.title }}</h1>
+        <p v-if="item.excerpt" class="m-[18px_0_0] text-[19px] min-[900px]:text-[21px] leading-[1.5] text-steel">{{ item.excerpt }}</p>
+        <ContentRenderer v-if="item.body?.children?.length" :value="item" class="ow-prose mt-[32px]" />
         <!-- Award acknowledgment: small and quiet, the same on every story that has one -->
-        <aside v-if="acknowledgments.length" aria-label="Award acknowledgment" class="mt-[40px] pt-[14px] border-t border-t-[rgba(15,33,43,.08)]">
-          <p v-for="a in acknowledgments" :key="a.id" class="font-['Hanken_Grotesk'] italic font-normal text-[12.5px] leading-[1.6] text-muted m-[0_0_6px]">{{ a.before }}<a v-if="a.url" :href="a.url" class="text-muted underline">{{ a.number }}</a><template v-else>{{ a.number }}</template>{{ a.after }}</p>
+        <aside v-if="acknowledgments.length" aria-label="Award acknowledgment" class="mt-[40px] pt-[16px] border-t border-t-[rgba(18,48,63,.12)]">
+          <p v-for="a in acknowledgments" :key="a.id" class="m-[0_0_6px] italic text-[14px] leading-[1.6] text-steel">{{ a.before }}<a v-if="a.url" :href="a.url" class="text-steel underline">{{ a.number }}</a><template v-else>{{ a.number }}</template>{{ a.after }}</p>
         </aside>
-        <div class="mt-10 pt-8 border-t border-t-[rgba(15,33,43,.08)]">
-          <NuxtLink to="/about/impact" class="arrow-row inline-flex items-center gap-2 font-['Hanken_Grotesk'] font-semibold text-[14px] leading-[normal] text-water"><span class="[transform:scaleX(-1)] inline-block">→</span> All impact stories</NuxtLink>
+        <div class="mt-[40px]">
+          <NuxtLink to="/about/impact" class="inline-block bg-white rounded-full px-[22px] py-[13px] text-[16px] font-medium hover:bg-pool">← All impact stories</NuxtLink>
         </div>
       </div>
-    </div>
+    </article>
   </div>
 </template>

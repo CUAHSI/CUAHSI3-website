@@ -40,22 +40,16 @@ function fmtDate(d: string) { return new Date(d).toLocaleDateString('en-US', { m
 </script>
 
 <template>
-  <div>
-    <!-- Hero -->
-    <PageHero container-class="mx-auto max-w-site p-[64px_40px_52px]"
-      title-class="font-['Schibsted_Grotesk'] font-bold text-[clamp(36px,4.4vw,54px)] leading-[1.04] tracking-[-.022em] text-navy m-[16px_0_16px] max-w-[720px]"
-      lead-class="font-['Hanken_Grotesk'] font-normal text-[17px] leading-[1.6] text-[#3a4d57] max-w-[560px]">
-      <template #kicker>About · Impact</template>
+  <div class="font-dm text-deep">
+    <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'About', to: '/about' }, { label: 'Impact' }]">
       <template #title>What the community is building, measuring, and discovering.</template>
       <template #lead>Selected outcomes from CUAHSI programs — spanning research advances, infrastructure development, training impact, and community engagement.</template>
-      <template #top><SectionNav section="about" fixed /></template>
-    </PageHero>
+    </OwTitle>
 
-    <!-- Stats band -->
-    <StatsBand />
+    <StatsBand tiles />
 
     <!-- Filter bar -->
-    <div class="mx-auto max-w-site p-[36px_40px_0]">
+    <div class="mx-auto site-container max-w-site pt-[48px]">
       <div class="flex gap-6 flex-wrap items-start justify-between">
         <div class="flex gap-[6px] flex-wrap">
           <FilterChip v-for="c in catDefs" :key="c.key" variant="category" :color="c.color"
@@ -65,36 +59,32 @@ function fmtDate(d: string) { return new Date(d).toLocaleDateString('en-US', { m
           </FilterChip>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="font-mono text-[11px] tracking-[.08em] uppercase text-muted">Year</span>
+          <span class="text-[14px] font-semibold text-steel">Year</span>
           <FilterChip variant="year" :active="selectedYear === 'all'" @click="selectedYear = 'all'">All</FilterChip>
           <FilterChip v-for="y in years" :key="y" variant="year" :active="selectedYear === y" @click="selectedYear = y">{{ y }}</FilterChip>
         </div>
       </div>
-      <div class="font-mono text-[11px] tracking-[.06em] text-muted mt-4 mb-6">
-        SHOWING {{ filtered.length }} OF {{ allHighlights?.length ?? 0 }} HIGHLIGHTS
-      </div>
+      <p class="text-[14px] text-steel mt-4 mb-6">Showing {{ filtered.length }} of {{ allHighlights?.length ?? 0 }} highlights</p>
     </div>
 
     <!-- Card grid -->
-    <div class="mx-auto max-w-site p-[0_40px_80px] grid grid-cols-[1fr] gap-[20px] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)]">
+    <div class="mx-auto site-container max-w-site grid grid-cols-[1fr] gap-[16px] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)]">
       <NuxtLink v-for="h in filtered" :key="h.slug" :to="`/about/impact/${h.slug}`"
-        class="card-lift bg-white rounded-card overflow-hidden flex flex-col"
-        :style="`border:1px solid rgba(15,33,43,.1);border-top:3px solid ${colorOf(h.category)};text-decoration:none;`">
-        <!-- Photo placeholder -->
-        <div class="relative h-[180px] bg-[repeating-linear-gradient(135deg,#e7eef3_0_14px,#dfe8ee_14px_28px)]" :class="h.image ? (h.image.fit === 'contain' ? 'overflow-hidden !bg-none bg-white' : 'overflow-hidden') : ''">
+        class="group bg-white rounded-[22px] overflow-hidden flex flex-col">
+        <div class="relative h-[200px] bg-[repeating-linear-gradient(135deg,#e7eef3_0_14px,#dfe8ee_14px_28px)]" :class="h.image ? (h.image.fit === 'contain' ? 'overflow-hidden !bg-none bg-white' : 'overflow-hidden') : ''">
           <StoryImage v-if="h.image" :image="h.image" decorative />
-          <span class="absolute font-mono font-bold tracking-[.08em] text-white rounded-[6px]" :style="`left:14px;top:14px;font-size:10px;background:${colorOf(h.category)};padding:5px 10px;`">
-            {{ useCategoryColor(h.category).label.toUpperCase() }}
+          <span class="absolute left-[12px] top-[12px] bg-white rounded-full px-[10px] py-[4px] text-[13px] font-semibold inline-flex items-center gap-[6px]">
+            <span class="w-[8px] h-[8px] rounded-full" :style="`background:${colorOf(h.category)}`"></span>{{ useCategoryColor(h.category).label }}
           </span>
         </div>
-        <div class="flex flex-col flex-1 p-[20px]">
-          <div class="font-mono text-[11px] tracking-[.05em] text-muted mb-2">{{ fmtDate(h.date) }}</div>
-          <h2 class="font-['Schibsted_Grotesk'] font-bold text-[18px] leading-[1.3] text-navy m-[0_0_10px] flex-1 tracking-[-.008em]">{{ h.title }}</h2>
-          <p class="line-clamp-3 font-['Hanken_Grotesk'] font-normal text-[13.5px] leading-[1.55] text-muted m-[0_0_16px]">{{ h.excerpt }}</p>
-          <span class="arrow-row inline-flex items-center gap-2 font-['Hanken_Grotesk'] font-semibold text-[13.5px] leading-[normal] text-water">Read highlight <span class="arr">→</span></span>
+        <div class="flex flex-col flex-1 p-[20px_22px_22px]">
+          <p class="m-0 text-[14px] text-steel">{{ fmtDate(h.date) }}</p>
+          <h2 class="m-[8px_0_10px] font-medium text-[20px] leading-[1.25] tracking-[-.01em] flex-1 group-hover:text-water">{{ h.title }}</h2>
+          <p class="m-[0_0_14px] line-clamp-3 text-[15px] leading-[1.5] text-steel">{{ h.excerpt }}</p>
+          <span class="text-[15px] font-medium text-water">Read highlight →</span>
         </div>
       </NuxtLink>
-      <p v-if="!filtered.length" class="text-muted col-span-3 py-8 text-center font-['Hanken_Grotesk'] font-normal text-[14px] leading-[normal]">No highlights match this filter.</p>
+      <p v-if="!filtered.length" class="text-steel col-span-3 py-8 text-center text-[15px]">No highlights match this filter.</p>
     </div>
   </div>
 </template>
