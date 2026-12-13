@@ -3,3 +3,4 @@
 261213 | task/open-water-data | defect | search fields' edges (about 2:1) and table row lines (about 1.07:1) were too faint, and two hover states fell just under 4.5:1; fields now take the steel border, rows a visible line, hovers a lighter background; caught: reviewer
 261213 | task/open-water-data | note | PR 199 (task/open-water-about, step 3, the base of this branch) merged on 13 December 2026 with no review comments; origin/main merged in, so the branch now differs from main only by step 4
 261213 | task/open-water-data | pr | PR text ready after main was merged in; checks rerun on the merged code (verify.sh --build 0 FAIL 0 WARN, test:e2e 505 passed, visual:compare 9 changed and 1 not repeatable, all step 4 pages)
+261213 | task/open-water-data | pr | opened as org PR 200 on 13 December 2026
