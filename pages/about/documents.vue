@@ -42,69 +42,62 @@ const sections = computed(() => [
 </script>
 
 <template>
-  <div>
-    <PageHero container-class="mx-auto max-w-site p-[64px_40px_52px]"
-      title-class="font-['Schibsted_Grotesk'] font-bold text-[clamp(32px,4vw,48px)] leading-[1.05] tracking-[-.02em] text-navy m-[14px_0_14px]"
-      lead-class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] max-w-[600px] mb-[18px]">
-      <template #kicker>About · Documents &amp; policies</template>
+  <div class="font-dm text-deep">
+    <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'About', to: '/about' }, { label: 'Documents & policies' }]">
       <template #title>Our policies, reports and record.</template>
       <template #lead>The documents that say how CUAHSI works and what it has done, in one place.</template>
-      <div v-if="sections.length" class="flex gap-x-[10px] gap-y-[2px] flex-wrap font-['Hanken_Grotesk'] font-medium text-[13px] leading-[normal]">
-        <template v-for="(s, i) in sections" :key="s.id">
-          <span v-if="i" class="text-muted p-[4px_0]" aria-hidden="true">·</span>
-          <a :href="'#' + s.id" class="text-water no-underline p-[4px_0]">{{ s.label }}</a>
-        </template>
+      <div v-if="sections.length" class="flex gap-[8px] flex-wrap">
+        <a v-for="s in sections" :key="s.id" :href="'#' + s.id" class="bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">{{ s.label }}</a>
       </div>
-      <template #top><SectionNav section="about" fixed /></template>
-    </PageHero>
+    </OwTitle>
 
-    <div class="mx-auto max-w-site p-[40px_40px_80px]">
-      <p v-if="!docs.length" class="font-['Hanken_Grotesk'] font-normal text-[15px] leading-[1.6] text-[#3a4d57] max-w-[560px]">The documents are being added and will appear here soon.</p>
+    <div class="mx-auto site-container max-w-site">
+      <p v-if="!docs.length" class="text-[17px] leading-[1.55] text-steel max-w-[36em]">The documents are being added and will appear here soon.</p>
 
-      <section v-if="byKind('policy').length" id="policies" class="mb-[56px] scroll-mt-[120px]">
-        <p class="font-mono font-bold tracking-[.1em] uppercase text-muted mb-4 text-[11px]">Policies</p>
+      <section v-if="byKind('policy').length" id="policies" class="mb-[64px] scroll-mt-[120px]">
+        <h2 class="m-[0_0_20px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Policies</h2>
         <div class="grid grid-cols-[1fr] gap-[12px] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)]">
-          <div v-for="d in byKind('policy')" :key="d.title" class="rounded-card border border-[rgba(15,33,43,.1)] p-[20px]">
-            <p class="font-['Schibsted_Grotesk'] font-bold text-[15px] leading-[normal] text-navy mb-[6px]">{{ d.title }}</p>
-            <p v-if="d.note" class="font-['Hanken_Grotesk'] font-normal text-[13px] leading-[1.5] text-muted mb-[10px]">{{ d.note }}</p>
-            <a :href="href(d)" target="_blank" rel="noopener" class="font-['Hanken_Grotesk'] font-semibold text-[13px] leading-[normal] text-water no-underline">{{ external(d) ? 'Open ↗' : 'Download PDF ↗' }}</a>
+          <div v-for="d in byKind('policy')" :key="d.title" class="bg-white rounded-[22px] p-[22px]">
+            <p class="m-0 font-medium text-[17px] leading-[1.25]">{{ d.title }}</p>
+            <p v-if="d.note" class="m-[6px_0_0] text-[15px] leading-[1.45] text-steel">{{ d.note }}</p>
+            <a :href="href(d)" target="_blank" rel="noopener" class="inline-block mt-[12px] text-[15px] font-medium text-water">{{ external(d) ? 'Open ↗' : 'Download PDF ↗' }}</a>
           </div>
         </div>
       </section>
 
-      <section v-if="reportCards.length" id="reports" class="mb-[56px] scroll-mt-[120px]">
-        <p class="font-mono font-bold tracking-[.1em] uppercase text-muted mb-4 text-[11px]">Reports and plans</p>
+      <section v-if="reportCards.length" id="reports" class="mb-[64px] scroll-mt-[120px]">
+        <h2 class="m-[0_0_20px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Reports and plans</h2>
         <div class="grid grid-cols-[1fr] gap-[12px] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)]">
-          <div v-for="c in reportCards" :key="c.title" class="rounded-card border border-[rgba(15,33,43,.1)] p-[20px]">
-            <p class="font-['Schibsted_Grotesk'] font-bold text-[15px] leading-[normal] text-navy mb-[12px]">{{ c.title }}</p>
+          <div v-for="c in reportCards" :key="c.title" class="bg-white rounded-[22px] p-[22px]">
+            <p class="m-[0_0_14px] font-medium text-[17px] leading-[1.25]">{{ c.title }}</p>
             <div class="flex gap-[6px] flex-wrap">
               <a v-for="d in c.items" :key="d.title" :href="href(d)" target="_blank" rel="noopener" :title="d.title" :aria-label="d.title + (external(d) ? ' (opens another site)' : ' (PDF)')"
-                class="font-mono text-[11px] text-water no-underline border border-[rgba(15,33,43,.18)] rounded-[99px] p-[3px_10px]">{{ c.items.length > 1 ? d.year : 'Open' }}{{ external(d) ? ' ↗' : '' }}</a>
+                class="bg-ground rounded-full px-[12px] py-[5px] text-[14px] font-medium hover:bg-pool [font-variant-numeric:tabular-nums]">{{ c.items.length > 1 ? d.year : 'Open' }}{{ external(d) ? ' ↗' : '' }}</a>
             </div>
-            <details v-if="c.items.some(d => d.citation)" class="mt-[12px]">
-              <summary class="font-['Hanken_Grotesk'] font-medium text-[12.5px] leading-[normal] text-muted cursor-pointer">How to cite</summary>
-              <p v-for="d in c.items.filter(x => x.citation)" :key="d.title" class="font-['Hanken_Grotesk'] font-normal text-[12.5px] leading-[1.5] text-muted m-[8px_0_0]">{{ d.citation }}</p>
+            <details v-if="c.items.some(d => d.citation)" class="mt-[14px]">
+              <summary class="text-[14px] font-medium text-steel cursor-pointer">How to cite</summary>
+              <p v-for="d in c.items.filter(x => x.citation)" :key="d.title" class="m-[8px_0_0] text-[14px] leading-[1.5] text-steel">{{ d.citation }}</p>
             </details>
           </div>
         </div>
       </section>
 
-      <section v-if="byKind('governance').length || minutesByYear.length" id="governance" class="mb-[56px] scroll-mt-[120px]">
-        <p class="font-mono font-bold tracking-[.1em] uppercase text-muted mb-4 text-[11px]">Governance</p>
+      <section v-if="byKind('governance').length || minutesByYear.length" id="governance" class="mb-[64px] scroll-mt-[120px]">
+        <h2 class="m-[0_0_20px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Governance</h2>
         <div v-if="byKind('governance').length" class="grid grid-cols-[1fr] gap-[12px] sm:grid-cols-[repeat(2,1fr)] mb-[28px]">
-          <div v-for="d in byKind('governance')" :key="d.title" class="rounded-card border border-[rgba(15,33,43,.1)] p-[20px]">
-            <p class="font-['Schibsted_Grotesk'] font-bold text-[15px] leading-[normal] text-navy mb-[6px]">{{ d.title }}</p>
-            <p v-if="d.note" class="font-['Hanken_Grotesk'] font-normal text-[13px] leading-[1.5] text-muted mb-[10px]">{{ d.note }}</p>
-            <a :href="href(d)" target="_blank" rel="noopener" class="font-['Hanken_Grotesk'] font-semibold text-[13px] leading-[normal] text-water no-underline">{{ external(d) ? 'Open ↗' : 'Download PDF ↗' }}</a>
+          <div v-for="d in byKind('governance')" :key="d.title" class="bg-white rounded-[22px] p-[22px]">
+            <p class="m-0 font-medium text-[17px] leading-[1.25]">{{ d.title }}</p>
+            <p v-if="d.note" class="m-[6px_0_0] text-[15px] leading-[1.45] text-steel">{{ d.note }}</p>
+            <a :href="href(d)" target="_blank" rel="noopener" class="inline-block mt-[12px] text-[15px] font-medium text-water">{{ external(d) ? 'Open ↗' : 'Download PDF ↗' }}</a>
           </div>
         </div>
         <div v-if="minutesByYear.length">
-          <p class="font-['Schibsted_Grotesk'] font-bold text-[15px] leading-[normal] text-navy mb-[12px]">Meeting minutes</p>
-          <div class="border border-[rgba(15,33,43,.1)] rounded-card divide-y divide-[rgba(15,33,43,.08)] overflow-hidden">
-            <div v-for="y in minutesByYear" :key="y.year" class="grid grid-cols-[1fr] gap-[8px] p-[14px_18px] sm:grid-cols-[80px_minmax(0,1fr)] sm:gap-[16px] items-baseline bg-paper">
-              <p class="font-mono font-bold text-[12px] text-muted m-0">{{ y.year }}</p>
-              <div class="flex gap-x-[16px] gap-y-[6px] flex-wrap">
-                <a v-for="d in y.items" :key="d.title" :href="href(d)" target="_blank" rel="noopener" class="font-['Hanken_Grotesk'] font-medium text-[13.5px] leading-[1.4] text-water no-underline">{{ d.title }}</a>
+          <h3 class="m-[0_0_12px] font-medium text-[20px] leading-[1.25]">Meeting minutes</h3>
+          <div class="bg-white rounded-[22px] divide-y divide-ground overflow-hidden">
+            <div v-for="y in minutesByYear" :key="y.year" class="grid grid-cols-[1fr] gap-[8px] p-[16px_22px] sm:grid-cols-[80px_minmax(0,1fr)] sm:gap-[16px] items-baseline">
+              <p class="m-0 font-semibold text-[15px] text-steel [font-variant-numeric:tabular-nums]">{{ y.year }}</p>
+              <div class="flex gap-x-[18px] gap-y-[6px] flex-wrap">
+                <a v-for="d in y.items" :key="d.title" :href="href(d)" target="_blank" rel="noopener" class="text-[15px] font-medium leading-[1.4] text-water">{{ d.title }}</a>
               </div>
             </div>
           </div>
@@ -112,12 +105,12 @@ const sections = computed(() => [
       </section>
 
       <section v-if="byKind('historical').length" id="history" class="scroll-mt-[120px]">
-        <p class="font-mono font-bold tracking-[.1em] uppercase text-muted mb-4 text-[11px]">Historical papers</p>
-        <ul class="list-none p-0 m-0 border border-[rgba(15,33,43,.1)] rounded-card divide-y divide-[rgba(15,33,43,.08)]">
-          <li v-for="d in byKind('historical')" :key="d.title" class="p-[14px_18px]">
-            <a :href="href(d)" target="_blank" rel="noopener" class="font-['Hanken_Grotesk'] font-medium text-[14px] leading-[1.4] text-ink no-underline">{{ d.title }} <span class="text-water">{{ external(d) ? '↗' : '' }}</span></a>
-            <p class="font-mono text-[10px] text-muted m-[4px_0_0]">{{ d.year }}</p>
-            <p v-if="d.citation" class="font-['Hanken_Grotesk'] font-normal text-[12.5px] leading-[1.5] text-muted m-[6px_0_0]">{{ d.citation }}</p>
+        <h2 class="m-[0_0_20px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Historical papers</h2>
+        <ul class="list-none p-0 m-0 bg-white rounded-[22px] divide-y divide-ground overflow-hidden">
+          <li v-for="d in byKind('historical')" :key="d.title" class="p-[16px_22px]">
+            <a :href="href(d)" target="_blank" rel="noopener" class="text-[16px] font-medium leading-[1.4] hover:text-water">{{ d.title }} <span class="text-water">{{ external(d) ? '↗' : '' }}</span></a>
+            <p class="m-[4px_0_0] text-[14px] text-steel">{{ d.year }}</p>
+            <p v-if="d.citation" class="m-[6px_0_0] text-[14px] leading-[1.5] text-steel">{{ d.citation }}</p>
           </li>
         </ul>
       </section>

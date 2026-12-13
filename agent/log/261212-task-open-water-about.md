@@ -1,0 +1,9 @@
+261212 | task/open-water-about | start | by: Jordan Read; Open Water step 3: the About section (9 pages) in the new look, with the photos already in the repository
+261212 | task/open-water-about | note | merged: PR 198 (Support link beside search), 13 December 2026 (12 December, local time)
+261212 | task/open-water-about | note | About pages: PageHero and the About tab row (SectionNav, now unused and removed) replaced by a compact title with breadcrumbs (OwTitle); the overview's "More about" cards became photo tiles (OwTile) using four impact-story photos until communications supply tile photos
+261212 | task/open-water-about | defect | I had changed visible wording I meant to keep (highlights became stories, the $100,000 sentence shortened, a new heading on Membership, Read highlight and several arrows dropped); restored, and the label changes that remain are listed in the PR; caught: reviewer
+261212 | task/open-water-about | defect | the Membership tile used the town hall's network diagram, cropped as if it were a photo, and two tile photos lost their credits; Membership now uses the campus outreach summit photo, and the tiles show each photo's credit; caught: reviewer
+261212 | task/open-water-about | defect | the story page's breadcrumb held the category and date as crumbs, had no Home and no current page; each whole What we do card was one long link; the member search field had no visible edge; all fixed; caught: reviewer
+261213 | task/open-water-about | pr | opened CUAHSI/CUAHSI3-website#199
+261213 | task/open-water-about | note | the member search field's edge was about 2:1 against white (WCAG 1.4.11 asks 3:1), found by the step 4 review; now the steel border
+261213 | task/open-water-about | note | the tile photo credit was read first in each tile link's name (found by the step 5 review of the same pattern); now aria-hidden, still visible

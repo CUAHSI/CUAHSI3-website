@@ -42,74 +42,70 @@ const relatedSeminars = computed(() =>
 function fmtDate(d: string) { return new Date(d).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) }
 </script>
 <template>
-  <div>
+  <div class="font-dm text-deep">
     <div v-if="notFound" class="mx-auto text-center max-w-[720px] p-[80px_40px]">
-      <p class="font-mono text-muted mb-3 text-[14px]">404</p>
-      <NuxtLink to="/about/team" class="font-['Hanken_Grotesk'] font-semibold text-[14px] leading-[normal] text-water">← Back to team</NuxtLink>
+      <p class="text-steel mb-3 text-[15px]">404</p>
+      <NuxtLink to="/about/team" class="text-[15px] font-medium text-water">← Back to team</NuxtLink>
     </div>
     <div v-else-if="person">
-      <PageHero container-class="mx-auto max-w-site p-[52px_40px_48px] grid grid-cols-[1fr] gap-[40px] [align-items:start] min-[900px]:grid-cols-[auto_1fr]">
-        <div class="rounded-full overflow-hidden flex-none w-[120px] h-[120px] bg-sand">
-          <img v-if="person.photo" :src="person.photo" :alt="person.name" class="w-full h-full object-cover object-[center_top]" />
-          <div v-else class="w-full h-full flex items-center justify-center font-['Schibsted_Grotesk'] font-bold text-[36px] leading-[normal] text-muted">{{ person.name.split(' ').map((n:string)=>n[0]).join('').slice(0,2) }}</div>
-        </div>
-        <div>
-          <p class="font-mono text-[11px] text-muted mb-2"><NuxtLink to="/about/team" class="text-muted">← Team</NuxtLink></p>
-          <div class="flex items-baseline gap-3 flex-wrap">
-            <h1 class="font-['Schibsted_Grotesk'] font-bold text-[clamp(28px,3.5vw,42px)] leading-[1.1] text-navy tracking-[-.018em]">{{ person.name }}</h1>
-            <span v-if="person.pronouns" class="font-mono text-[12px] text-muted">{{ person.pronouns }}</span>
+      <section class="mx-auto site-container max-w-site pt-[20px] pb-[36px] min-[900px]:pt-[28px] min-[900px]:pb-[44px]">
+        <nav aria-label="Breadcrumb" class="text-[14px] text-steel">
+          <ol class="list-none m-0 p-0 flex flex-wrap items-center gap-x-[8px]">
+            <li class="flex items-center gap-x-[8px]"><NuxtLink to="/" class="hover:text-water">Home</NuxtLink><span aria-hidden="true">›</span></li>
+            <li class="flex items-center gap-x-[8px]"><NuxtLink to="/about" class="hover:text-water">About</NuxtLink><span aria-hidden="true">›</span></li>
+            <li class="flex items-center gap-x-[8px]"><NuxtLink to="/about/team" class="hover:text-water">Team</NuxtLink><span aria-hidden="true">›</span></li>
+            <li aria-current="page">{{ person.name }}</li>
+          </ol>
+        </nav>
+        <div class="mt-[20px] grid grid-cols-[1fr] gap-[24px] items-center min-[640px]:grid-cols-[auto_minmax(0,1fr)] min-[640px]:gap-[32px]">
+          <div class="rounded-[28px] overflow-hidden flex-none w-[160px] h-[160px] min-[900px]:w-[200px] min-[900px]:h-[200px] bg-white">
+            <img v-if="person.photo" :src="person.photo" :alt="person.name" class="w-full h-full object-cover object-[center_top]" />
+            <div v-else class="w-full h-full flex items-center justify-center font-medium text-[44px] text-steel">{{ person.name.split(' ').map((n:string)=>n[0]).join('').slice(0,2) }}</div>
           </div>
-          <p class="font-['Hanken_Grotesk'] font-normal text-[15px] leading-[normal] text-muted m-[4px_0_14px]">{{ person.role }}</p>
-          <div class="flex gap-3 flex-wrap">
-            <a v-if="person.links?.orcid" :href="person.links.orcid" target="_blank" class="font-mono font-bold text-[10px] rounded text-[#A6CE39] border border-[#A6CE39] p-[3px_8px]">iD</a>
-            <a v-if="person.links?.google_scholar" :href="person.links.google_scholar" target="_blank" class="font-['Hanken_Grotesk'] font-medium text-[12px] leading-[normal] text-[#2563C4]">Scholar</a>
-            <a v-if="person.links?.github" :href="person.links.github" target="_blank" class="font-['Hanken_Grotesk'] font-medium text-[12px] leading-[normal] text-muted">GitHub</a>
-            <a v-if="person.links?.linkedin" :href="person.links.linkedin" target="_blank" class="font-['Hanken_Grotesk'] font-medium text-[12px] leading-[normal] text-[#0A66C2]">LinkedIn</a>
+          <div>
+            <h1 class="m-0 font-medium text-[clamp(36px,5vw,56px)] leading-[1.02] tracking-[-.03em]">{{ person.name }}</h1>
+            <p class="m-[10px_0_0] text-[19px] leading-[1.4] text-steel">{{ person.role }}<span v-if="person.pronouns" class="text-[15px]"> · {{ person.pronouns }}</span></p>
+            <div v-if="person.links?.orcid || person.links?.google_scholar || person.links?.github || person.links?.linkedin" class="flex gap-[8px] flex-wrap mt-[16px]">
+              <a v-if="person.links?.orcid" :href="person.links.orcid" target="_blank" class="bg-white rounded-full px-[14px] py-[7px] text-[14px] font-medium hover:bg-pool">ORCID</a>
+              <a v-if="person.links?.google_scholar" :href="person.links.google_scholar" target="_blank" class="bg-white rounded-full px-[14px] py-[7px] text-[14px] font-medium hover:bg-pool">Google Scholar</a>
+              <a v-if="person.links?.github" :href="person.links.github" target="_blank" class="bg-white rounded-full px-[14px] py-[7px] text-[14px] font-medium hover:bg-pool">GitHub</a>
+              <a v-if="person.links?.linkedin" :href="person.links.linkedin" target="_blank" class="bg-white rounded-full px-[14px] py-[7px] text-[14px] font-medium hover:bg-pool">LinkedIn</a>
+            </div>
           </div>
         </div>
-      </PageHero>
-      <div class="mx-auto max-w-[1024px] p-[48px_40px_80px] grid grid-cols-[1fr] gap-[48px] min-[900px]:grid-cols-[minmax(0,1fr)_220px]">
-        <div>
-          <p class="font-['Hanken_Grotesk'] font-normal text-[15px] leading-[1.75] text-[#3a4d57] mb-[24px]">{{ person.bio }}</p>
-          <p v-if="person.fun_fact" class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[1.65] text-muted mb-[24px] p-[16px] bg-sand rounded-[8px]"><strong class="text-ink">Fun fact:</strong> {{ person.fun_fact }}</p>
-          <div v-if="extendedProfile?.body?.children?.length" class="mb-[24px]">
-            <ContentRenderer :value="extendedProfile" class="profile-prose" />
+      </section>
+      <div class="mx-auto site-container max-w-site grid grid-cols-[1fr] gap-[24px] min-[900px]:grid-cols-[minmax(0,1fr)_300px]">
+        <div class="bg-white rounded-[28px] p-[24px] min-[900px]:p-[36px_44px]">
+          <p class="m-[0_0_20px] text-[18px] leading-[1.65] text-[#24414F]">{{ person.bio }}</p>
+          <p v-if="person.fun_fact" class="m-[0_0_20px] text-[16px] leading-[1.6] p-[18px_20px] bg-pool rounded-[18px]"><strong class="font-semibold">Fun fact:</strong> {{ person.fun_fact }}</p>
+          <div v-if="extendedProfile?.body?.children?.length" class="mb-[8px]">
+            <ContentRenderer :value="extendedProfile" class="ow-prose" />
           </div>
           <!-- Related highlights -->
-          <div v-if="relatedHighlights?.length" class="mt-8">
-            <p class="font-mono font-bold tracking-[.1em] uppercase text-muted mb-4 text-[11px]">Research highlights</p>
-            <div class="flex flex-col gap-3">
+          <div v-if="relatedHighlights?.length" class="mt-[28px]">
+            <h2 class="m-[0_0_12px] font-medium text-[24px] leading-[1.15] tracking-[-.02em]">Research highlights</h2>
+            <div class="flex flex-col gap-[8px]">
               <NuxtLink v-for="h in relatedHighlights" :key="h.slug" :to="`/highlights/${h.slug}`"
-                class="arrow-row flex items-baseline gap-3 rounded-[8px] p-[12px_14px] border border-[rgba(15,33,43,.08)] no-underline">
-                <span class="font-mono text-[10px] text-muted flex-none">{{ h.year }}</span>
-                <span class="font-['Hanken_Grotesk'] font-semibold text-[13.5px] text-navy flex-1 leading-[1.3]">{{ h.title }}</span>
-                <span class="arr text-water text-[14px]">→</span>
+                class="flex items-baseline gap-3 rounded-[14px] p-[12px_16px] bg-ground hover:bg-pool">
+                <span class="text-[14px] text-steel flex-none [font-variant-numeric:tabular-nums]">{{ h.year }}</span>
+                <span class="text-[16px] font-medium flex-1 leading-[1.3]">{{ h.title }}</span>
               </NuxtLink>
             </div>
           </div>
         </div>
         <!-- Sidebar -->
         <div>
-          <div v-if="relatedNews.length" class="rounded-[10px] mb-4 border border-[rgba(15,33,43,.1)] p-[16px]">
-            <p class="font-mono font-bold tracking-[.08em] uppercase text-muted mb-3 text-[10px]">News</p>
-            <NuxtLink v-for="n in relatedNews" :key="n.slug" :to="`/community/news/${n.slug}`"
-              class="block py-2 arrow-row font-['Hanken_Grotesk'] font-normal text-[12.5px] leading-[normal] text-water no-underline border-b border-b-[rgba(15,33,43,.06)]">
-              {{ n.title }}
-            </NuxtLink>
+          <div v-if="relatedNews.length" class="bg-white rounded-[22px] p-[20px] mb-[12px]">
+            <h2 class="m-[0_0_8px] text-[14px] font-semibold text-steel">News</h2>
+            <NuxtLink v-for="n in relatedNews" :key="n.slug" :to="`/community/news/${n.slug}`" class="block py-[9px] text-[15px] leading-[1.35] text-water border-b border-b-ground last:border-b-0">{{ n.title }}</NuxtLink>
           </div>
-          <div v-if="relatedNewsletters?.length" class="rounded-[10px] mb-4 border border-[rgba(15,33,43,.1)] p-[16px]">
-            <p class="font-mono font-bold tracking-[.08em] uppercase text-muted mb-3 text-[10px]">Newsletter appearances</p>
-            <NuxtLink v-for="n in relatedNewsletters" :key="n.slug" :to="`/community/newsletter/${n.slug}`"
-              class="block py-2 arrow-row font-['Hanken_Grotesk'] font-normal text-[12.5px] leading-[normal] text-water no-underline border-b border-b-[rgba(15,33,43,.06)]">
-              {{ n.title }}
-            </NuxtLink>
+          <div v-if="relatedNewsletters?.length" class="bg-white rounded-[22px] p-[20px] mb-[12px]">
+            <h2 class="m-[0_0_8px] text-[14px] font-semibold text-steel">Newsletter appearances</h2>
+            <NuxtLink v-for="n in relatedNewsletters" :key="n.slug" :to="`/community/newsletter/${n.slug}`" class="block py-[9px] text-[15px] leading-[1.35] text-water border-b border-b-ground last:border-b-0">{{ n.title }}</NuxtLink>
           </div>
-          <div v-if="relatedSeminars?.length" class="rounded-[10px] border border-[rgba(15,33,43,.1)] p-[16px]">
-            <p class="font-mono font-bold tracking-[.08em] uppercase text-muted mb-3 text-[10px]">Cyberseminars</p>
-            <NuxtLink v-for="s in relatedSeminars" :key="s.slug" :to="`/learn-train/cyberseminars`"
-              class="block py-2 font-['Hanken_Grotesk'] font-normal text-[12.5px] leading-[normal] text-water no-underline border-b border-b-[rgba(15,33,43,.06)]">
-              {{ s.title }}
-            </NuxtLink>
+          <div v-if="relatedSeminars?.length" class="bg-white rounded-[22px] p-[20px] mb-[12px]">
+            <h2 class="m-[0_0_8px] text-[14px] font-semibold text-steel">Cyberseminars</h2>
+            <NuxtLink v-for="s in relatedSeminars" :key="s.slug" :to="`/learn-train/cyberseminars`" class="block py-[9px] text-[15px] leading-[1.35] text-water border-b border-b-ground last:border-b-0">{{ s.title }}</NuxtLink>
           </div>
         </div>
       </div>

@@ -79,3 +79,21 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 640px) {
   .hero-section { padding-top: 44px !important; padding-bottom: 32px !important; }
 }
+
+/* Prose in the Open Water look (direction C): story text and other long reading, DM Sans, larger and calmer than program-prose */
+.ow-prose { font-family: 'DM Sans', sans-serif; color: #24414F; font-size: 18px; line-height: 1.65; }
+.ow-prose h2 { font-weight: 500; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; color: #12303F; margin: 40px 0 12px; }
+.ow-prose h3 { font-weight: 600; font-size: 20px; line-height: 1.3; color: #12303F; margin: 28px 0 8px; }
+.ow-prose p { margin: 0 0 20px; }
+.ow-prose a { color: #1F6FB2; overflow-wrap: anywhere; }
+.ow-prose a:hover { text-decoration: underline; }
+.ow-prose ul, .ow-prose ol { padding-left: 22px; margin: 0 0 20px; }
+.ow-prose li { margin-bottom: 8px; list-style: disc; }
+.ow-prose ol li { list-style: decimal; }
+.ow-prose strong { font-weight: 600; color: #12303F; }
+.ow-prose img { border-radius: 18px; max-width: 100%; height: auto; }
+.ow-prose h4 { font-weight: 600; font-size: 18px; line-height: 1.3; color: #12303F; margin: 22px 0 6px; }
+.ow-prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 20px; max-width: 100%; }
+.ow-prose th, .ow-prose td { font-size: 16px; line-height: 1.5; border: 1px solid rgba(18,48,63,.15); padding: 8px 12px; text-align: left; vertical-align: top; }
+.ow-prose th { font-weight: 600; color: #12303F; background: #F3F7F8; }
+@media (min-width: 900px) { .ow-prose { font-size: 19px; } }
