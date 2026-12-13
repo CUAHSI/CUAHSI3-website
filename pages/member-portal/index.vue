@@ -50,61 +50,52 @@ const resources = [
 </script>
 
 <template>
-  <div>
-    <PageHero section-class="hero-section" container-class="mx-auto site-container max-w-site pt-[64px] pb-[44px]"
-      title-class="font-['Schibsted_Grotesk'] font-bold text-[clamp(32px,4vw,48px)] leading-[1.05] tracking-[-.02em] text-navy m-[16px_0_14px]"
-      lead-class="font-['Hanken_Grotesk'] font-normal text-[17px] leading-[1.6] text-[#3a4d57] max-w-[600px]">
-      <template #before>
-        <span class="font-mono font-bold tracking-[.14em] uppercase text-[12px] text-clay">Member Portal</span>
-      </template>
-      <template #title>
-        For CUAHSI member representatives.
-      </template>
-      <template #lead>
-        A directory of member representatives and resources for the {{ institutionCount }} institutions that make up CUAHSI.
-      </template>
-    </PageHero>
+  <div class="font-dm text-deep">
+    <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Member Portal' }]">
+      <template #title>For CUAHSI member representatives.</template>
+      <template #lead>A directory of member representatives and resources for the {{ institutionCount }} institutions that make up CUAHSI.</template>
+    </OwTitle>
 
-    <div class="mx-auto site-container max-w-site pt-[52px]">
+    <div class="mx-auto site-container max-w-site flex flex-col gap-[48px]">
 
       <!-- Resources -->
-      <div class="mb-12">
-        <p class="font-mono font-bold tracking-[.1em] uppercase text-muted mb-4 text-[11px]">Member resources</p>
-        <div class="grid grid-cols-[1fr] gap-[18px] min-[641px]:grid-cols-[1fr_1fr] min-[901px]:grid-cols-[repeat(4,1fr)]">
-          <div v-for="r in resources" :key="r.title" class="rounded-card border border-[rgba(15,33,43,.1)] p-[18px]">
-            <p class="font-['Hanken_Grotesk'] font-semibold text-[14px] leading-[normal] text-navy m-[0_0_6px]">{{ r.title }}</p>
-            <p class="font-['Hanken_Grotesk'] font-normal text-[12.5px] leading-[1.5] text-muted m-[0_0_10px]">{{ r.desc }}</p>
-            <span class="font-mono text-[10px] text-[#C2410C] bg-[#FFF7ED] p-[2px_8px] rounded-[99px]">{{ r.status }}</span>
+      <section>
+        <h2 class="m-[0_0_16px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Member resources</h2>
+        <div class="grid grid-cols-[1fr] gap-[14px] min-[641px]:grid-cols-[1fr_1fr] min-[901px]:grid-cols-[repeat(4,1fr)]">
+          <div v-for="r in resources" :key="r.title" class="bg-white rounded-[22px] p-[20px_22px]">
+            <p class="m-[0_0_6px] text-[17px] font-medium">{{ r.title }}</p>
+            <p class="m-[0_0_12px] text-[15px] leading-[1.5] text-steel">{{ r.desc }}</p>
+            <span class="text-[12px] font-semibold text-[#9A3412] bg-[#FFF7ED] px-[9px] py-[2px] rounded-full">{{ r.status }}</span>
           </div>
         </div>
-      </div>
+      </section>
 
       <!-- Rep directory -->
-      <div class="pb-[80px]">
-        <div class="flex items-center justify-between gap-4 flex-wrap mb-5">
-          <p class="font-mono font-bold tracking-[.1em] uppercase text-muted text-[11px]">Member representative directory</p>
+      <section>
+        <div class="flex items-center justify-between gap-4 flex-wrap mb-[12px]">
+          <h2 class="m-0 font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Member representative directory</h2>
           <input v-model="query" type="text" aria-label="Search member representatives" placeholder="Search name or institution…"
-            class="border border-[rgba(15,33,43,.15)] rounded-[8px] p-[9px_12px] font-['Hanken_Grotesk'] font-normal text-[13px] leading-[normal] w-[280px]" />
+            class="bg-white rounded-full px-[18px] py-[11px] text-[15px] w-[300px] max-w-full border border-steel outline-offset-2" />
         </div>
-        <p class="font-mono text-[11px] text-muted mb-5">{{ repCount }} representative{{ repCount === 1 ? '' : 's' }} across {{ grouped.length }} institution{{ grouped.length === 1 ? '' : 's' }}</p>
+        <p class="m-[0_0_16px] text-[14px] text-steel" role="status">{{ repCount }} representative{{ repCount === 1 ? '' : 's' }} across {{ grouped.length }} institution{{ grouped.length === 1 ? '' : 's' }}</p>
 
         <!-- One compact row per institution: the name on the left, its representatives flowing across on the right
              (on a phone the name sits above them). Was a heading plus a card per representative. -->
-        <ul v-if="grouped.length" role="list" class="list-none p-0 m-0 border border-[rgba(15,33,43,.1)] rounded-[8px] overflow-hidden">
+        <ul v-if="grouped.length" role="list" class="list-none p-0 m-0 bg-white rounded-[22px] overflow-hidden">
           <li v-for="group in grouped" :key="group.institution"
-            class="p-[8px_14px] border-b border-b-[rgba(15,33,43,.08)] last:border-b-0 odd:bg-[rgba(15,33,43,.025)] min-[641px]:grid min-[641px]:grid-cols-[240px_minmax(0,1fr)] min-[641px]:gap-x-[16px] min-[641px]:items-baseline">
-            <p class="font-['Hanken_Grotesk'] font-semibold text-[13px] leading-[1.35] text-navy m-0">{{ group.institution }}</p>
+            class="p-[10px_22px] border-b border-b-[rgba(18,48,63,.12)] last:border-b-0 min-[641px]:grid min-[641px]:grid-cols-[260px_minmax(0,1fr)] min-[641px]:gap-x-[16px] min-[641px]:items-baseline">
+            <p class="m-0 text-[15px] font-semibold leading-[1.35]">{{ group.institution }}</p>
             <ul role="list" class="list-none p-0 m-[2px_0_0] min-[641px]:m-0 flex flex-wrap gap-x-[22px] gap-y-[2px]">
-              <li v-for="(rep, i) in group.reps" :key="`${rep.last_name}-${rep.first_name}-${i}`" class="font-['Hanken_Grotesk'] font-normal text-[12.5px] leading-[1.45] text-ink">
+              <li v-for="(rep, i) in group.reps" :key="`${rep.last_name}-${rep.first_name}-${i}`" class="text-[15px] leading-[1.45]">
                 {{ rep.first_name }} {{ rep.last_name }}
               </li>
-              <li v-if="!group.reps.length" class="font-['Hanken_Grotesk'] font-normal text-[12.5px] leading-[1.45] text-muted">No representative listed</li>
+              <li v-if="!group.reps.length" class="text-[15px] leading-[1.45] text-steel">No representative listed</li>
             </ul>
           </li>
         </ul>
 
-        <p v-if="!grouped.length" class="font-['Hanken_Grotesk'] font-normal text-[13.5px] leading-[normal] text-muted p-[24px_0]">No representatives match "{{ query }}".</p>
-      </div>
+        <p v-if="!grouped.length" class="text-[16px] text-steel p-[24px_0]">No representatives match "{{ query }}".</p>
+      </section>
     </div>
   </div>
 </template>
