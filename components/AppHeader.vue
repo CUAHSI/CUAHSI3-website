@@ -3,9 +3,11 @@
 // and search. A section with pages opens a panel of them on click (or Enter or Space). The panel comes
 // straight after its button in the page, so Tab goes from the button into the panel. Escape, a click outside,
 // focus leaving that section, a click on a link, or moving to another page closes it. Hover does nothing,
-// so touch and keyboard work the same way. Below 1080px one button opens every section as a list that
+// so touch and keyboard work the same way. Below 1200px one button opens every section as a list that
 // opens one section at a time.
-import { siteMenu, phoneMenuLinks, isInSection, isPage } from '~/composables/useSiteMenu'
+import { siteMenu, footerLinks, phoneMenuLinks, isInSection, isPage } from '~/composables/useSiteMenu'
+
+const support = footerLinks[0] // Support CUAHSI, beside search on desktop
 
 const route = useRoute()
 const openSection = ref<string | null>(null)
@@ -61,14 +63,14 @@ watch(() => route.path, () => { closeAll() })
 
 <template>
   <header ref="headerEl" class="sticky top-0 z-50 bg-[rgba(243,247,248,.92)] [backdrop-filter:blur(12px)] font-dm text-deep" @focusout="onFocusOut">
-    <div class="mx-auto flex items-center justify-between gap-4 site-container max-w-site h-[76px] min-[1080px]:h-[88px]">
+    <div class="mx-auto flex items-center justify-between gap-4 site-container max-w-site h-[76px] min-[1200px]:h-[88px]">
 
       <NuxtLink to="/" class="flex-none" aria-label="CUAHSI home">
-        <img src="/site-images/cuahsi-logo.png" alt="CUAHSI, allied for water science" width="300" height="79" class="h-[34px] min-[1080px]:h-[38px] w-auto">
+        <img src="/site-images/cuahsi-logo.png" alt="CUAHSI, allied for water science" width="300" height="79" class="h-[34px] min-[1200px]:h-[38px] w-auto">
       </NuxtLink>
 
       <!-- Desktop: the pill. Each section is one keyed element: its button and its panel (absolute, under the header) -->
-      <nav aria-label="Main" class="hidden min-[1080px]:flex gap-[4px] bg-white rounded-full p-[6px] text-[15px] font-medium whitespace-nowrap">
+      <nav aria-label="Main" class="hidden min-[1200px]:flex gap-[4px] bg-white rounded-full p-[6px] text-[15px] font-medium whitespace-nowrap">
         <div v-for="s in siteMenu" :key="s.label" :data-wrap="s.label">
           <button v-if="s.entries.length" type="button" :data-section="s.label"
             class="flex items-center gap-[6px] px-[16px] py-[10px] rounded-full transition-colors hover:bg-ground"
@@ -107,8 +109,11 @@ watch(() => route.path, () => { closeAll() })
       </nav>
 
       <div class="flex gap-2 items-center flex-none">
+        <!-- Support beside search on desktop (Jordan, 12 December 2026); on phones it is in the menu -->
+        <NuxtLink :to="support.to" class="hidden min-[1200px]:block px-[16px] py-[12px] rounded-full text-[15px] font-medium whitespace-nowrap transition-colors"
+          :class="isPage(route.path, support.to) ? 'bg-pool' : 'hover:bg-white'" :aria-current="isPage(route.path, support.to) ? 'page' : undefined">{{ support.label }}</NuxtLink>
         <ClientOnly><SiteSearch /><template #fallback><span class="block w-[48px] h-[48px] rounded-full bg-white" aria-hidden="true"></span></template></ClientOnly>
-        <button ref="menuButton" type="button" class="min-[1080px]:hidden flex items-center justify-center w-[48px] h-[48px] rounded-full bg-white"
+        <button ref="menuButton" type="button" class="min-[1200px]:hidden flex items-center justify-center w-[48px] h-[48px] rounded-full bg-white"
           :aria-label="mobileOpen ? 'Close menu' : 'Open menu'" :aria-expanded="mobileOpen ? 'true' : 'false'" aria-controls="mobile-menu"
           @click="toggleMobile">
           <svg v-if="!mobileOpen" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12303F" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -118,7 +123,7 @@ watch(() => route.path, () => { closeAll() })
     </div>
 
     <!-- Phones: every section, one open at a time -->
-    <div v-if="mobileOpen" id="mobile-menu" class="min-[1080px]:hidden max-h-[calc(100vh-76px)] overflow-y-auto" @click="closeOnLink">
+    <div v-if="mobileOpen" id="mobile-menu" class="min-[1200px]:hidden max-h-[calc(100vh-76px)] overflow-y-auto" @click="closeOnLink">
       <nav aria-label="Main" class="site-container pb-[20px]">
         <div class="bg-white rounded-[22px] p-[8px]">
           <div v-for="s in siteMenu" :key="s.label" class="border-b border-b-ground last:border-b-0">
