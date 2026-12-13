@@ -6,3 +6,4 @@
 261212 | task/open-water-about | defect | the story page's breadcrumb held the category and date as crumbs, had no Home and no current page; each whole What we do card was one long link; the member search field had no visible edge; all fixed; caught: reviewer
 261213 | task/open-water-about | pr | opened CUAHSI/CUAHSI3-website#199
 261213 | task/open-water-about | note | the member search field's edge was about 2:1 against white (WCAG 1.4.11 asks 3:1), found by the step 4 review; now the steel border
+261213 | task/open-water-about | note | the tile photo credit was read first in each tile link's name (found by the step 5 review of the same pattern); now aria-hidden, still visible
