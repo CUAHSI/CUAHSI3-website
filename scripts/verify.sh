@@ -139,6 +139,19 @@ done < <(grep -rnE --include='*.vue' --include='*.ts' "queryContent\('[^']+'\)\.
 out=$(grep -rnE --include='*.md' '^#{2,4} .*(\]\(|\]\[|https?://|<a )' content 2>/dev/null)
 [ -n "$out" ] && { fail "a link inside a markdown heading; move it under the heading (footgun 18, .claude/rules/site-code.md):"; echo "$out" | sed 's/^/      /'; } || ok "no links inside markdown headings"
 
+# 8h. A browser global in a Vue template expression (footgun 20): a template reaches only the component and a short list of
+#     JavaScript globals (Math, Date, JSON, ...), so setTimeout or window. there compiles to _ctx.setTimeout and throws when it runs;
+#     the build passes. Fails, inside <template>, a double-quoted bound attribute (@x, :x, v-on:, v-bind:, or any v- directive such
+#     as v-if or v-model) or a {{ }}, on one line, that names setTimeout, setInterval, clearTimeout, clearInterval, window.,
+#     document., localStorage, sessionStorage, navigator., alert( or fetch(. Not seen: an expression split across lines, a
+#     single-quoted attribute, window?. or window['x'], and other globals (location., history., globalThis, confirm(). A string in
+#     an expression that ends a sentence with "window." or "document." is a false alarm. Move the call into a <script setup> function.
+out=$(find "${CODE_DIRS[@]}" -name '*.vue' -print0 2>/dev/null | while IFS= read -r -d '' f; do
+  awk -v f="$f" '/^<template>/ { t = 1 } /^<\/template>/ { t = 0 }
+    t && /((^|[ \t])(@[A-Za-z0-9_.:-]+|:[A-Za-z0-9_.:-]+|v-[a-z-]+(:[A-Za-z0-9_.:-]+)?)="([^"]*[^"A-Za-z0-9_$.])?|\{\{([^}]*[^}A-Za-z0-9_$.])?)((setTimeout|setInterval|clearTimeout|clearInterval|localStorage|sessionStorage)([^A-Za-z0-9_$]|$)|(window|document|navigator)\.|(alert|fetch)\()/ { print f ":" NR ": " $0 }' "$f"
+done)
+[ -n "$out" ] && { fail "a browser global in a template expression; call a <script setup> function instead (footgun 20, .claude/rules/site-code.md):"; echo "$out" | sed 's/^/      /'; } || ok "no browser globals in template expressions"
+
 # 9-11. Git state
 if git rev-parse --git-dir >/dev/null 2>&1; then
   branch=$(git branch --show-current)

@@ -6,9 +6,9 @@ useHead({
 
 // Issue 9: institution lookup replaces the plain toggle.
 // Member roster: the registry, through composables/useMembers.ts.
-type Member = { name: string }
-const { names: memberNames } = await useMembers()
-const memberInstitutions = computed<Member[]>(() => [...memberNames.value].sort().map(name => ({ name })))
+type Member = { name: string; aliases?: string[] }
+const { institutions: memberRegistry } = await useMembers()
+const memberInstitutions = computed<Member[]>(() => memberRegistry.value)
 
 const institutionQuery = ref('')
 const matchedInstitution = ref<Member | null>(null)
@@ -16,22 +16,63 @@ const showLookupResults = ref(false)
 const useLegacyToggle = ref(false) // no-JS fallback path
 const isMember = ref(false) // drives the legacy toggle only
 
-const lookupMatches = computed(() => {
-  if (!institutionQuery.value.trim()) return []
-  const q = institutionQuery.value.toLowerCase()
-  return memberInstitutions.value.filter(i => i.name.toLowerCase().includes(q)).slice(0, 8)
+// Every match, in a list that scrolls (it was cut at the first 8 with no sign of the rest). Ranked (Jordan, 13 December 2026):
+// names that start with the text first, then names with a word that starts with it, then the rest; A to Z within each. A
+// member's other names in the registry (aliases: "Penn State", "UNC Charlotte") are tried only when the name does not match,
+// and the list then says which one matched.
+type LookupMatch = Member & { via?: string }
+const lookupMatches = computed<LookupMatch[]>(() => {
+  const q = institutionQuery.value.trim().toLowerCase()
+  if (!q) return []
+  const wordStart = new RegExp(`(^|[^a-z0-9])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`)
+  const rank = (text: string) => {
+    const t = text.toLowerCase()
+    return t.startsWith(q) ? 0 : wordStart.test(t) ? 1 : t.includes(q) ? 2 : 3
+  }
+  return memberInstitutions.value
+    .map(m => {
+      let best = rank(m.name); let via: string | undefined
+      if (best === 3) for (const a of m.aliases ?? []) { const r = rank(a); if (r < best) { best = r; via = a } }
+      return { m, best, via }
+    })
+    .filter(x => x.best < 3)
+    .sort((a, b) => a.best - b.best || a.m.name.localeCompare(b.m.name))
+    .map(x => ({ ...x.m, via: x.via }))
 })
 
 const isMemberConfirmed = computed(() => !!matchedInstitution.value || (useLegacyToggle.value && isMember.value))
 
+const lookupInput = ref<HTMLInputElement | null>(null)
+const changeButton = ref<HTMLButtonElement | null>(null)
+// Choosing a match removes the lookup, so focus moves to "Change" (it would otherwise fall to the page)
 function selectInstitution(inst: Member) {
   matchedInstitution.value = inst
   institutionQuery.value = inst.name
   showLookupResults.value = false
+  nextTick(() => changeButton.value?.focus())
 }
+// Escape closes the list and puts focus back in the box (from a match, it would otherwise fall to the page)
+function closeLookup() {
+  showLookupResults.value = false
+  lookupInput.value?.focus()
+}
+// The match list closes when focus leaves the lookup (the box and its list together), so Tab can move into the list.
+// It was a template @blur calling setTimeout, which a template cannot reach: it threw on every blur and the list never closed.
+function onLookupFocusOut(e: FocusEvent) {
+  const next = e.relatedTarget as Node | null
+  if (!next || !(e.currentTarget as HTMLElement).contains(next)) showLookupResults.value = false
+}
+// Read out by a status line that stays in the page (a live region added already filled is often not announced)
+const lookupStatus = computed(() => {
+  if (matchedInstitution.value) return `${matchedInstitution.value.name}: member institution`
+  if (!showLookupResults.value || !institutionQuery.value.trim()) return ''
+  const n = lookupMatches.value.length
+  return n ? `${n} member ${n === 1 ? 'institution' : 'institutions'}` : 'No member institution matches'
+})
 function clearInstitution() {
   matchedInstitution.value = null
   institutionQuery.value = ''
+  nextTick(() => lookupInput.value?.focus())
 }
 
 const selectedService = ref('DevOps & infrastructure')
@@ -92,132 +133,127 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
 </script>
 
 <template>
-  <div>
-    <!-- Hero -->
-    <PageHero container-class="mx-auto site-container hero-section max-w-site pt-[64px] pb-[40px]"
-      title-class="font-['Schibsted_Grotesk'] font-bold text-[clamp(36px,4.4vw,54px)] leading-[1.04] tracking-[-.022em] text-navy m-[16px_0_16px] max-w-[760px]"
-      lead-class="font-['Hanken_Grotesk'] font-normal text-[19px] leading-[1.55] text-[#3a4d57] max-w-[620px]">
-      <template #before>
-        <span class="font-mono font-bold tracking-[.14em] uppercase text-[12px] text-clay">Hire CUAHSI</span>
-      </template>
-      <template #title>
-        Put our staff on your project.
-      </template>
-      <template #lead>
-        DevOps, data wrangling, workshop logistics, and software integration work from our science and engineering staff — for grantees, agencies, and partners. Revenue sustains the free tools and data CUAHSI provides the whole community.
-      </template>
-    </PageHero>
+  <div class="font-dm text-deep">
+    <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Hire CUAHSI' }]">
+      <template #title>Put our staff on your project.</template>
+      <template #lead>DevOps, data wrangling, workshop logistics, and software integration work from our science and engineering staff — for grantees, agencies, and partners. Revenue sustains the free tools and data CUAHSI provides the whole community.</template>
+    </OwTitle>
 
     <!-- Intro + institution lookup -->
-    <div class="mx-auto site-container max-w-site pt-[56px] pb-[24px]">
-      <div class="grid grid-cols-[1fr] gap-[32px] items-center min-[901px]:grid-cols-[1.3fr_.7fr] bg-sand rounded-[16px] p-[28px] mb-[24px]">
-        <p class="font-['Hanken_Grotesk'] font-normal text-[16px] leading-[1.6] text-[#3a4d57] m-0">
+    <div class="mx-auto site-container max-w-site">
+      <div class="grid grid-cols-[1fr] gap-[24px] items-center min-[901px]:grid-cols-[1.3fr_.7fr] bg-white rounded-[22px] p-[24px_26px] mb-[14px]">
+        <p class="m-0 text-[18px] leading-[1.55] text-[#24414F]">
           Engagements are scoped individually and typically support grant-funded research, but we're open to work with agencies and partner organizations too.
         </p>
-        <div class="bg-white border border-[rgba(15,33,43,.12)] rounded-[10px] p-[14px_16px] relative">
-          <p class="font-['Hanken_Grotesk'] font-bold text-[13.5px] leading-[normal] text-navy m-[0_0_4px]">Member institution rates</p>
+        <!-- z-20: the match list opens over the service cards, whose stretched buttons are z-10 -->
+        <div class="bg-ground rounded-[18px] p-[14px_16px] relative z-20">
+          <p class="m-[0_0_6px] text-[15px] font-semibold">Member institution rates</p>
+
+          <p class="sr-only" role="status">{{ lookupStatus }}</p>
 
           <!-- Confirmed state -->
           <div v-if="matchedInstitution" class="flex items-center justify-between gap-2">
-            <p class="font-['Hanken_Grotesk'] font-normal text-[12.5px] leading-[normal] text-[#0F7A57] m-0">✓ {{ matchedInstitution.name }} — member institution</p>
-            <button @click="clearInstitution" class="font-['Hanken_Grotesk'] font-medium text-[11.5px] leading-[normal] text-muted cursor-pointer underline">Change</button>
+            <p class="m-0 text-[14px] font-medium text-[#15803D]">✓ {{ matchedInstitution.name }} — member institution</p>
+            <button ref="changeButton" @click="clearInstitution" class="text-[14px] font-medium text-steel cursor-pointer underline hover:text-water">Change</button>
           </div>
 
           <!-- Lookup input -->
-          <div v-else>
-            <input v-model="institutionQuery" @focus="showLookupResults = true" @input="showLookupResults = true"
-              @blur="setTimeout(() => showLookupResults = false, 150)"
+          <div v-else @focusout="onLookupFocusOut" @keydown.esc="closeLookup">
+            <input ref="lookupInput" v-model="institutionQuery" @focus="showLookupResults = true" @click="showLookupResults = true" @input="showLookupResults = true"
               type="text" aria-label="Find your institution" placeholder="Find your institution…"
-              class="w-full border border-[rgba(15,33,43,.15)] rounded-[6px] p-[8px_10px] font-['Hanken_Grotesk'] font-normal text-[13px] leading-[normal]" />
-            <div v-if="showLookupResults && lookupMatches.length" class="bg-white absolute left-[16px] right-[16px] top-full mt-[4px] border border-[rgba(15,33,43,.15)] rounded-[8px] [box-shadow:0_8px_20px_rgba(15,33,43,.12)] z-10 overflow-hidden">
+              class="w-full bg-white rounded-full px-[16px] py-[9px] text-[15px] border border-steel outline-offset-2" />
+            <!-- mousedown.prevent keeps focus in the search box, so a click in the list does not close it before the click lands
+                 (checked in Chrome on macOS; scrollbar drags, other browsers and touch not checked) -->
+            <div v-if="showLookupResults && lookupMatches.length" @mousedown.prevent class="bg-white absolute left-[16px] right-[16px] top-full mt-[4px] rounded-[14px] [box-shadow:0_8px_24px_rgba(18,48,63,.16)] z-10 overflow-hidden">
+              <p class="m-0 px-[14px] py-[7px] text-[13px] text-steel border-b border-b-[rgba(18,48,63,.12)]" aria-hidden="true">{{ lookupMatches.length }} member {{ lookupMatches.length === 1 ? 'institution' : 'institutions' }}</p>
+              <div class="max-h-[320px] overflow-y-auto overscroll-contain">
               <button v-for="m in lookupMatches" :key="m.name" @click="selectInstitution(m)"
-                class="block w-full text-left p-[9px_12px] font-['Hanken_Grotesk'] font-normal text-[13px] leading-[normal] text-ink bg-white border-b border-b-[rgba(15,33,43,.06)] cursor-pointer">
-                {{ m.name }}
+                class="block w-full text-left p-[10px_14px] text-[15px] bg-white border-b border-b-[rgba(18,48,63,.12)] last:border-b-0 cursor-pointer hover:bg-ground">
+                {{ m.name }}<span v-if="m.via" class="text-[13px] text-steel"> · matches “{{ m.via }}”</span>
               </button>
+              </div>
             </div>
-            <p v-if="institutionQuery && !lookupMatches.length" class="font-['Hanken_Grotesk'] font-normal text-[12px] leading-[normal] text-muted m-[6px_0_0]">
-              Not a member? <NuxtLink to="/about/membership" class="text-water">Your institution can join →</NuxtLink>
+            <p v-if="institutionQuery && !lookupMatches.length" class="m-[8px_0_0] text-[14px] text-steel">
+              Not a member? <NuxtLink to="/about/membership" class="text-water font-medium">Your institution can join →</NuxtLink>
             </p>
           </div>
 
           <!-- No-JS / plain toggle fallback -->
           <noscript>
             <div class="flex items-center gap-3 mt-2">
-              <span class="font-['Hanken_Grotesk'] font-normal text-[12px] leading-[normal] text-muted">Member university? Rates are automatically discounted 4.2% once confirmed by our team.</span>
+              <span class="text-[14px] text-steel">Member university? Rates are automatically discounted 4.2% once confirmed by our team.</span>
             </div>
           </noscript>
         </div>
       </div>
 
       <!-- Issue 4: eligibility banner — free campus visits vs. paid work -->
-      <div class="bg-sand rounded-[12px] p-[16px_22px] mb-[32px] flex items-center gap-[10px] flex-wrap">
-        <span class="font-['Hanken_Grotesk'] font-normal text-[13.5px] leading-[normal] text-[#3a4d57]">
-          <strong class="text-navy">Member university?</strong> Many training and consultation needs are covered free by a campus visit — check that first.
+      <div class="bg-pool rounded-[22px] p-[16px_24px] mb-[32px] flex items-center gap-[10px] flex-wrap">
+        <span class="text-[16px] text-[#33505F]">
+          <strong class="font-semibold text-deep">Member university?</strong> Many training and consultation needs are covered free by a campus visit — check that first.
         </span>
-        <NuxtLink to="/community/campus-visits" class="font-['Hanken_Grotesk'] font-semibold text-[13.5px] leading-[normal] text-water no-underline">Campus visits →</NuxtLink>
+        <NuxtLink to="/community/campus-visits" class="text-[16px] font-semibold text-deep hover:underline">Campus visits →</NuxtLink>
       </div>
 
       <!-- Service category cards -->
-      <div class="grid grid-cols-[1fr] gap-[18px] min-[641px]:grid-cols-[1fr_1fr]" role="group" aria-label="Service type">
-        <div v-for="s in serviceDefs" :key="s.label"
-          class="card-lift relative bg-white flex flex-col"
-          :style="`border:1px solid rgba(15,33,43,.1);border-top:3px solid ${s.accent};border-radius:14px;padding:26px 24px;`">
+      <div class="grid grid-cols-[1fr] gap-[14px] min-[641px]:grid-cols-[1fr_1fr]" role="group" aria-label="Service type">
+        <div v-for="s in serviceDefs" :key="s.label" class="relative bg-white rounded-[22px] p-[24px_26px] flex flex-col">
           <!-- The whole card selects this service: an empty button stretched over it, so the card keeps its headings and list for screen readers -->
           <button type="button" :aria-pressed="selectedService === s.label ? 'true' : 'false'" :aria-label="`Choose ${s.title}`" @click="selectService(s.label)"
-            class="absolute inset-0 z-10 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-water rounded-[14px]"></button>
-          <span class="font-mono font-bold tracking-[.06em] uppercase" :style="`font-size:11px;color:${s.accent};`">{{ s.tag }}</span>
-          <h2 class="font-['Schibsted_Grotesk'] font-bold text-[21px] leading-[normal] text-navy m-[12px_0_4px]">{{ s.title }}</h2>
-          <p v-if="s.qualifier" class="font-['Hanken_Grotesk'] font-medium text-[12px] leading-[normal] text-muted m-[0_0_10px]">{{ s.qualifier }}</p>
-          <p class="font-['Hanken_Grotesk'] font-normal text-[14.5px] leading-[1.5] text-muted m-[0_0_16px]">{{ s.desc }}</p>
+            class="absolute inset-0 z-10 cursor-pointer rounded-[22px] hover:shadow-[0_0_0_2px_rgba(31,111,178,.25)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-water"></button>
+          <span class="self-start inline-flex items-center gap-[7px] bg-ground rounded-full px-[11px] py-[4px] text-[12px] font-semibold tracking-[.04em]">
+            <span class="w-[8px] h-[8px] rounded-full" :style="`background:${s.accent}`"></span>{{ s.tag }}
+          </span>
+          <h2 class="m-[14px_0_4px] text-[24px] font-medium leading-[1.2] tracking-[-.01em]">{{ s.title }}</h2>
+          <p v-if="s.qualifier" class="m-[0_0_10px] text-[14px] font-medium text-steel">{{ s.qualifier }}</p>
+          <p class="m-[0_0_16px] text-[16px] leading-[1.55] text-steel">{{ s.desc }}</p>
           <ul class="flex flex-col gap-2 list-none p-0 m-0">
             <li v-for="b in s.bullets" :key="b" class="flex items-start gap-[10px]">
-              <span class="rounded-full flex-none mt-[6px]" :style="`width:6px;height:6px;background:${s.accent};`"></span>
-              <span class="font-['Hanken_Grotesk'] font-normal text-[13.5px] leading-[1.45] text-[#3a4d57]">{{ b }}</span>
+              <span class="rounded-full flex-none mt-[7px] w-[7px] h-[7px]" :style="`background:${s.accent};`"></span>
+              <span class="text-[15px] leading-[1.45]">{{ b }}</span>
             </li>
           </ul>
-          <div class="flex items-center justify-between mt-auto pt-[16px] border-t border-t-[rgba(15,33,43,.1)]">
-            <span class="font-['Schibsted_Grotesk'] font-bold text-[19px] leading-[normal] text-navy">${{ displayRate(s.rate) }}/hr</span>
-            <span class="font-mono text-[12px] text-muted">{{ s.range }}</span>
+          <div class="flex items-center justify-between mt-auto pt-[16px] border-t border-t-[rgba(18,48,63,.12)]">
+            <span class="text-[22px] font-medium [font-variant-numeric:tabular-nums]">${{ displayRate(s.rate) }}/hr</span>
+            <span class="text-[14px] text-steel">{{ s.range }}</span>
           </div>
         </div>
       </div>
 
       <!-- Writing a proposal -->
-      <div class="rounded-[14px] bg-sand p-[28px_32px] mt-[32px]">
-        <p class="font-['Schibsted_Grotesk'] font-bold text-[16px] leading-[normal] text-navy m-[0_0_10px]">Writing a grant proposal that involves CUAHSI?</p>
-        <p class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[1.65] text-[#3a4d57] m-[0_0_14px] max-w-[720px]">
+      <div class="rounded-[22px] bg-white p-[26px_28px] mt-[14px]">
+        <h2 class="m-[0_0_10px] text-[24px] font-medium leading-[1.2] tracking-[-.01em]">Writing a grant proposal that involves CUAHSI?</h2>
+        <p class="m-[0_0_14px] text-[17px] leading-[1.6] text-[#24414F] max-w-[44em]">
           The services above are exactly what most proposals should budget for CUAHSI as a consultant or contractor line item — whether you already have funds in hand or are writing them into a proposal now. That's the most common and straightforward way to bring us onto a project, in either case.
         </p>
-        <p class="font-['Hanken_Grotesk'] font-normal text-[14px] leading-[1.65] text-[#3a4d57] m-[0_0_14px] max-w-[720px]">
+        <p class="m-[0_0_14px] text-[17px] leading-[1.6] text-[#24414F] max-w-[44em]">
           Two narrower situations call for something different:
         </p>
-        <div class="grid grid-cols-[1fr] gap-[18px] min-[641px]:grid-cols-[1fr_1fr]">
-          <div>
-            <p class="font-['Hanken_Grotesk'] font-semibold text-[13.5px] leading-[normal] text-navy m-[0_0_4px]">Letters of Collaboration</p>
-            <p class="font-['Hanken_Grotesk'] font-normal text-[13px] leading-[1.55] text-muted m-0">If your proposal asks CUAHSI to commit to something we already have dedicated funding to support, we can provide a letter of collaboration at no cost — there's no fee-for-service need here, since the work is already funded on our end.</p>
+        <div class="grid grid-cols-[1fr] gap-[14px] min-[641px]:grid-cols-[1fr_1fr]">
+          <div class="bg-ground rounded-[18px] p-[18px_20px]">
+            <p class="m-[0_0_6px] text-[17px] font-semibold">Letters of Collaboration</p>
+            <p class="m-0 text-[15px] leading-[1.55] text-steel">If your proposal asks CUAHSI to commit to something we already have dedicated funding to support, we can provide a letter of collaboration at no cost — there's no fee-for-service need here, since the work is already funded on our end.</p>
           </div>
-          <div>
-            <p class="font-['Hanken_Grotesk'] font-semibold text-[13.5px] leading-[normal] text-navy m-[0_0_4px]">Named collaborator on your grant</p>
-            <p class="font-['Hanken_Grotesk'] font-normal text-[13px] leading-[1.55] text-muted m-0">This is <em>not</em> a lighter-weight option — naming a CUAHSI staff member as a collaborator requires staffing a PI, with more proposal prep and ongoing project oversight than a scoped engagement. We reserve this for projects where CUAHSI's intellectual leadership on genuinely new work is actually needed.</p>
+          <div class="bg-ground rounded-[18px] p-[18px_20px]">
+            <p class="m-[0_0_6px] text-[17px] font-semibold">Named collaborator on your grant</p>
+            <p class="m-0 text-[15px] leading-[1.55] text-steel">This is <em>not</em> a lighter-weight option — naming a CUAHSI staff member as a collaborator requires staffing a PI, with more proposal prep and ongoing project oversight than a scoped engagement. We reserve this for projects where CUAHSI's intellectual leadership on genuinely new work is actually needed.</p>
           </div>
         </div>
-        <p class="font-['Hanken_Grotesk'] font-normal text-[12.5px] leading-[1.6] text-muted m-[14px_0_0]">
-          Not sure which fits your proposal? <NuxtLink to="/contact" class="text-water">Ask us</NuxtLink> — most of the time, the answer is simply to line-item us above.
+        <p class="m-[14px_0_0] text-[15px] leading-[1.6] text-steel">
+          Not sure which fits your proposal? <NuxtLink to="/contact" class="text-water font-medium">Ask us</NuxtLink> — most of the time, the answer is simply to line-item us above.
         </p>
       </div>
-    </div>
 
-    <!-- Quote request -->
-    <div class="mx-auto site-container max-w-site pt-[24px] pb-[80px]">
-      <div class="quote-panel bg-navy rounded-[16px]">
-        <span class="font-mono font-bold tracking-[.14em] uppercase text-[12px] text-[#e0a384]">Get a quote</span>
-        <h2 class="font-['Schibsted_Grotesk'] font-bold text-[28px] leading-[1.1] text-white tracking-[-.018em] m-[14px_0_28px]">
+      <!-- Quote request -->
+      <div class="quote-panel bg-deep rounded-[28px] mt-[14px]">
+        <span class="inline-block bg-[rgba(255,255,255,.12)] rounded-full px-[12px] py-[4px] text-[14px] font-semibold text-pool">Get a quote</span>
+        <h2 class="m-[16px_0_20px] text-[30px] min-[900px]:text-[36px] font-medium leading-[1.1] tracking-[-.02em] text-white">
           Tell us what you need — {{ selectedService }} and other work welcome.
         </h2>
-        <p class="font-['Hanken_Grotesk'] font-normal text-[15px] leading-[1.55] text-[#7fa4bf] max-w-[560px] m-[0_0_24px]">
+        <p class="m-[0_0_24px] text-[17px] leading-[1.55] text-[#B9D3E3] max-w-[36em]">
           Send us a short note with what you need, your organization, a rough budget range and when you need it.
         </p>
-        <a :href="quoteMailto" class="inline-block bg-clay text-white no-underline font-['Hanken_Grotesk'] font-semibold text-[15px] leading-[normal] rounded-[8px] p-[14px_26px]">
+        <a :href="quoteMailto" class="inline-block bg-white text-deep rounded-full text-[16px] font-semibold px-[26px] py-[13px] hover:bg-pool">
           E-mail connect@cuahsi.org
         </a>
       </div>

@@ -113,6 +113,15 @@ what is unverified) in `docs/footguns.md`. Check the changed files against every
     built page whose stored `useAsyncData` value is `null` or `undefined`, or whose query threw during the build (no value is stored then,
     and the browser re-runs it too); the smoke test fails the console 404.
 
+20. **A browser global called in a template expression throws, and the build passes.** A Vue template reaches only the component
+    and a short list of JavaScript globals (`Math`, `Date`, `JSON`, `Intl`, `console` and a few more), so `@blur="setTimeout(...)"`
+    compiles to `_ctx.setTimeout` and throws "setTimeout is not a function" each time it runs; the page logs the error and the handler
+    does nothing. Put the call in a function in `<script setup>` and call that. `verify.sh` (check 8h) fails, inside `<template>`, a
+    double-quoted bound attribute (`@`, `:`, any `v-` directive) or `{{ }}` on one line that names `setTimeout`, `setInterval`,
+    `clearTimeout`, `clearInterval`, `window.`, `document.`, `localStorage`, `sessionStorage`, `navigator.`, `alert(` or `fetch(`. It does
+    not see an expression split across lines, a single-quoted attribute, `window?.`, or other globals (`location.`, `history.`,
+    `globalThis`); a string that ends a sentence with "window." or "document." is a false alarm.
+
 ## Layout: never put `grid-template-columns` in a `style` attribute
 
 Inline styles cannot be overridden by media queries. This caused a total mobile failure
@@ -158,7 +167,7 @@ until every section is converted: font `DM Sans` (`font-dm`); ground `#F3F7F8` (
 (28px for large ones). The plan is in `agent/reports/261212_visual-directions.md`.
 Converted sections use `OwTitle` (breadcrumbs, heading, lead; replaces `PageHero` there), `OwTile` (a photo tile with a white
 label card, or a pool text tile), `StatsBand tiles` and the `.ow-prose` class for long text (in `assets/css/global.css`).
-Converted: About (step 3); Data & Computing and Critical Zone Science, with the product table `CzProductList` (step 4); Learn & Train, with `CyberseminarCard`, and program photos from `composables/useProgramPhotos.ts` (step 5); Community, with `FilterChip` (all its users) and the newsletter reading style `.newsletter-prose` (step 6).
+Converted: About (step 3); Data & Computing and Critical Zone Science, with the product table `CzProductList` (step 4); Learn & Train, with `CyberseminarCard`, and program photos from `composables/useProgramPhotos.ts` (step 5); Community, with `FilterChip` (all its users) and the newsletter reading style `.newsletter-prose` (step 6); Hire CUAHSI, Support, Contact and the member portal (step 7). Not yet: the home page.
 
 `app.vue` wraps every page with `AppHeader`, `NuxtPage` and `AppFooter`. Pages contain
 no nav or footer markup. Nav has five items: About, Data & Computing, Learn & Train,

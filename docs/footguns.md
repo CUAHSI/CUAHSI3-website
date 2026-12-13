@@ -170,3 +170,20 @@ Every one of these cost real debugging time. Most failed silently; the third is 
     `pages/community/index.vue`, could throw). On 5 December 2026 it read 206 pages and 525 values and found none null and none thrown;
     a copy of Henok's page edited to show a thrown query failed; on the payloads of PR 185's first deploy preview (before the fix) it
     failed `/about/team/henok-tedla/` for `team-md-henok-tedla` and passed `/about/team/jordan-read/`, which has a `.md`.
+
+20. **A browser global called in a template expression throws, and the build passes.** Found on 13 December 2026 on PR 203
+    (`task/open-water-rest`), by the reviewer, while I fixed Jordan's report that the Hire CUAHSI institution lookup showed only a
+    subset for "university" (its matches were cut at the first 8). The lookup's input had
+    `@blur="setTimeout(() => showLookupResults = false, 150)"` since the lookup was built. Vue's template compiler resolves an
+    identifier that is not on its list of allowed globals against the component, so the handler called `_ctx.setTimeout`, which is
+    undefined; the built site logged `TypeError: o.setTimeout is not a function` on every blur, and the match list never closed when
+    focus left the box. The build, the link check and the smoke test all passed. The scenario test for the lookup
+    (`tests/e2e/scenarios.spec.ts`, "the member lookup confirms a member") fills the box and clicks a match, which in Chromium gives the
+    button focus and so ran the throwing handler; it passed, because it watched neither page errors nor the list closing. I had tested the list in the browser earlier the same day (its stacking over the service cards) and did not see it,
+    because I picked a match each time. With the 8-match cap removed, the list that never closed would have held every match (89 for
+    "university"; up to the 100 members). Fixed in that PR: the list closes on `focusout` of the whole lookup when focus goes outside it,
+    and on Escape, and a new scenario test checks more than 8 matches, Escape, a click away and no page errors. On 13 December 2026 a scan of
+    every `<template>` in pages, components, layouts and app.vue for the names in check 8h found this one line and no other. Check 8h
+    failed the old page and passed the fixed one; in a test file it flagged `@click="window.scrollTo(0,0)"`, `{{ localStorage.x }}` and
+    `v-if="window.innerWidth > 640"`, and not `mywindow.x`, `doTimeout()`, `{{ windowSize }}`, `xlink:href` or `xml:lang`. It was tested
+    with macOS awk only; CI runs on ubuntu-latest, whose awk was not tried locally.
