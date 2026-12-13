@@ -74,7 +74,7 @@ const tools = [
       </div>
     </OwTitle>
 
-    <StatsBand tiles />
+    <StatsBand />
 
     <!-- Tool cards -->
     <div class="mx-auto site-container max-w-site mt-[48px] flex flex-col gap-[16px]">

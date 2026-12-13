@@ -17,18 +17,18 @@ const newest = computed(() => open.value[0] ?? null)
 </script>
 
 <template>
-  <section aria-label="Job board" class="bg-sand border-b border-b-[rgba(15,33,43,.08)]">
-    <div class="mx-auto max-w-site p-[18px_40px] flex flex-wrap items-center gap-x-[22px] gap-y-[10px]">
-      <span class="font-mono font-bold tracking-[.14em] uppercase text-[#9A4524] text-[12px]">Jobs</span>
-      <p v-if="newest" class="font-['Hanken_Grotesk'] font-normal text-[14.5px] leading-[1.5] text-[#3a4d57] m-0 flex-1 min-w-[240px]">
-        <strong class="font-semibold text-navy">{{ open.length }} open {{ open.length === 1 ? 'position' : 'positions' }}</strong> in water science. Newest:
-        <span class="text-ink">{{ newest.title }}</span>, {{ newest.organization.split(',')[0] }}.
+  <section aria-label="Job board" class="mx-auto site-container max-w-site mt-[16px] font-dm text-deep">
+    <div class="bg-white rounded-[22px] p-[16px_22px] flex flex-wrap items-center gap-x-[18px] gap-y-[8px]">
+      <span class="bg-pool rounded-full px-[10px] py-[3px] text-[13px] font-semibold">Jobs</span>
+      <p v-if="newest" class="m-0 flex-1 min-w-[240px] text-[15px] leading-[1.5] text-steel">
+        <strong class="font-medium text-deep">{{ open.length }} open {{ open.length === 1 ? 'position' : 'positions' }}</strong> in water science. Newest:
+        <span class="text-deep">{{ newest.title }}</span>, {{ newest.organization.split(',')[0] }}.
       </p>
-      <p v-else class="font-['Hanken_Grotesk'] font-normal text-[14.5px] leading-[1.5] text-[#3a4d57] m-0 flex-1 min-w-[240px]">
+      <p v-else class="m-0 flex-1 min-w-[240px] text-[15px] leading-[1.5] text-steel">
         Postdocs, permanent positions, fellowships and internships in water science, collected from the community.
       </p>
-      <NuxtLink to="/community/jobs" class="arrow-row inline-flex items-center gap-2 font-['Hanken_Grotesk'] font-semibold text-[14px] leading-[normal] text-water flex-none">
-        Browse the job board <span class="arr">→</span>
+      <NuxtLink to="/community/jobs" class="flex-none text-[15px] font-medium text-water hover:underline">
+        Browse the job board <span aria-hidden="true">→</span>
       </NuxtLink>
     </div>
   </section>

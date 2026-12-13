@@ -165,9 +165,9 @@ are `oklch()` values in `composables/useCategoryColor.ts`.
 until every section is converted: font `DM Sans` (`font-dm`); ground `#F3F7F8` (page background since step 1, set on the wrapper in `app.vue`), deep
 `#12303F` (text), steel `#4A6170` (secondary text), pool `#DCEEFA` (highlight); not `slate` or `sky`, which would replace Tailwind's scales of those names; white tiles and cards, rounded 22px
 (28px for large ones). The plan is in `agent/reports/261212_visual-directions.md`.
-Converted sections use `OwTitle` (breadcrumbs, heading, lead; replaces `PageHero` there), `OwTile` (a photo tile with a white
-label card, or a pool text tile), `StatsBand tiles` and the `.ow-prose` class for long text (in `assets/css/global.css`).
-Converted: About (step 3); Data & Computing and Critical Zone Science, with the product table `CzProductList` (step 4); Learn & Train, with `CyberseminarCard`, and program photos from `composables/useProgramPhotos.ts` (step 5); Community, with `FilterChip` (all its users) and the newsletter reading style `.newsletter-prose` (step 6); Hire CUAHSI, Support, Contact and the member portal (step 7). Not yet: the home page.
+Converted sections use `OwTitle` (breadcrumbs, heading, lead; it replaced `PageHero`, removed in step 8), `OwTile` (a photo tile with a white
+label card, or a pool text tile), `StatsBand` (white figure tiles) and the `.ow-prose` class for long text (in `assets/css/global.css`).
+Converted: About (step 3); Data & Computing and Critical Zone Science, with the product table `CzProductList` (step 4); Learn & Train, with `CyberseminarCard`, and program photos from `composables/useProgramPhotos.ts` (step 5); Community, with `FilterChip` (all its users) and the newsletter reading style `.newsletter-prose` (step 6); Hire CUAHSI, Support, Contact and the member portal (step 7); the home page, with `GageCard` and `JobsStrip` (step 8). Every page is converted.
 
 `app.vue` wraps every page with `AppHeader`, `NuxtPage` and `AppFooter`. Pages contain
 no nav or footer markup. Nav has five items: About, Data & Computing, Learn & Train,
