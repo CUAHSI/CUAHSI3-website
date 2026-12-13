@@ -33,6 +33,10 @@ To apply as a student fellow, applicants provide:
 
 Students work in small teams mentored by university faculty and operational water prediction professionals. Each team pursues a self-contained research project aligned with CIROH's research themes — though there may be some overlap with a student's individual dissertation work, projects are designed to stand alone. The program culminates in a capstone presentation and a final project report; most project teams have gone on to publish their work in peer-reviewed journals.
 
+[![Map of the institutions whose students and researchers have taken part in the Summer Institute since 2015, joined by blue lines, with lines converging on Tuscaloosa, Alabama, the host, drawn as a large square. Each institution is a dark dot sized by its fellows, ringed in orange where theme leads or course coordinators came from. Lines join a theme lead's institution to the institutions of the fellows who worked with that lead, heavier with more pairings. After the University of Alabama, the largest dots are UT Austin, BYU, Penn State, Iowa, San Diego State, Purdue and Utah State; Oregon State, Boise State, Kansas, Illinois, George Mason, Virginia Tech, City College of New York, UT Arlington, Florida and Tulane are also labelled. Alaska, Hawaii and Puerto Rico sit off the map's edge, and a column at the right lists institutions outside the US: Uppsala, Hohai, Yonsei, Dankook and Australian National.](/program-images/summer-institute-map.png)](/program-images/summer-institute-map-full.png)
+
+*Every institution that has sent a fellow or a theme lead, 2015 to 2026 (there was no Summer Institute in 2020): 277 fellows from 98 institutions worked with 63 theme leads and course coordinators from 42. Four companies with no single location are not shown. Select the map to open it at full size.*
+
 **Proposed themes for the 2027 Summer Institute** (projects relate to these CIROH research themes):
 - Advancing the Next Generation National Hydrologic Modeling
 - Advancing Risk Communication and Public Engagement in Hydrologic Hazards
