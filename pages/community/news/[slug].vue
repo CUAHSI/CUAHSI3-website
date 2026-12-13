@@ -22,58 +22,50 @@ function fmtDate(d: string) {
 </script>
 
 <template>
-  <div>
+  <div class="font-dm text-deep">
     <!-- Not found state -->
-    <div v-if="notFound" class="max-w-[720px] m-[80px_auto] p-[0_24px] text-center">
-      <p class="text-[14px] text-muted mb-[12px]">404</p>
-      <h1 class="text-[22px] font-medium mb-[12px]">Page not found</h1>
-      <p class="text-[14px] text-[#6b7280] mb-[24px]">That news item doesn't exist.</p>
-      <NuxtLink to="/community/news" class="text-[13px] text-[#0F7A57] no-underline">← Back to news</NuxtLink>
+    <div v-if="notFound" class="mx-auto text-center max-w-[720px] p-[80px_20px]">
+      <p class="m-[0_0_12px] text-[15px] text-steel">404</p>
+      <h1 class="m-[0_0_12px] text-[28px] font-medium">Page not found</h1>
+      <p class="m-[0_0_24px] text-[17px] text-steel">That news item doesn't exist.</p>
+      <NuxtLink to="/community/news" class="text-[15px] font-medium text-water">← Back to news</NuxtLink>
     </div>
 
-    <div v-else-if="item">
-
-    <div class="max-w-[720px] m-[0_auto] p-[0_24px]">
-      <div class="p-[36px_0_12px]">
-        <p class="text-[11px] text-muted mb-[8px]">
-          <NuxtLink to="/community/news" class="no-underline text-muted">← News</NuxtLink>
-        </p>
-        <div class="flex gap-[6px] flex-wrap mb-[12px]">
-          <span v-for="tag in item.tags" :key="tag"
-            class="text-[11px] p-[2px_8px] rounded-[99px] bg-[#f3f4f6] text-muted">
-            {{ tag }}
-          </span>
-        </div>
-        <h1 class="text-[26px] font-medium leading-[1.3] mb-[10px]">{{ item.title }}</h1>
-        <p class="text-[13px] text-muted mb-[0]">
-          {{ fmtDate(item.date) }}
-          <span v-if="item.author"> · {{ item.author }}</span>
-        </p>
+    <article v-else-if="item" class="mx-auto max-w-[860px] px-[20px] pt-[20px] min-[900px]:pt-[28px] pb-[24px]">
+      <nav aria-label="Breadcrumb" class="text-[14px] text-steel">
+        <ol class="list-none m-0 p-0 flex flex-wrap items-center gap-x-[8px] gap-y-[2px]">
+          <li class="flex items-center gap-x-[8px]"><NuxtLink to="/" class="hover:text-water">Home</NuxtLink><span aria-hidden="true">›</span></li>
+          <li class="flex items-center gap-x-[8px]"><NuxtLink to="/community" class="hover:text-water">Community</NuxtLink><span aria-hidden="true">›</span></li>
+          <li class="flex items-center gap-x-[8px]"><NuxtLink to="/community/news" class="hover:text-water">News</NuxtLink><span aria-hidden="true">›</span></li>
+          <li aria-current="page" class="max-w-[24em] truncate">{{ item.title }}</li>
+        </ol>
+      </nav>
+      <div v-if="item.tags?.length" class="flex gap-[6px] flex-wrap mt-[16px]">
+        <span v-for="tag in item.tags" :key="tag" class="text-[13px] font-semibold px-[10px] py-[3px] rounded-full bg-white">{{ tag }}</span>
       </div>
-
-      <hr class="border-0 border-t-[0.5px] border-t-[#f3f4f6] m-[0_0_28px]" />
+      <h1 class="m-[12px_0_0] font-medium text-[clamp(34px,5vw,52px)] leading-[1.05] tracking-[-.03em]">{{ item.title }}</h1>
+      <p class="m-[14px_0_0] text-[15px] text-steel">
+        {{ fmtDate(item.date) }}
+        <span v-if="item.author"> · {{ item.author }}</span>
+      </p>
 
       <!-- Body content -->
-      <div v-if="item.body?.children?.length" class="mb-[32px]">
-        <ContentRenderer :value="item" class="news-prose" />
-      </div>
-      <div v-else class="mb-[32px]">
-        <p class="text-[15px] text-[#374151] leading-[1.75]">{{ item.excerpt }}</p>
+      <div class="mt-[28px] bg-white rounded-[22px] p-[24px] min-[900px]:p-[36px_40px]">
+        <ContentRenderer v-if="item.body?.children?.length" :value="item" class="ow-prose" />
+        <p v-else class="m-0 text-[18px] leading-[1.65]">{{ item.excerpt }}</p>
       </div>
 
       <!-- External link, unless the item carries the whole piece (full_text) -->
-      <div v-if="item.source_url && !item.full_text" class="mb-[48px] p-[16px_20px] bg-[#f9fafb] rounded-[10px] flex items-center justify-between gap-[16px]">
-        <p class="text-[13px] text-[#6b7280]">Originally published on cuahsi.org</p>
-        <a :href="item.source_url" target="_blank" rel="noopener"
-          class="text-[13px] font-medium text-[#0F7A57] no-underline whitespace-nowrap">
+      <div v-if="item.source_url && !item.full_text" class="mt-[16px] p-[16px_22px] bg-pool rounded-[22px] flex items-center justify-between gap-[16px] flex-wrap">
+        <p class="m-0 text-[15px] text-[#33505F]">Originally published on cuahsi.org</p>
+        <a :href="item.source_url" target="_blank" rel="noopener" class="text-[15px] font-medium text-deep whitespace-nowrap hover:underline">
           Read full article ↗
         </a>
       </div>
 
-      <div class="p-[24px_0] border-t-[0.5px] border-t-[#f3f4f6] mb-[48px]">
-        <NuxtLink to="/community/news" class="text-[13px] text-[#0F7A57] no-underline">← Back to news</NuxtLink>
-      </div>
-    </div>
-    </div>
+      <p class="mt-[32px] mb-0">
+        <NuxtLink to="/community/news" class="text-[15px] font-medium text-water">← Back to news</NuxtLink>
+      </p>
+    </article>
   </div>
 </template>
