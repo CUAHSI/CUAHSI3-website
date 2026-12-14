@@ -41185,5 +41185,4771 @@
     "source": "suggested",
     "source_url": "https://doi.org/10.1002/hyp.70689",
     "date_added": "2026-11-15"
+  },
+  {
+    "title": "A rock physics model for geophysical inversion in critical zone studies",
+    "type": "paper",
+    "doi": "10.1190/geo-2025-0606",
+    "url": "https://doi.org/10.1190/geo-2025-0606",
+    "repository": "Geophysics",
+    "awards": [
+      "nsf-2012353"
+    ],
+    "sites": [
+      "bedrock"
+    ],
+    "era": "cznet",
+    "year": 2026,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W7162312502",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Sensing a Connection: Tree Distribution is Influenced by Deep Critical Zone Structure",
+    "type": "paper",
+    "doi": "10.22541/essoar.171630003.31634421/v1",
+    "url": "https://doi.org/10.22541/essoar.171630003.31634421/v1",
+    "repository": "ESS Open Archive",
+    "awards": [
+      "nsf-2012227",
+      "nsf-2012353",
+      "nsf-2012357"
+    ],
+    "sites": [
+      "bedrock"
+    ],
+    "era": "cznet",
+    "year": 2024,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4392380950",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Translating Critical Zone Science Into Broader Societal Impacts: Case Studies of STEM Education and Community Engagement",
+    "type": "paper",
+    "doi": "10.1029/2025ea004976",
+    "url": "https://doi.org/10.1029/2025ea004976",
+    "repository": "Earth and Space Science",
+    "awards": [
+      "nsf-2012080",
+      "nsf-2012123"
+    ],
+    "sites": [
+      "bigdata"
+    ],
+    "era": "cznet",
+    "year": 2026,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4415879236",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Canyon shape and erosion dynamics governed by channel-hillslope feedbacks",
+    "type": "paper",
+    "doi": "10.1130/g46219.1",
+    "url": "https://doi.org/10.1130/g46219.1",
+    "repository": "Geology",
+    "awards": [
+      "nsf-1331828"
+    ],
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-et-al-2019-boulder-creek-critical-zone-observatory-annual-report-2/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Statistical Classification of Self‐Organized Snow Surfaces",
+    "type": "paper",
+    "doi": "10.1029/2018gl077616",
+    "url": "https://doi.org/10.1029/2018gl077616",
+    "repository": "Geophysical Research Letters",
+    "awards": [
+      "nsf-1331828"
+    ],
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-et-al-2018-boulder-creek-critical-zone-observatory-annual-report-2/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Changes in belowground biodiversity during ecosystem development",
+    "type": "paper",
+    "doi": "10.1073/pnas.1818400116",
+    "url": "https://doi.org/10.1073/pnas.1818400116",
+    "repository": "Proceedings of the National Academy of Sciences",
+    "awards": [
+      "nsf-1331828"
+    ],
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-et-al-2019-boulder-creek-critical-zone-observatory-annual-report-2/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Embracing the unknown: disentangling the complexities of the soil microbiome",
+    "type": "paper",
+    "doi": "10.1038/nrmicro.2017.87",
+    "url": "https://doi.org/10.1038/nrmicro.2017.87",
+    "repository": "Nature Reviews Microbiology",
+    "awards": [
+      "nsf-1331828"
+    ],
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-et-al-2018-boulder-creek-critical-zone-observatory-annual-report-2/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Genome reduction in an abundant and ubiquitous soil bacterium ‘Candidatus Udaeobacter copiosus’",
+    "type": "paper",
+    "doi": "10.1038/nmicrobiol.2016.198",
+    "url": "https://doi.org/10.1038/nmicrobiol.2016.198",
+    "repository": "Nature Microbiology",
+    "awards": [
+      "nsf-1331828"
+    ],
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-2017-boulder-creek-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The evolution of a colluvial hollow to a fluvial channel with periodic steps following two transformational disturbances: A wildfire and a historic flood",
+    "type": "paper",
+    "doi": "10.1016/j.geomorph.2018.01.003",
+    "url": "https://doi.org/10.1016/j.geomorph.2018.01.003",
+    "repository": "Geomorphology",
+    "awards": [
+      "nsf-1331828"
+    ],
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-et-al-2018-boulder-creek-critical-zone-observatory-annual-report-2/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Variable‐Threshold Behavior in Rivers Arising From Hillslope‐Derived Blocks",
+    "type": "paper",
+    "doi": "10.1029/2017jf004575",
+    "url": "https://doi.org/10.1029/2017jf004575",
+    "repository": "Journal of Geophysical Research: Earth Surface",
+    "awards": [
+      "nsf-1331828"
+    ],
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-et-al-2018-boulder-creek-critical-zone-observatory-annual-report-2/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Coupling Field Data and a Flow Model to Characterize the Role of Groundwater in a Montane, Semi-Arid, Headwater Catchment, Gordon Gulch, Colorado",
+    "type": "paper",
+    "doi": "10.1002/essoar.10509700.1",
+    "url": "https://doi.org/10.1002/essoar.10509700.1",
+    "repository": "ESS Open Archive",
+    "awards": [
+      "nsf-1331828"
+    ],
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1002/essoar.10509700.1",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Breaking it Down: Mechanical Processes in the Weathering Engine",
+    "type": "paper",
+    "doi": "10.2138/gselements.15.4.247",
+    "url": "https://doi.org/10.2138/gselements.15.4.247",
+    "repository": "Elements",
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-et-al-2019-boulder-creek-critical-zone-observatory-annual-report-2/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Modeling the evolution of channel shape: Balancing computational efficiency with hydraulic fidelity",
+    "type": "paper",
+    "doi": "10.1029/2007jf000914",
+    "url": "https://doi.org/10.1029/2007jf000914",
+    "repository": "Journal of Geophysical Research: Earth Surface",
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2008,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-2010-boulder-creek-critical-zone-observatory-annual-report-2010/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The evolution of snow bedforms in the Colorado Front Range and the processes that shape them",
+    "type": "paper",
+    "doi": "10.5194/tc-13-1267-2019",
+    "url": "https://doi.org/10.5194/tc-13-1267-2019",
+    "repository": "The Cryosphere",
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-et-al-2019-boulder-creek-critical-zone-observatory-annual-report-2/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Combining Ground‐Penetrating Radar With Terrestrial LiDAR Scanning to Estimate the Spatial Distribution of Liquid Water Content in Seasonal Snowpacks",
+    "type": "paper",
+    "doi": "10.1029/2018wr022680",
+    "url": "https://doi.org/10.1029/2018wr022680",
+    "repository": "Water Resources Research",
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-et-al-2019-boulder-creek-critical-zone-observatory-annual-report-2/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Emissions of volatile organic compounds during the decomposition of plant litter",
+    "type": "paper",
+    "doi": "10.1029/2010jg001291",
+    "url": "https://doi.org/10.1029/2010jg001291",
+    "repository": "Journal of Geophysical Research: Biogeosciences",
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2010,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-2010-boulder-creek-critical-zone-observatory-annual-report-2010/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Seasonal Patterns of Dry Deposition at a High‐Elevation Site in the Colorado Rocky Mountains",
+    "type": "paper",
+    "doi": "10.1002/2016jd026416",
+    "url": "https://doi.org/10.1002/2016jd026416",
+    "repository": "Journal of Geophysical Research: Atmospheres",
+    "awards": [
+      "nsf-0724960"
+    ],
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1002/2016jd026416",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Surface and subsurface water contributions to streamflow from a mesoscale watershed in complex mountain terrain",
+    "type": "paper",
+    "doi": "10.1002/hyp.11469",
+    "url": "https://doi.org/10.1002/hyp.11469",
+    "repository": "Hydrological Processes",
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-et-al-2018-boulder-creek-critical-zone-observatory-annual-report-2/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "An ecological engineer maintains consistent spatial patterning, with implications for community‐wide effects",
+    "type": "paper",
+    "doi": "10.1890/es14-00415.1",
+    "url": "https://doi.org/10.1890/es14-00415.1",
+    "repository": "Ecosphere",
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-2015-boulder-creek-critical-zone-observatory-bcczo-ii-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Basins and bedrock: Spatial variation in 10Be erosion rates and increasing relief in the southern Rocky Mountains, USA",
+    "type": "paper",
+    "doi": "10.1130/g34922.1",
+    "url": "https://doi.org/10.1130/g34922.1",
+    "repository": "Geology",
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2014,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-2014-boulder-creek-critical-zone-observatory-bcczo-ii-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Goldschmidt Abstracts 2010 – E",
+    "type": "paper",
+    "doi": "10.1016/j.gca.2010.04.030",
+    "url": "https://doi.org/10.1016/j.gca.2010.04.030",
+    "repository": "Geochimica et Cosmochimica Acta",
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2010,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/boulder/publications/pub/anderson-2010-boulder-creek-critical-zone-observatory-annual-report-2010/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Residential metal contamination and potential health risks of exposure in adobe brick houses in Potosí, Bolivia",
+    "type": "paper",
+    "doi": "10.1016/j.scitotenv.2016.03.152",
+    "url": "https://doi.org/10.1016/j.scitotenv.2016.03.152",
+    "repository": "Science of The Total Environment",
+    "awards": [
+      "nsf-1331846"
+    ],
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/calhoun/publications/pub/richter-2015-annual-report-2015-human-and-natural-forcings-of-critical-zone/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Analysis of Water Vapor Fluxes Over a Seasonal Snowpack Using the Maximum Entropy Production Model",
+    "type": "paper",
+    "doi": "10.1029/2020jd033049",
+    "url": "https://doi.org/10.1029/2020jd033049",
+    "repository": "Journal of Geophysical Research: Atmospheres",
+    "awards": [
+      "nsf-1331846"
+    ],
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/calhoun/publications/pub/richter-et-al-2019-calhoun-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Integrating decadal and century-scale root development with longer-term soil development to understand terrestrial nutrient cycling",
+    "type": "paper",
+    "doi": "10.1016/j.geoderma.2023.116520",
+    "url": "https://doi.org/10.1016/j.geoderma.2023.116520",
+    "repository": "Geoderma",
+    "awards": [
+      "nsf-1331846"
+    ],
+    "sites": [
+      "calhoun",
+      "catalina-jemez",
+      "geomicrobiology"
+    ],
+    "year": 2023,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4377690783",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Hillslope Position and Land-Use History Influence P Distribution in the Critical Zone",
+    "type": "paper",
+    "doi": "10.1007/978-3-030-95921-0_7",
+    "url": "https://doi.org/10.1007/978-3-030-95921-0_7",
+    "repository": "Advances in Critical Zone Science",
+    "awards": [
+      "nsf-1331846"
+    ],
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2022,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4285268183",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Mineralogical and Elemental Trends in Regolith on Historically Managed Sites in the southeastern United States Piedmont",
+    "type": "paper",
+    "doi": "10.1007/s42860-022-00202-8",
+    "url": "https://doi.org/10.1007/s42860-022-00202-8",
+    "repository": "Clays and Clay Minerals",
+    "awards": [
+      "nsf-1331846"
+    ],
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2022,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4301178942",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The impacts of historical land-use on phosphorus movement in the Calhoun Critical Zone Observatory in the southeastern US Piedmont",
+    "type": "paper",
+    "doi": "10.1007/s10533-021-00794-8",
+    "url": "https://doi.org/10.1007/s10533-021-00794-8",
+    "repository": "Biogeochemistry",
+    "awards": [
+      "nsf-1331846"
+    ],
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1007/s10533-021-00794-8",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Theoretical Constraints on Fe Reduction Rates in Upland Soils as a Function of Hydroclimatic Conditions",
+    "type": "paper",
+    "doi": "10.1029/2020jg005894",
+    "url": "https://doi.org/10.1029/2020jg005894",
+    "repository": "Journal of Geophysical Research: Biogeosciences",
+    "awards": [
+      "nsf-1331841",
+      "nsf-1331846"
+    ],
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3109174522",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Estimates and determinants of stocks of deep soil carbon in Gabon, Central Africa",
+    "type": "paper",
+    "doi": "10.1016/j.geoderma.2019.01.004",
+    "url": "https://doi.org/10.1016/j.geoderma.2019.01.004",
+    "repository": "Geoderma",
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/calhoun/publications/pub/richter-et-al-2018-calhoun-czo-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Soil carbon, multiple benefits",
+    "type": "paper",
+    "doi": "10.1016/j.envdev.2014.11.005",
+    "url": "https://doi.org/10.1016/j.envdev.2014.11.005",
+    "repository": "Environmental Development",
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/calhoun/publications/pub/richter-2015-annual-report-2015-human-and-natural-forcings-of-critical-zone/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Soil carbon: a critical natural resource - wide-scale goals, urgent actions.",
+    "type": "paper",
+    "doi": "10.1079/9781780645322.0010",
+    "url": "https://doi.org/10.1079/9781780645322.0010",
+    "repository": "Soil carbon: science, management and policy for multiple benefits",
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2014,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/calhoun/publications/pub/richter-2015-annual-report-2015-human-and-natural-forcings-of-critical-zone/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Inter‐laboratory variation in the chemical analysis of acidic forest soil reference samples from eastern North America",
+    "type": "paper",
+    "doi": "10.1890/es14-00209.1",
+    "url": "https://doi.org/10.1890/es14-00209.1",
+    "repository": "Ecosphere",
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/calhoun/publications/pub/richter-2015-annual-report-2015-human-and-natural-forcings-of-critical-zone/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The influence of Dan H. Yaalon: His impact on people",
+    "type": "paper",
+    "doi": "10.1016/j.catena.2015.10.012",
+    "url": "https://doi.org/10.1016/j.catena.2015.10.012",
+    "repository": "CATENA",
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/calhoun/publications/pub/richter-2016-annual-report-2016-human-and-natural-forcings-of-critical-zone/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Combining Electromagnetic Induction and Resistivity Imaging with Soil Sampling to Investigate Past Soil Disturbance at Wormsloe State Historic Site, Savannah, GA",
+    "type": "paper",
+    "doi": "10.2136/sh15-07-0015",
+    "url": "https://doi.org/10.2136/sh15-07-0015",
+    "repository": "Soil Horizons",
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/calhoun/publications/pub/richter-2015-annual-report-2015-human-and-natural-forcings-of-critical-zone/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Multi‐Scale Biogeochemical Processes in Soil Ecosystems: Critical Reactions and Resilience to Climate Changes",
+    "type": "paper",
+    "doi": "10.1002/9781119480419",
+    "url": "https://doi.org/10.1002/9781119480419",
+    "repository": "Wiley eBooks",
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2022,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/calhoun/publications/pub/richter-et-al-2018-calhoun-czo-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Quantification of colloidal and aqueous element transfer in soils: The dual-phase mass balance model",
+    "type": "paper",
+    "doi": "10.1016/j.gca.2014.12.008",
+    "url": "https://doi.org/10.1016/j.gca.2014.12.008",
+    "repository": "Geochimica et Cosmochimica Acta",
+    "sites": [
+      "calhoun",
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/calhoun/publications/pub/richter-2015-annual-report-2015-human-and-natural-forcings-of-critical-zone/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Soil fungal communities respond compositionally to recurring frequent prescribed burning in a managed southeastern US forest ecosystem",
+    "type": "paper",
+    "doi": "10.1016/j.foreco.2015.02.020",
+    "url": "https://doi.org/10.1016/j.foreco.2015.02.020",
+    "repository": "Forest Ecology and Management",
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/calhoun/publications/pub/richter-2015-annual-report-2015-human-and-natural-forcings-of-critical-zone/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "δ13C correction to AMS data: Values derived from AMS vs IRMS values",
+    "type": "paper",
+    "doi": "10.1016/j.nimb.2019.01.034",
+    "url": "https://doi.org/10.1016/j.nimb.2019.01.034",
+    "repository": "Nuclear Instruments and Methods in Physics Research Section B: Beam Interactions with Materials and Atoms",
+    "sites": [
+      "calhoun"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/calhoun/publications/pub/richter-et-al-2019-calhoun-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "A probabilistic approach to quantifying soil physical properties via time-integrated energy and mass input",
+    "type": "paper",
+    "doi": "10.5194/soil-3-67-2017",
+    "url": "https://doi.org/10.5194/soil-3-67-2017",
+    "repository": "SOIL",
+    "awards": [
+      "nsf-1331408"
+    ],
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2018-catalina-jemez-czo-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Quantifying Climate and Landscape Position Controls on Soil Development in Semiarid Ecosystems",
+    "type": "paper",
+    "doi": "10.2136/sssaj2014.06.0242",
+    "url": "https://doi.org/10.2136/sssaj2014.06.0242",
+    "repository": "Soil Science Society of America Journal",
+    "awards": [
+      "nsf-0632516",
+      "nsf-0724958"
+    ],
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorovel-et-al-2015-2015-catalina-jemez-czo-annual-report-for-nsf-ear-13314/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "A Dirty Dozen Ways to Die: Metrics and Modifiers of Mortality Driven by Drought and Warming for a Tree Species",
+    "type": "paper",
+    "doi": "10.3389/ffgc.2018.00004",
+    "url": "https://doi.org/10.3389/ffgc.2018.00004",
+    "repository": "Frontiers in Forests and Global Change",
+    "awards": [
+      "nsf-1331408"
+    ],
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2019-catalina-jemez-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Experimental weathering of a volcaniclastic critical zone profile: Key role of colloidal constituents in aqueous geochemical response",
+    "type": "paper",
+    "doi": "10.1016/j.chemgeo.2020.119886",
+    "url": "https://doi.org/10.1016/j.chemgeo.2020.119886",
+    "repository": "Chemical Geology",
+    "awards": [
+      "nsf-1331408"
+    ],
+    "sites": [
+      "catalina-jemez",
+      "geomicrobiology"
+    ],
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3092752429",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Factors affecting the molecular structure and mean residence time of occluded organics in a lithosequence of soils under ponderosa pine",
+    "type": "paper",
+    "doi": "10.1016/j.soilbio.2014.05.028",
+    "url": "https://doi.org/10.1016/j.soilbio.2014.05.028",
+    "repository": "Soil Biology and Biochemistry",
+    "awards": [
+      "nsf-0725019"
+    ],
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2014,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorovel-et-al-2015-2015-catalina-jemez-czo-annual-report-for-nsf-ear-13314/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Water, Carbon, and Weathering in the Catalina-Jemez CZO",
+    "type": "paper",
+    "doi": "10.1007/978-3-031-69076-1_13",
+    "url": "https://doi.org/10.1007/978-3-031-69076-1_13",
+    "repository": "Advances in Critical Zone Science",
+    "awards": [
+      "nsf-0724958",
+      "nsf-1331408"
+    ],
+    "sites": [
+      "geomicrobiology"
+    ],
+    "era": "cznet",
+    "year": 2024,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4404797333",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Resiliency of Silica Export Signatures When Low Order Streams Are Subject to Storm Events",
+    "type": "paper",
+    "doi": "10.1029/2021jg006660",
+    "url": "https://doi.org/10.1029/2021jg006660",
+    "repository": "Journal of Geophysical Research: Biogeosciences",
+    "awards": [
+      "nsf-1331408",
+      "nsf-1445246"
+    ],
+    "sites": [
+      "catalina-jemez",
+      "geomicrobiology",
+      "national"
+    ],
+    "year": 2022,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4280503011",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Strong slope‐aspect control of regolith thickness by bedrock foliation",
+    "type": "paper",
+    "doi": "10.1002/esp.4947",
+    "url": "https://doi.org/10.1002/esp.4947",
+    "repository": "Earth Surface Processes and Landforms",
+    "awards": [
+      "nsf-1331408"
+    ],
+    "sites": [
+      "catalina-jemez",
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3038843567",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Tandem use of transit time distribution and fraction of young water reveals the dynamic flow paths supporting streamflow at a mountain headwater catchment",
+    "type": "paper",
+    "doi": "10.5194/hess-2021-355",
+    "url": "https://doi.org/10.5194/hess-2021-355",
+    "awards": [
+      "nsf-0724958",
+      "nsf-1331408"
+    ],
+    "sites": [
+      "catalina-jemez",
+      "geomicrobiology"
+    ],
+    "year": 2021,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.5194/hess-2021-355",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Microbe-mineral-organic matter interfaces at pore to pedon scales",
+    "type": "paper",
+    "doi": "10.1080/00380768.2025.2579640",
+    "url": "https://doi.org/10.1080/00380768.2025.2579640",
+    "repository": "Soil Science and Plant Nutrition",
+    "awards": [
+      "nsf-1331408",
+      "nsf-2012878"
+    ],
+    "sites": [
+      "geomicrobiology"
+    ],
+    "era": "cznet",
+    "year": 2025,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4415991114",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Catchment coevolution: A useful framework for improving predictions of hydrological change?",
+    "type": "paper",
+    "doi": "10.1002/2015wr017032",
+    "url": "https://doi.org/10.1002/2015wr017032",
+    "repository": "Water Resources Research",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2016-2016-catalina-jemez-czo-annual-report-for-nsf-ear-13314/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Distributed Plant Hydraulic and Hydrological Modeling to Understand the Susceptibility of Riparian Woodland Trees to Drought‐Induced Mortality",
+    "type": "paper",
+    "doi": "10.1029/2018wr022801",
+    "url": "https://doi.org/10.1029/2018wr022801",
+    "repository": "Water Resources Research",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2019-catalina-jemez-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Energy budget increases reduce mean streamflow more than snow–rain transitions: using integrated modeling to isolate climate change impacts on Rocky Mountain hydrology",
+    "type": "paper",
+    "doi": "10.1088/1748-9326/11/4/044015",
+    "url": "https://doi.org/10.1088/1748-9326/11/4/044015",
+    "repository": "Environmental Research Letters",
+    "sites": [
+      "boulder",
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2016-2016-catalina-jemez-czo-annual-report-for-nsf-ear-13314/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Interactive Effects of Vegetation Type and Topographic Position on Nitrogen Availability and Loss in a Temperate Montane Ecosystem",
+    "type": "paper",
+    "doi": "10.1007/s10021-016-0094-8",
+    "url": "https://doi.org/10.1007/s10021-016-0094-8",
+    "repository": "Ecosystems",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2017-catalina-jemez-czo-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Persistent Urban Influence on Surface Water Quality via Impacted Groundwater",
+    "type": "paper",
+    "doi": "10.1021/acs.est.7b00271",
+    "url": "https://doi.org/10.1021/acs.est.7b00271",
+    "repository": "Environmental Science & Technology",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2019-catalina-jemez-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Plant hydraulics improves and topography mediates prediction of aspen mortality in southwestern USA",
+    "type": "paper",
+    "doi": "10.1111/nph.14098",
+    "url": "https://doi.org/10.1111/nph.14098",
+    "repository": "New Phytologist",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2018-catalina-jemez-czo-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Prototype campaign assessment of disturbance‐induced tree loss effects on surface properties for atmospheric modeling",
+    "type": "paper",
+    "doi": "10.1002/ecs2.1698",
+    "url": "https://doi.org/10.1002/ecs2.1698",
+    "repository": "Ecosphere",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2017-catalina-jemez-czo-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Quantifying the controls on potential soil production rates: a case study of the San Gabriel Mountains, California",
+    "type": "paper",
+    "doi": "10.5194/esurf-5-479-2017",
+    "url": "https://doi.org/10.5194/esurf-5-479-2017",
+    "repository": "Earth Surface Dynamics",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2017-catalina-jemez-czo-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Rangeland Responses to Predicted Increases in Drought Extremity",
+    "type": "paper",
+    "doi": "10.1016/j.rala.2016.06.009",
+    "url": "https://doi.org/10.1016/j.rala.2016.06.009",
+    "repository": "Rangelands",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2017-catalina-jemez-czo-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Role of Mineralogy and Climate in the Soil Carbon Cycle",
+    "type": "paper",
+    "doi": "10.1016/b978-0-444-63865-6.00004-1",
+    "url": "https://doi.org/10.1016/b978-0-444-63865-6.00004-1",
+    "repository": "Developments in Soil Science",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2017-catalina-jemez-czo-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Self‐Affine Fractal Spatial and Temporal Variability of the San Pedro River, Southern Arizona",
+    "type": "paper",
+    "doi": "10.1029/2018jf004853",
+    "url": "https://doi.org/10.1029/2018jf004853",
+    "repository": "Journal of Geophysical Research: Earth Surface",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2019-catalina-jemez-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Soil mineral assemblage and substrate quality effects on microbial priming",
+    "type": "paper",
+    "doi": "10.1016/j.geoderma.2018.01.039",
+    "url": "https://doi.org/10.1016/j.geoderma.2018.01.039",
+    "repository": "Geoderma",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2017-catalina-jemez-czo-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Spatiotemporal Variability in Water Sources Controls Chemical and Physical Properties of a Semi‐arid Urban River System",
+    "type": "paper",
+    "doi": "10.1111/1752-1688.12734",
+    "url": "https://doi.org/10.1111/1752-1688.12734",
+    "repository": "JAWRA Journal of the American Water Resources Association",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2019-catalina-jemez-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Stream Centric Methods for Determining Groundwater Contributions in Karst Mountain Watersheds",
+    "type": "paper",
+    "doi": "10.1029/2018wr022664",
+    "url": "https://doi.org/10.1029/2018wr022664",
+    "repository": "Water Resources Research",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2019-catalina-jemez-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Modeling a microbial community and biodiversity assay with OBO Foundry ontologies: the interoperability gains of a modular approach",
+    "type": "paper",
+    "doi": "10.1093/database/bau132",
+    "url": "https://doi.org/10.1093/database/bau132",
+    "repository": "Database",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorovel-et-al-2015-2015-catalina-jemez-czo-annual-report-for-nsf-ear-13314/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Rapid Broad-Scale Ecosystem Changes and Their Consequences for Biodiversity",
+    "type": "paper",
+    "doi": "10.2307/j.ctv8jnzw1.14",
+    "url": "https://doi.org/10.2307/j.ctv8jnzw1.14",
+    "repository": "Biodiversity and Climate Change",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorovel-et-al-2015-2015-catalina-jemez-czo-annual-report-for-nsf-ear-13314/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "A Multiscale, Hierarchical Model of Pulse Dynamics in Arid-Land Ecosystems",
+    "type": "paper",
+    "doi": "10.1146/annurev-ecolsys-120213-091650",
+    "url": "https://doi.org/10.1146/annurev-ecolsys-120213-091650",
+    "repository": "Annual Review of Ecology, Evolution, and Systematics",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2014,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorovel-et-al-2015-2015-catalina-jemez-czo-annual-report-for-nsf-ear-13314/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Chlorophyll Fluorescence Better Captures Seasonal and Interannual Gross Primary Productivity Dynamics Across Dryland Ecosystems of Southwestern North America",
+    "type": "paper",
+    "doi": "10.1002/2017gl075922",
+    "url": "https://doi.org/10.1002/2017gl075922",
+    "repository": "Geophysical Research Letters",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2019-catalina-jemez-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Fire Severity and Regeneration Strategy Influence Shrub Patch Size and Structure Following Disturbance",
+    "type": "paper",
+    "doi": "10.3390/f8070221",
+    "url": "https://doi.org/10.3390/f8070221",
+    "repository": "Forests",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2017-catalina-jemez-czo-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Global satellite monitoring of climate-induced vegetation disturbances",
+    "type": "paper",
+    "doi": "10.1016/j.tplants.2014.10.008",
+    "url": "https://doi.org/10.1016/j.tplants.2014.10.008",
+    "repository": "Trends in Plant Science",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorovel-et-al-2015-2015-catalina-jemez-czo-annual-report-for-nsf-ear-13314/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Integrating Species‐Specific Information in Models Improves Regional Projections Under Climate Change",
+    "type": "paper",
+    "doi": "10.1029/2019gl082762",
+    "url": "https://doi.org/10.1029/2019gl082762",
+    "repository": "Geophysical Research Letters",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2019-catalina-jemez-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Metabolic acceleration quantifies biological systems' ability to up-regulate metabolism in response to episodic resource availability",
+    "type": "paper",
+    "doi": "10.1016/j.jaridenv.2014.01.018",
+    "url": "https://doi.org/10.1016/j.jaridenv.2014.01.018",
+    "repository": "Journal of Arid Environments",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2014,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorovel-et-al-2015-2015-catalina-jemez-czo-annual-report-for-nsf-ear-13314/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Quantifying ecological memory in plant and ecosystem processes",
+    "type": "paper",
+    "doi": "10.1111/ele.12399",
+    "url": "https://doi.org/10.1111/ele.12399",
+    "repository": "Ecology Letters",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2014,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorovel-et-al-2015-2015-catalina-jemez-czo-annual-report-for-nsf-ear-13314/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Water use efficiency of annual‐dominated and bunchgrass‐dominated savanna intercanopy space",
+    "type": "paper",
+    "doi": "10.1002/eco.1452",
+    "url": "https://doi.org/10.1002/eco.1452",
+    "repository": "Ecohydrology",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2013,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorovel-et-al-2015-2015-catalina-jemez-czo-annual-report-for-nsf-ear-13314/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "When vegetation change alters ecosystem water availability",
+    "type": "paper",
+    "doi": "10.1111/gcb.12511",
+    "url": "https://doi.org/10.1111/gcb.12511",
+    "repository": "Global Change Biology",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2014,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorovel-et-al-2015-2015-catalina-jemez-czo-annual-report-for-nsf-ear-13314/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Distributed Hydrologic Modeling",
+    "type": "paper",
+    "doi": "10.1007/1-4020-2460-6_11",
+    "url": "https://doi.org/10.1007/1-4020-2460-6_11",
+    "repository": "Water Science and Technology Library",
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2006,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/catalina-jemez/publications/pub/chorover-et-al-2012-third-annual-report-for-nsf-ear-0724958-entitled-transf/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "From soil to sea: the role of groundwater in coastal critical zone processes",
+    "type": "paper",
+    "doi": "10.1002/wat2.1157",
+    "url": "https://doi.org/10.1002/wat2.1157",
+    "repository": "WIREs Water",
+    "awards": [
+      "nsf-1331856"
+    ],
+    "sites": [
+      "christina"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W2406681325",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Forest Hydrology and Biogeochemistry: Synthesis of Past Research and Future Directions",
+    "type": "paper",
+    "doi": "10.1007/978-94-007-1363-5",
+    "url": "https://doi.org/10.1007/978-94-007-1363-5",
+    "repository": "Ecological Studies",
+    "sites": [
+      "christina"
+    ],
+    "era": "czo",
+    "year": 2011,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/christina/publications/pub/sparks-et-al-2012-2012-crb-czo-annual-report-to-national-science-foundation/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The Use of Geochemical Mixing Models to Derive Runoff Sources and Hydrologic Flow Paths",
+    "type": "paper",
+    "doi": "10.1007/978-94-007-1363-5_8",
+    "url": "https://doi.org/10.1007/978-94-007-1363-5_8",
+    "repository": "Ecological Studies",
+    "sites": [
+      "christina"
+    ],
+    "era": "czo",
+    "year": 2011,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/christina/publications/pub/sparks-et-al-2011-2011-crb-czo-annual-report-to-national-science-foundation/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Coupling, scale, and engagement: a framework for critical zone education and outreach in intensively managed landscapes",
+    "type": "paper",
+    "doi": "10.1088/2515-7620/aeb856",
+    "url": "https://doi.org/10.1088/2515-7620/aeb856",
+    "repository": "Environmental Research Communications",
+    "awards": [
+      "nsf-1331906",
+      "nsf-2012850"
+    ],
+    "sites": [
+      "cinet",
+      "iml"
+    ],
+    "year": 2026,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1088/2515-7620/aeb856",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "From Roots to Canopy: An Evolving Framework for Critical Zone Education and Outreach",
+    "type": "paper",
+    "doi": "10.31223/x5zj3r",
+    "url": "https://doi.org/10.31223/x5zj3r",
+    "repository": "EarthArXiv (California Digital Library)",
+    "awards": [
+      "nsf-1331906",
+      "nsf-2012850"
+    ],
+    "sites": [
+      "cinet"
+    ],
+    "era": "cznet",
+    "year": 2026,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W7132854471",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Detecting Regimes of Critical Zone Processes, Drivers and Predictability With a Data‐Driven Framework",
+    "type": "paper",
+    "doi": "10.1029/2025av002098",
+    "url": "https://doi.org/10.1029/2025av002098",
+    "repository": "AGU Advances",
+    "awards": [
+      "nsf-2012850"
+    ],
+    "sites": [
+      "cinet"
+    ],
+    "era": "cznet",
+    "year": 2026,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1029/2025av002098",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Soil Organic Matter Dynamics in the Critical Zone",
+    "type": "paper",
+    "doi": "10.1007/978-3-031-69076-1_7",
+    "url": "https://doi.org/10.1007/978-3-031-69076-1_7",
+    "repository": "Advances in Critical Zone Science",
+    "awards": [
+      "nsf-2012850"
+    ],
+    "sites": [
+      "cinet",
+      "geomicrobiology"
+    ],
+    "era": "cznet",
+    "year": 2024,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4404797177",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Metabolomics analysis of unresolved molecular variability in stoichiometry dynamics of a stream dissolved organic matter",
+    "type": "paper",
+    "doi": "10.1016/j.watres.2022.118923",
+    "url": "https://doi.org/10.1016/j.watres.2022.118923",
+    "repository": "Water Research",
+    "awards": [
+      "nsf-1331906",
+      "nsf-2012850"
+    ],
+    "sites": [
+      "cinet",
+      "iml"
+    ],
+    "year": 2022,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1016/j.watres.2022.118923",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Biomarker heatmaps: visualization of complex biomarker data to detect storm-induced source changes in fluvial particulate organic carbon",
+    "type": "paper",
+    "doi": "10.1007/s12145-023-01039-y",
+    "url": "https://doi.org/10.1007/s12145-023-01039-y",
+    "repository": "Earth Science Informatics",
+    "awards": [
+      "nsf-1331906",
+      "nsf-2012850"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2023,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1007/s12145-023-01039-y",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Groundwater and soil moisture data collected in the coastal critical zone of the Delmarva Peninsula, United States",
+    "type": "paper",
+    "doi": "10.1016/j.dib.2025.111336",
+    "url": "https://doi.org/10.1016/j.dib.2025.111336",
+    "repository": "Data in Brief",
+    "awards": [
+      "nsf-2012484"
+    ],
+    "sites": [
+      "coastal"
+    ],
+    "era": "cznet",
+    "year": 2025,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1016/j.dib.2025.111336",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Directionality of mineral dust arriving in the alpine Critical Zone, Uinta Mountains, Utah, USA",
+    "type": "paper",
+    "doi": "10.1016/j.aeolia.2026.101069",
+    "url": "https://doi.org/10.1016/j.aeolia.2026.101069",
+    "repository": "Aeolian Research",
+    "awards": [
+      "nsf-2012082"
+    ],
+    "sites": [
+      "dust2"
+    ],
+    "era": "cznet",
+    "year": 2026,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1016/j.aeolia.2026.101069",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Radiogenic isotope variability in contemporary mineral dust across the intermountain west of the United States",
+    "type": "paper",
+    "doi": "10.1038/s41598-026-75322-5",
+    "url": "https://doi.org/10.1038/s41598-026-75322-5",
+    "repository": "Scientific Reports",
+    "awards": [
+      "nsf-2012082"
+    ],
+    "sites": [
+      "dust2"
+    ],
+    "era": "cznet",
+    "year": 2026,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1038/s41598-026-75322-5",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The 2024 Collectors Tour: A Case Study in Field-Based Geoscience Communication",
+    "type": "paper",
+    "doi": "10.5194/egusphere-2026-1586",
+    "url": "https://doi.org/10.5194/egusphere-2026-1586",
+    "awards": [
+      "nsf-2012082"
+    ],
+    "sites": [
+      "dust2"
+    ],
+    "era": "cznet",
+    "year": 2026,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.5194/egusphere-2026-1586",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Black spot infection in juvenile steelhead trout increases with stream temperature in northern California",
+    "type": "paper",
+    "doi": "10.1007/s10641-017-0599-9",
+    "url": "https://doi.org/10.1007/s10641-017-0599-9",
+    "repository": "Environmental Biology of Fishes",
+    "awards": [
+      "nsf-1331940"
+    ],
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/dietrich-et-al-2017-eel-river-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The salmonid and the subsurface: Hillslope storage capacity determines the quality and distribution of fish habitat",
+    "type": "paper",
+    "doi": "10.1002/ecs2.4436",
+    "url": "https://doi.org/10.1002/ecs2.4436",
+    "repository": "Ecosphere",
+    "awards": [
+      "nsf-1331940"
+    ],
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2023,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4321439338",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Seasonal shifts in the solute ion ratios of vadose zone rock moisture from the Eel River Critical Zone Observatory",
+    "type": "paper",
+    "doi": "10.1007/s11631-017-0169-z",
+    "url": "https://doi.org/10.1007/s11631-017-0169-z",
+    "repository": "Acta Geochimica",
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/dietrich-et-al-2018-eel-river-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "How Much Water Is Evaporated Across California? A Multiyear Assessment Using a Biophysical Model Forced With Satellite Remote Sensing Data",
+    "type": "paper",
+    "doi": "10.1029/2018wr023884",
+    "url": "https://doi.org/10.1029/2018wr023884",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-1331940"
+    ],
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/dietrich-et-al-2018-eel-river-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "On the Effect of Nonlinear Recessions on Low Flow Variability: Diagnostic of an Analytical Model for Annual Flow Duration Curves",
+    "type": "paper",
+    "doi": "10.1029/2019wr024912",
+    "url": "https://doi.org/10.1029/2019wr024912",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-1331940"
+    ],
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/dietrich-et-al-2019-eel-river-critical-zone-observatory-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Sensitivity of transpiration to subsurface properties: Exploration with a 1‐D model",
+    "type": "paper",
+    "doi": "10.1002/2016ms000901",
+    "url": "https://doi.org/10.1002/2016ms000901",
+    "repository": "Journal of Advances in Modeling Earth Systems",
+    "awards": [
+      "nsf-1331940"
+    ],
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/dietrich-et-al-2017-eel-river-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Controls on Stream Water Age in a Saturation Overland Flow‐Dominated Catchment",
+    "type": "paper",
+    "doi": "10.1029/2021wr031665",
+    "url": "https://doi.org/10.1029/2021wr031665",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-1331940"
+    ],
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2022,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4226362418",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Critical Zone Structure Under a Granite Ridge Inferred From Drilling and Three‐Dimensional Seismic Refraction Data",
+    "type": "paper",
+    "doi": "10.1029/2017jf004280",
+    "url": "https://doi.org/10.1029/2017jf004280",
+    "repository": "Journal of Geophysical Research: Earth Surface",
+    "awards": [
+      "nsf-1331940"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W2804982230",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Eighty years of food-web response to interannual variation in discharge recorded in river diatom frustules from an ocean sediment core",
+    "type": "paper",
+    "doi": "10.1073/pnas.1611884114",
+    "url": "https://doi.org/10.1073/pnas.1611884114",
+    "repository": "Proceedings of the National Academy of Sciences",
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/dietrich-et-al-2018-eel-river-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "H41L-1877 - Dendra: a real-time cloud-based time-series curation system",
+    "type": "paper",
+    "doi": "10.1002/essoar.10501341.1",
+    "url": "https://doi.org/10.1002/essoar.10501341.1",
+    "repository": "ESS Open Archive",
+    "awards": [
+      "nsf-1331940"
+    ],
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1002/essoar.10501341.1",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Spring temperature predicts upstream migration timing of invasive Sacramento pikeminnow within its introduced range",
+    "type": "paper",
+    "doi": "10.1007/s10641-023-01486-y",
+    "url": "https://doi.org/10.1007/s10641-023-01486-y",
+    "repository": "Environmental Biology of Fishes",
+    "awards": [
+      "nsf-1331940"
+    ],
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2023,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4388936335",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Microbial diversity and metabolic potential in cyanotoxin producing cyanobacterial mats throughout a river network",
+    "type": "paper",
+    "doi": "10.1101/294421",
+    "url": "https://doi.org/10.1101/294421",
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/dietrich-et-al-2018-eel-river-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Toward a new parameterization of hydraulic conductivity in climate models: Simulation of rapid groundwater fluctuations in N orthern C alifornia",
+    "type": "paper",
+    "doi": "10.1002/2015ms000516",
+    "url": "https://doi.org/10.1002/2015ms000516",
+    "repository": "Journal of Advances in Modeling Earth Systems",
+    "awards": [
+      "nsf-1331940"
+    ],
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1002/2015ms000516",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Proteogenomic analyses indicate bacterial methylotrophy and archaeal heterotrophy are prevalent below the grass root zone",
+    "type": "paper",
+    "doi": "10.7717/peerj.2687",
+    "url": "https://doi.org/10.7717/peerj.2687",
+    "repository": "PeerJ",
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/dietrich-et-al-2017-eel-river-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Enhancing the Value and Sustainability of Field Stations and Marine Laboratories in the 21st Century",
+    "type": "paper",
+    "doi": "10.17226/18806",
+    "url": "https://doi.org/10.17226/18806",
+    "repository": "National Academies Press eBooks",
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2014,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/dietrich-2015-eel-river-critical-zone-observatory-annual-report-2015/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Modeling the Effects of Increased Hurricane Frequency on the Tropical Forest Carbon Cycle",
+    "type": "paper",
+    "doi": "10.1007/s10021-024-00937-6",
+    "url": "https://doi.org/10.1007/s10021-024-00937-6",
+    "repository": "Ecosystems",
+    "awards": [
+      "nsf-1331841",
+      "nsf-2012878"
+    ],
+    "sites": [
+      "geomicrobiology"
+    ],
+    "era": "cznet",
+    "year": 2024,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4403012426",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Lessons Learned from Developing and Operating the Critical Zone Collaborative Network (CZNet) Data Cyberinfrastructure",
+    "type": "paper",
+    "doi": "10.22541/essoar.173457141.17661792/v1",
+    "url": "https://doi.org/10.22541/essoar.173457141.17661792/v1",
+    "repository": "ESS Open Archive",
+    "awards": [
+      "nsf-2012593",
+      "nsf-2012748",
+      "nsf-2012893"
+    ],
+    "sites": [
+      "hub"
+    ],
+    "era": "cznet",
+    "year": 2024,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4405530569",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Supporting Data Sharing and Discovery for the Earth's Critical Zone through Cross-Repository Interoperability",
+    "type": "paper",
+    "doi": "10.22541/essoar.170317314.47702779/v1",
+    "url": "https://doi.org/10.22541/essoar.170317314.47702779/v1",
+    "repository": "ESS Open Archive",
+    "awards": [
+      "nsf-2012593",
+      "nsf-2012748",
+      "nsf-2012893"
+    ],
+    "sites": [
+      "hub"
+    ],
+    "era": "cznet",
+    "year": 2023,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4390061957",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "An environmental cost-benefit analysis of alternative green roofing strategies",
+    "type": "paper",
+    "doi": "10.1016/j.ecoleng.2016.06.091",
+    "url": "https://doi.org/10.1016/j.ecoleng.2016.06.091",
+    "repository": "Ecological Engineering",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/kumar-2016-critical-zone-observatory-for-intensively-managed-landscapes-iml/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Changes of microbial residues after wetland cultivation and restoration",
+    "type": "paper",
+    "doi": "10.1007/s00374-019-01341-2",
+    "url": "https://doi.org/10.1007/s00374-019-01341-2",
+    "repository": "Biology and Fertility of Soils",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-et-al-2019-intensively-managed-landscapes-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Dynamic hyporheic and riparian flow path geometry through base flow recession in two headwater mountain stream corridors",
+    "type": "paper",
+    "doi": "10.1002/2016wr019875",
+    "url": "https://doi.org/10.1002/2016wr019875",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-2017-intensively-managed-landscapes-czo-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Effect of Spatial Filtering on Characterizing Soil Properties From Imaging Spectrometer Data",
+    "type": "paper",
+    "doi": "10.1109/jstars.2017.2701809",
+    "url": "https://doi.org/10.1109/jstars.2017.2701809",
+    "repository": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/kumar-2016-critical-zone-observatory-for-intensively-managed-landscapes-iml/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Enhanced conversion of newly-added maize straw to soil microbial biomass C under plastic film mulching and organic manure management",
+    "type": "paper",
+    "doi": "10.1016/j.geoderma.2017.10.036",
+    "url": "https://doi.org/10.1016/j.geoderma.2017.10.036",
+    "repository": "Geoderma",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-2017-intensively-managed-landscapes-czo-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Numerical simulations of hydraulic redistribution across climates: The role of the root hydraulic conductivities",
+    "type": "paper",
+    "doi": "10.1002/2014wr016509",
+    "url": "https://doi.org/10.1002/2014wr016509",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-2015-critical-zone-observatory-for-intensively-managed-landscapes-iml/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Plastic film mulching and nitrogen fertilization enhance the conversion of newly-added maize straw to water-soluble organic carbon",
+    "type": "paper",
+    "doi": "10.1016/j.still.2019.104527",
+    "url": "https://doi.org/10.1016/j.still.2019.104527",
+    "repository": "Soil and Tillage Research",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-et-al-2019-intensively-managed-landscapes-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Degradation and Microbial Uptake of C60 Fullerols in Contrasting Agricultural Soils",
+    "type": "paper",
+    "doi": "10.1021/acs.est.6b04637",
+    "url": "https://doi.org/10.1021/acs.est.6b04637",
+    "repository": "Environmental Science & Technology",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/kumar-2016-critical-zone-observatory-for-intensively-managed-landscapes-iml/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Predicting the direct and indirect impacts of climate change on malaria in coastal Kenya",
+    "type": "paper",
+    "doi": "10.1371/journal.pone.0211258",
+    "url": "https://doi.org/10.1371/journal.pone.0211258",
+    "repository": "PLOS ONE",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-et-al-2018-intensively-managed-landscapes-czo-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Experimental evidence on the performance of rating curves for continuous discharge estimation in complex flow situations",
+    "type": "paper",
+    "doi": "10.1016/j.jhydrol.2018.11.021",
+    "url": "https://doi.org/10.1016/j.jhydrol.2018.11.021",
+    "repository": "Journal of Hydrology",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-et-al-2018-intensively-managed-landscapes-czo-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Exploring Tracer Information and Model Framework Trade‐Offs to Improve Estimation of Stream Transient Storage Processes",
+    "type": "paper",
+    "doi": "10.1029/2018wr023585",
+    "url": "https://doi.org/10.1029/2018wr023585",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-et-al-2019-intensively-managed-landscapes-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Hydrologic controls on hyporheic exchange in a headwater mountain stream",
+    "type": "paper",
+    "doi": "10.1002/2017wr020576",
+    "url": "https://doi.org/10.1002/2017wr020576",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-2017-intensively-managed-landscapes-czo-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Simulation of dynamic expansion, contraction, and connectivity in a mountain stream network",
+    "type": "paper",
+    "doi": "10.1016/j.advwatres.2018.01.018",
+    "url": "https://doi.org/10.1016/j.advwatres.2018.01.018",
+    "repository": "Advances in Water Resources",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-et-al-2018-intensively-managed-landscapes-czo-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Tillage-induced surface soil roughness controls the chemistry and physics of eroded particles at early erosion stage",
+    "type": "paper",
+    "doi": "10.1016/j.still.2020.104807",
+    "url": "https://doi.org/10.1016/j.still.2020.104807",
+    "repository": "Soil and Tillage Research",
+    "sites": [
+      "cinet",
+      "iml"
+    ],
+    "year": 2021,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-et-al-2019-intensively-managed-landscapes-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "A Numerical Water Tracer Model for Understanding Event-Scale Hydrometeorological Phenomena",
+    "type": "paper",
+    "doi": "10.1175/jhm-d-17-0202.1",
+    "url": "https://doi.org/10.1175/jhm-d-17-0202.1",
+    "repository": "Journal of Hydrometeorology",
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-et-al-2018-intensively-managed-landscapes-czo-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Long-term changes in land use impact the accumulation of microbial residues in the particle-size fractions of a Mollisol",
+    "type": "paper",
+    "doi": "10.1007/s00374-017-1179-z",
+    "url": "https://doi.org/10.1007/s00374-017-1179-z",
+    "repository": "Biology and Fertility of Soils",
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-2017-intensively-managed-landscapes-czo-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Role of Oceanic and Land Moisture Sources and Transport in the Seasonal and Interannual Variability of Summer Monsoon in India",
+    "type": "paper",
+    "doi": "10.1175/jcli-d-16-0156.1",
+    "url": "https://doi.org/10.1175/jcli-d-16-0156.1",
+    "repository": "Journal of Climate",
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-et-al-2018-intensively-managed-landscapes-czo-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Role of Oceanic and Terrestrial Atmospheric Moisture Sources in Intraseasonal Variability of Indian Summer Monsoon Rainfall",
+    "type": "paper",
+    "doi": "10.1038/s41598-017-13115-7",
+    "url": "https://doi.org/10.1038/s41598-017-13115-7",
+    "repository": "Scientific Reports",
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-et-al-2018-intensively-managed-landscapes-czo-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Impact of Euro-American settlement on floodplain soil phosphorus depends on watershed position in the Upper Sangamon River Basin, east-central Illinois",
+    "type": "paper",
+    "doi": "10.1016/j.ancene.2026.100608",
+    "url": "https://doi.org/10.1016/j.ancene.2026.100608",
+    "repository": "Anthropocene",
+    "awards": [
+      "nsf-1331906"
+    ],
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2027,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1016/j.ancene.2026.100608",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Advancing our predictive understanding of river corridor exchange",
+    "type": "paper",
+    "doi": "10.1002/wat2.1327",
+    "url": "https://doi.org/10.1002/wat2.1327",
+    "repository": "WIREs Water",
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/iml/publications/pub/kumar-et-al-2019-intensively-managed-landscapes-czo-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Sediment transport and erosion",
+    "type": "paper",
+    "doi": "10.1201/9781315374246-15",
+    "url": "https://doi.org/10.1201/9781315374246-15",
+    "repository": "Hydrology and Water Resource Systems Analysis",
+    "sites": [
+      "iml"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/eel/publications/pub/kumar-2016-critical-zone-observatory-for-intensively-managed-landscapes-iml/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "On the Shoulders of Giants: Continuing the Legacy of Large-Scale Ecosystem Manipulation Experiments in Puerto Rico",
+    "type": "paper",
+    "doi": "10.3390/f10030210",
+    "url": "https://doi.org/10.3390/f10030210",
+    "repository": "Forests",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2019-luquillo-critical-zone-observatory-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Adsorption and Molecular Fractionation of Dissolved Organic Matter on Iron-Bearing Mineral Matrices of Varying Crystallinity",
+    "type": "paper",
+    "doi": "10.1021/acs.est.7b04953",
+    "url": "https://doi.org/10.1021/acs.est.7b04953",
+    "repository": "Environmental Science & Technology",
+    "awards": [
+      "nsf-0722476"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Concluding Remarks: Moving Forward on Scientific Knowledge and Management Approaches to Tropical Forests in the Anthropocene Epoch",
+    "type": "paper",
+    "doi": "10.3390/f10070572",
+    "url": "https://doi.org/10.3390/f10070572",
+    "repository": "Forests",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2019-luquillo-critical-zone-observatory-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Drought drives rapid shifts in tropical rainforest soil biogeochemistry and greenhouse gas emissions",
+    "type": "paper",
+    "doi": "10.1038/s41467-018-03352-3",
+    "url": "https://doi.org/10.1038/s41467-018-03352-3",
+    "repository": "Nature Communications",
+    "awards": [
+      "nsf-0722476"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Ecology of soil arthropod fauna in tropical forests: A review of studies from Puerto Rico",
+    "type": "paper",
+    "doi": "10.46429/jaupr.v101i2.13912",
+    "url": "https://doi.org/10.46429/jaupr.v101i2.13912",
+    "repository": "The Journal of Agriculture of the University of Puerto Rico",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Fire weather and likelihood: characterizing climate space for fire occurrence and extent in Puerto Rico",
+    "type": "paper",
+    "doi": "10.1007/s10584-017-2045-6",
+    "url": "https://doi.org/10.1007/s10584-017-2045-6",
+    "repository": "Climatic Change",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Geographical ecology of dry forest tree communities in the West Indies",
+    "type": "paper",
+    "doi": "10.1111/jbi.13198",
+    "url": "https://doi.org/10.1111/jbi.13198",
+    "repository": "Journal of Biogeography",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Hydro‐geomorphic behavior of contrasting tropical landscapes and critical zone response to changing climate",
+    "type": "paper",
+    "doi": "10.1002/esp.4503",
+    "url": "https://doi.org/10.1002/esp.4503",
+    "repository": "Earth Surface Processes and Landforms",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2019-luquillo-critical-zone-observatory-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Incipient chemical weathering at bedrock fracture interfaces in a tropical critical zone system, Puerto Rico",
+    "type": "paper",
+    "doi": "10.1016/j.gca.2019.02.028",
+    "url": "https://doi.org/10.1016/j.gca.2019.02.028",
+    "repository": "Geochimica et Cosmochimica Acta",
+    "awards": [
+      "nsf-0722476",
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2019-luquillo-critical-zone-observatory-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Infrared heater system for warming tropical forest understory plants and soils",
+    "type": "paper",
+    "doi": "10.1002/ece3.3780",
+    "url": "https://doi.org/10.1002/ece3.3780",
+    "repository": "Ecology and Evolution",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Late Holocene fire history and charcoal decay in subtropical dry forests of Puerto Rico",
+    "type": "paper",
+    "doi": "10.1186/s42408-019-0033-0",
+    "url": "https://doi.org/10.1186/s42408-019-0033-0",
+    "repository": "Fire Ecology",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2019-luquillo-critical-zone-observatory-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Redox Fluctuations Control the Coupled Cycling of Iron and Carbon in Tropical Forest Soils",
+    "type": "paper",
+    "doi": "10.1021/acs.est.8b03408",
+    "url": "https://doi.org/10.1021/acs.est.8b03408",
+    "repository": "Environmental Science & Technology",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Responses of Soil Labile Organic Carbon to a Simulated Hurricane Disturbance in a Tropical Wet Forest",
+    "type": "paper",
+    "doi": "10.3390/f9070420",
+    "url": "https://doi.org/10.3390/f9070420",
+    "repository": "Forests",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The role of soil redox conditions in microbial phosphorus cycling in humid tropical forests",
+    "type": "paper",
+    "doi": "10.1002/ecy.2928",
+    "url": "https://doi.org/10.1002/ecy.2928",
+    "repository": "Ecology",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2019-luquillo-critical-zone-observatory-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Belowground Response to Drought in a Tropical Forest Soil. II. Change in Microbial Function Impacts Carbon Composition",
+    "type": "paper",
+    "doi": "10.3389/fmicb.2016.00323",
+    "url": "https://doi.org/10.3389/fmicb.2016.00323",
+    "repository": "Frontiers in Microbiology",
+    "awards": [
+      "nsf-0722476"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-gonzalez-plante-silver-2016-annual-report-2016-luquillo-czo-the-ro/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Connecting tropical river DOM and POM to the landscape with lignin",
+    "type": "paper",
+    "doi": "10.1016/j.gca.2017.09.028",
+    "url": "https://doi.org/10.1016/j.gca.2017.09.028",
+    "repository": "Geochimica et Cosmochimica Acta",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Disentangling the long‐term effects of disturbance on soil biogeochemistry in a wet tropical forest ecosystem",
+    "type": "paper",
+    "doi": "10.1111/gcb.14027",
+    "url": "https://doi.org/10.1111/gcb.14027",
+    "repository": "Global Change Biology",
+    "awards": [
+      "nsf-0722476"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Iron-mediated mineralogical control of organic matter accumulation in tropical soils",
+    "type": "paper",
+    "doi": "10.1016/j.geoderma.2017.07.026",
+    "url": "https://doi.org/10.1016/j.geoderma.2017.07.026",
+    "repository": "Geoderma",
+    "awards": [
+      "nsf-0722476"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Soil Oxygen Limits Microbial Phosphorus Utilization in Humid Tropical Forest Soils",
+    "type": "paper",
+    "doi": "10.3390/soilsystems2040065",
+    "url": "https://doi.org/10.3390/soilsystems2040065",
+    "repository": "Soil Systems",
+    "awards": [
+      "nsf-0722476"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2019-luquillo-critical-zone-observatory-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Resolving a paradox—high mercury deposition, but low bioaccumulation in northeastern Puerto Rico",
+    "type": "paper",
+    "doi": "10.1007/s10646-019-02108-z",
+    "url": "https://doi.org/10.1007/s10646-019-02108-z",
+    "repository": "Ecotoxicology",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W2981421417",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Subsurface particle transport shapes the deep critical zone in a granitoid watershed",
+    "type": "paper",
+    "doi": "10.7185/geochemlet.2127",
+    "url": "https://doi.org/10.7185/geochemlet.2127",
+    "repository": "Geochemical Perspectives Letters",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3202992706",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Age and weathering rate of sediments in small catchments: The role of hillslope erosion",
+    "type": "paper",
+    "doi": "10.1016/j.gca.2014.02.010",
+    "url": "https://doi.org/10.1016/j.gca.2014.02.010",
+    "repository": "Geochimica et Cosmochimica Acta",
+    "awards": [
+      "nsf-0722476"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2014,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/frolking-gonzalez-plante-silver-2014-annual-report-2014-luquillo-czo-the-ro/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Contrasting evolution of iron phase composition in soils exposed to redox fluctuations",
+    "type": "paper",
+    "doi": "10.1016/j.gca.2018.05.019",
+    "url": "https://doi.org/10.1016/j.gca.2018.05.019",
+    "repository": "Geochimica et Cosmochimica Acta",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Microbial chemolithotrophy mediates oxidative weathering of granitic bedrock",
+    "type": "paper",
+    "doi": "10.1073/pnas.1909970117",
+    "url": "https://doi.org/10.1073/pnas.1909970117",
+    "repository": "Proceedings of the National Academy of Sciences",
+    "awards": [
+      "nsf-0722476",
+      "nsf-1331841"
+    ],
+    "sites": [
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W2996127321",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Universal characteristics of particle shape evolution by bed-load chipping",
+    "type": "paper",
+    "doi": "10.1126/sciadv.aao4946",
+    "url": "https://doi.org/10.1126/sciadv.aao4946",
+    "repository": "Science Advances",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "A 42 year inference of cloud base height trends in the Luquillo Mountains of northeastern Puerto Rico",
+    "type": "paper",
+    "doi": "10.3354/cr01529",
+    "url": "https://doi.org/10.3354/cr01529",
+    "repository": "Climate Research",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "A Multiyear Record of Rainfall and Ionic Composition along an Elevation Gradient in Northeastern Puerto Rico",
+    "type": "paper",
+    "doi": "10.4209/aaqr.200582",
+    "url": "https://doi.org/10.4209/aaqr.200582",
+    "repository": "Aerosol and Air Quality Research",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3128470736",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Anoxic conditions maintained high phosphorus sorption in humid tropical forest soils",
+    "type": "paper",
+    "doi": "10.5194/bg-17-89-2020",
+    "url": "https://doi.org/10.5194/bg-17-89-2020",
+    "repository": "Biogeosciences",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.5194/bg-17-89-2020",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Effects of Changes in Nitrogen Availability on Nitrogen Gas Emissions in a Tropical Forest During a Drought",
+    "type": "paper",
+    "doi": "10.1029/2018jg004851",
+    "url": "https://doi.org/10.1029/2018jg004851",
+    "repository": "Journal of Geophysical Research: Biogeosciences",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1029/2018jg004851",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Genesis, goals and achievements of Long-Term Ecological Research at the global scale: A critical review of ILTER and future directions",
+    "type": "paper",
+    "doi": "10.1016/j.scitotenv.2017.12.001",
+    "url": "https://doi.org/10.1016/j.scitotenv.2017.12.001",
+    "repository": "Science of The Total Environment",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Improving predictions of tropical forest response to climate change through integration of field studies and ecosystem modeling",
+    "type": "paper",
+    "doi": "10.1111/gcb.13863",
+    "url": "https://doi.org/10.1111/gcb.13863",
+    "repository": "Global Change Biology",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Nitrate uptake enhanced by availability of dissolved organic matter in tropical montane streams",
+    "type": "paper",
+    "doi": "10.1086/713070",
+    "url": "https://doi.org/10.1086/713070",
+    "repository": "Freshwater Science",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "geomicrobiology",
+      "luquillo"
+    ],
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3116251240",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Nitrification increases nitrogen export from a tropical river network",
+    "type": "paper",
+    "doi": "10.1086/694906",
+    "url": "https://doi.org/10.1086/694906",
+    "repository": "Freshwater Science",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Populations are not declining and food webs are not collapsing at the Luquillo Experimental Forest",
+    "type": "paper",
+    "doi": "10.1073/pnas.1820456116",
+    "url": "https://doi.org/10.1073/pnas.1820456116",
+    "repository": "Proceedings of the National Academy of Sciences",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2019-luquillo-critical-zone-observatory-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Representing methane emissions from wet tropical forest soils using microbial functional groups constrained by soil diffusivity",
+    "type": "paper",
+    "doi": "10.5194/bg-18-1769-2021",
+    "url": "https://doi.org/10.5194/bg-18-1769-2021",
+    "repository": "Biogeosciences",
+    "awards": [
+      "nsf-0722476"
+    ],
+    "sites": [
+      "geomicrobiology",
+      "luquillo"
+    ],
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3091374973",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Secondary Minerals Drive Extreme Lithium Isotope Fractionation During Tropical Weathering",
+    "type": "paper",
+    "doi": "10.1029/2021jf006366",
+    "url": "https://doi.org/10.1029/2021jf006366",
+    "repository": "Journal of Geophysical Research: Earth Surface",
+    "awards": [
+      "nsf-0722476",
+      "nsf-1331841"
+    ],
+    "sites": [
+      "geomicrobiology",
+      "luquillo"
+    ],
+    "year": 2022,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4210339605",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Shaping of topography by topographically-controlled vegetation in tropical montane rainforest",
+    "type": "paper",
+    "doi": "10.1371/journal.pone.0281835",
+    "url": "https://doi.org/10.1371/journal.pone.0281835",
+    "repository": "PLOS ONE",
+    "awards": [
+      "nsf-0722476",
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2023,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1371/journal.pone.0281835",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "State changes: insights from the U.S. Long Term Ecological Research Network",
+    "type": "paper",
+    "doi": "10.1002/ecs2.3433",
+    "url": "https://doi.org/10.1002/ecs2.3433",
+    "repository": "Ecosphere",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo",
+      "urban"
+    ],
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4211068690",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The Effect of Fractures on Weathering of Igneous and Volcaniclastic Sedimentary Rocks in the Puerto Rican Tropical Rain Forest",
+    "type": "paper",
+    "doi": "10.1016/j.proeps.2017.01.001",
+    "url": "https://doi.org/10.1016/j.proeps.2017.01.001",
+    "repository": "Procedia Earth and Planetary Science",
+    "sites": [
+      "luquillo",
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-gonzalez-plante-silver-2016-annual-report-2016-luquillo-czo-the-ro/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Tropical Forest Microclimatic Changes: Hurricane, Drought, and 15–20 Year Climate Trend Effects on Elevational Gradient Temperature and Moisture",
+    "type": "paper",
+    "doi": "10.3390/f14020325",
+    "url": "https://doi.org/10.3390/f14020325",
+    "repository": "Forests",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2023,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.3390/f14020325",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Understanding tropical forest abiotic response to hurricanes using experimental manipulations, field observations, and satellite data",
+    "type": "paper",
+    "doi": "10.5194/bg-17-3149-2020",
+    "url": "https://doi.org/10.5194/bg-17-3149-2020",
+    "repository": "Biogeosciences",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W2976981063",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Implementing and Assessing InTeGrate Critical Zone Science Materials in an Undergraduate Geoscience Program",
+    "type": "paper",
+    "doi": "10.1007/978-3-030-03273-9_6",
+    "url": "https://doi.org/10.1007/978-3-030-03273-9_6",
+    "repository": "AESS Interdisciplinary Environmental Studies and Sciences Series",
+    "sites": [
+      "luquillo",
+      "national",
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Continental-scale decrease in net primary productivity in streams due to climate warming",
+    "type": "paper",
+    "doi": "10.1038/s41561-018-0125-5",
+    "url": "https://doi.org/10.1038/s41561-018-0125-5",
+    "repository": "Nature Geoscience",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Drivers of nitrogen transfer in stream food webs across continents",
+    "type": "paper",
+    "doi": "10.1002/ecy.2009",
+    "url": "https://doi.org/10.1002/ecy.2009",
+    "repository": "Ecology",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Early stage litter decomposition across biomes",
+    "type": "paper",
+    "doi": "10.1016/j.scitotenv.2018.01.012",
+    "url": "https://doi.org/10.1016/j.scitotenv.2018.01.012",
+    "repository": "Science of The Total Environment",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Earth’s skin is an interdisciplinary laboratory",
+    "type": "paper",
+    "doi": "10.1063/pt.3.3813",
+    "url": "https://doi.org/10.1063/pt.3.3813",
+    "repository": "Physics Today",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Future Hurricanes Will Increase Palm Abundance and Decrease Aboveground Biomass in a Tropical Forest",
+    "type": "paper",
+    "doi": "10.1029/2022gl100090",
+    "url": "https://doi.org/10.1029/2022gl100090",
+    "repository": "Geophysical Research Letters",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2022,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1029/2022gl100090",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Nitrate decline unlikely to have triggered release of dissolved organic carbon and phosphate to streams",
+    "type": "paper",
+    "doi": "10.1111/gcb.13659",
+    "url": "https://doi.org/10.1111/gcb.13659",
+    "repository": "Global Change Biology",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Parsing Long-Term Tree Recruitment, Growth, and Mortality to Identify Hurricane Effects on Structural and Compositional Change in a Tropical Forest",
+    "type": "paper",
+    "doi": "10.3390/f13050796",
+    "url": "https://doi.org/10.3390/f13050796",
+    "repository": "Forests",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2022,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.3390/f13050796",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Partitioning assimilatory nitrogen uptake in streams: an analysis of stable isotope tracer additions across continents",
+    "type": "paper",
+    "doi": "10.1002/ecm.1280",
+    "url": "https://doi.org/10.1002/ecm.1280",
+    "repository": "Ecological Monographs",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Phosphorus Fractionation Responds to Dynamic Redox Conditions in a Humid Tropical Forest Soil",
+    "type": "paper",
+    "doi": "10.1029/2018jg004420",
+    "url": "https://doi.org/10.1029/2018jg004420",
+    "repository": "Journal of Geophysical Research: Biogeosciences",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Seepage Erosion in the Luquillo Mountains, Puerto Rico, Relict Landscapes",
+    "type": "paper",
+    "doi": "10.1029/2019jf005341",
+    "url": "https://doi.org/10.1029/2019jf005341",
+    "repository": "Journal of Geophysical Research: Earth Surface",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1029/2019jf005341",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The impact of hurricane disturbances on a tropical forest: implementing a palm plant functional type and hurricane disturbance module in ED2-HuDi V1.0",
+    "type": "paper",
+    "doi": "10.5194/gmd-15-5107-2022",
+    "url": "https://doi.org/10.5194/gmd-15-5107-2022",
+    "repository": "Geoscientific Model Development",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2022,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.5194/gmd-15-5107-2022",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The metabolic regimes of flowing waters",
+    "type": "paper",
+    "doi": "10.1002/lno.10726",
+    "url": "https://doi.org/10.1002/lno.10726",
+    "repository": "Limnology and Oceanography",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The next generation of site-based long-term ecological monitoring: Linking essential biodiversity variables and ecosystem integrity",
+    "type": "paper",
+    "doi": "10.1016/j.scitotenv.2017.08.111",
+    "url": "https://doi.org/10.1016/j.scitotenv.2017.08.111",
+    "repository": "Science of The Total Environment",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Controls on granitic weathering fronts in contrasting climates",
+    "type": "paper",
+    "doi": "10.1016/j.chemgeo.2019.119450",
+    "url": "https://doi.org/10.1016/j.chemgeo.2019.119450",
+    "repository": "Chemical Geology",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2019-luquillo-critical-zone-observatory-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Effects of sample storage on microbial Fe-reduction in tropical rainforest soils",
+    "type": "paper",
+    "doi": "10.1016/j.soilbio.2013.09.012",
+    "url": "https://doi.org/10.1016/j.soilbio.2013.09.012",
+    "repository": "Soil Biology and Biochemistry",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2014,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-gonzalez-plante-silver-2015-annual-report-2015-luquillo-czo-the-ro/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Forest Ecology and Conservation",
+    "type": "paper",
+    "doi": "10.5772/63322",
+    "url": "https://doi.org/10.5772/63322",
+    "repository": "InTech eBooks",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2018-luquillo-critical-zone-observatory-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "All Things Considered",
+    "type": "paper",
+    "doi": "10.1093/oso/9780190870041.003.0007",
+    "url": "https://doi.org/10.1093/oso/9780190870041.003.0007",
+    "repository": "Oxford Scholarship Online",
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/luquillo/publications/pub/mcdowell-et-al-2019-luquillo-critical-zone-observatory-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Biological Cycling of Mineral Nutrients in a Temperate Forested Shale Catchment",
+    "type": "paper",
+    "doi": "10.1029/2018jg004639",
+    "url": "https://doi.org/10.1029/2018jg004639",
+    "repository": "Journal of Geophysical Research: Biogeosciences",
+    "sites": [
+      "national"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/national/publications/pub/derry-2018-czo-national-office-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Effects of Dynamic Topography on the Cenozoic Carbonate Compensation Depth",
+    "type": "paper",
+    "doi": "10.1002/2017gc007386",
+    "url": "https://doi.org/10.1002/2017gc007386",
+    "repository": "Geochemistry, Geophysics, Geosystems",
+    "sites": [
+      "national"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/national/publications/pub/derry-2018-czo-national-office-annual-report-2018/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Ge/Si ratios point to increased contribution from deeper mineral weathering to streams after forest conversion to cropland",
+    "type": "paper",
+    "doi": "10.1016/j.apgeochem.2018.06.002",
+    "url": "https://doi.org/10.1016/j.apgeochem.2018.06.002",
+    "repository": "Applied Geochemistry",
+    "sites": [
+      "national"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/national/publications/pub/derry-l-2019-czo-national-office-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Organic acids and high soil CO2 drive intense chemical weathering of Hawaiian basalts: Insights from reactive transport models",
+    "type": "paper",
+    "doi": "10.1016/j.gca.2019.01.027",
+    "url": "https://doi.org/10.1016/j.gca.2019.01.027",
+    "repository": "Geochimica et Cosmochimica Acta",
+    "sites": [
+      "national"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/national/publications/pub/derry-l-2019-czo-national-office-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Data rescue in manuscripts: a hydrological modelling study example",
+    "type": "paper",
+    "doi": "10.1080/02626667.2019.1614593",
+    "url": "https://doi.org/10.1080/02626667.2019.1614593",
+    "repository": "Hydrological Sciences Journal",
+    "sites": [
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/national/publications/pub/derry-l-2019-czo-national-office-annual-report-2019/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Insights into mountain precipitation and snowpack from a basin‐scale wireless‐sensor network",
+    "type": "paper",
+    "doi": "10.1002/2016wr018825",
+    "url": "https://doi.org/10.1002/2016wr018825",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-0725097"
+    ],
+    "sites": [
+      "reynolds",
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2017-southern-sierra-critical-zone-observatory-2016-2017-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Assessing a Multi-Platform Data Fusion Technique in Capturing Spatiotemporal Dynamics of Heterogeneous Dryland Ecosystems in Topographically Complex Terrain",
+    "type": "paper",
+    "doi": "10.3390/rs9100981",
+    "url": "https://doi.org/10.3390/rs9100981",
+    "repository": "Remote Sensing",
+    "awards": [
+      "nsf-1331872"
+    ],
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-2017-reynolds-creek-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Carbon evolution and mixing effects on groundwater age calculations in fractured basalt, southwestern Idaho, U.S.A.",
+    "type": "paper",
+    "doi": "10.3389/frwa.2024.1388465",
+    "url": "https://doi.org/10.3389/frwa.2024.1388465",
+    "repository": "Frontiers in Water",
+    "awards": [
+      "nsf-1331872"
+    ],
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2024,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4400664144",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Estimated in-situ carbon sequestration rates in a weathered silicate basin, southwestern Idaho, U.S.A.",
+    "type": "paper",
+    "doi": "10.1016/j.chemgeo.2024.122460",
+    "url": "https://doi.org/10.1016/j.chemgeo.2024.122460",
+    "repository": "Chemical Geology",
+    "awards": [
+      "nsf-1331872"
+    ],
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2024,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4403635694",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Fundamental intra-specific differences in plant–water relations in a widespread desert shrub (Artemisia tridentata)",
+    "type": "paper",
+    "doi": "10.1007/s11258-020-01051-y",
+    "url": "https://doi.org/10.1007/s11258-020-01051-y",
+    "repository": "Plant Ecology",
+    "awards": [
+      "nsf-1331872"
+    ],
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-et-al-2018-reynolds-creek-critical-zone-observatory-annual-report-201/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Seasonality and evaporation of water resources in Reynolds Creek Experimental Watershed and Critical Zone Observatory, Southwestern Idaho, USA",
+    "type": "paper",
+    "doi": "10.1002/vzj2.20278",
+    "url": "https://doi.org/10.1002/vzj2.20278",
+    "repository": "Vadose Zone Journal",
+    "awards": [
+      "nsf-1331872"
+    ],
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2023,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4386328739",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "A machine learning approach to estimation of downward solar radiation from satellite-derived data products: An application over a semi-arid ecosystem in the U.S.",
+    "type": "paper",
+    "doi": "10.1371/journal.pone.0180239",
+    "url": "https://doi.org/10.1371/journal.pone.0180239",
+    "repository": "PLOS ONE",
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-2017-reynolds-creek-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Soil structure and soil moisture dynamics inferred from time-lapse electrical resistivity tomography",
+    "type": "paper",
+    "doi": "10.1016/j.catena.2021.105553",
+    "url": "https://doi.org/10.1016/j.catena.2021.105553",
+    "repository": "CATENA",
+    "awards": [
+      "nsf-1331872"
+    ],
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1016/j.catena.2021.105553",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Continental-scale patterns of extracellular enzyme activity in the subsoil: an overlooked reservoir of microbial activity",
+    "type": "paper",
+    "doi": "10.1088/1748-9326/abb0b3",
+    "url": "https://doi.org/10.1088/1748-9326/abb0b3",
+    "repository": "Environmental Research Letters",
+    "awards": [
+      "nsf-1331872",
+      "nsf-1331939"
+    ],
+    "sites": [
+      "geomicrobiology",
+      "reynolds",
+      "sierra"
+    ],
+    "year": 2020,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1088/1748-9326/abb0b3",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The Effect of Aspect and Elevation on Critical Zone Architecture in the Reynolds Creek Critical Zone Observatory: A Seismic Refraction Study",
+    "type": "paper",
+    "doi": "10.3389/frwa.2021.670524",
+    "url": "https://doi.org/10.3389/frwa.2021.670524",
+    "repository": "Frontiers in Water",
+    "awards": [
+      "nsf-1331872"
+    ],
+    "sites": [
+      "bedrock",
+      "reynolds"
+    ],
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3186000838",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Hydrometeorological observations from the rain-to-snow transition zone: a dataset from the Johnston Draw catchment, Reynolds Creek Experimental Watershed, Idaho, USA",
+    "type": "paper",
+    "doi": "10.5194/essd-2016-44",
+    "url": "https://doi.org/10.5194/essd-2016-44",
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-2016-reynolds-creek-critical-zone-observatory-annual-report-2016/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Impacts of precipitation and potential evapotranspiration patterns on downscaling soil moisture in regions with large topographic relief",
+    "type": "paper",
+    "doi": "10.1002/2016wr019907",
+    "url": "https://doi.org/10.1002/2016wr019907",
+    "repository": "Water Resources Research",
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-2017-reynolds-creek-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Stone Content Influence on Land Surface Model Simulation of Soil Moisture and Evapotranspiration at Reynolds Creek Watershed",
+    "type": "paper",
+    "doi": "10.1175/jhm-d-19-0075.1",
+    "url": "https://doi.org/10.1175/jhm-d-19-0075.1",
+    "repository": "Journal of Hydrometeorology",
+    "awards": [
+      "nsf-1331872"
+    ],
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1175/jhm-d-19-0075.1",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "A unified approach for process‐based hydrologic modeling: 2. Model implementation and case studies",
+    "type": "paper",
+    "doi": "10.1002/2015wr017200",
+    "url": "https://doi.org/10.1002/2015wr017200",
+    "repository": "Water Resources Research",
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-2015-reynolds-creek-critical-zone-observatory-annual-report-2015/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Application of Triple Collocation in Ground-Based Validation of Soil Moisture Active/Passive (SMAP) Level 2 Data Products",
+    "type": "paper",
+    "doi": "10.1109/jstars.2016.2569998",
+    "url": "https://doi.org/10.1109/jstars.2016.2569998",
+    "repository": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-2017-reynolds-creek-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Assessment of the SMAP Passive Soil Moisture Product",
+    "type": "paper",
+    "doi": "10.1109/tgrs.2016.2561938",
+    "url": "https://doi.org/10.1109/tgrs.2016.2561938",
+    "repository": "IEEE Transactions on Geoscience and Remote Sensing",
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2016,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-2017-reynolds-creek-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Development and assessment of the SMAP enhanced passive soil moisture product",
+    "type": "paper",
+    "doi": "10.1016/j.rse.2017.08.025",
+    "url": "https://doi.org/10.1016/j.rse.2017.08.025",
+    "repository": "Remote Sensing of Environment",
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-et-al-2018-reynolds-creek-critical-zone-observatory-annual-report-201/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Nonparametric triple collocation",
+    "type": "paper",
+    "doi": "10.1002/2017wr020359",
+    "url": "https://doi.org/10.1002/2017wr020359",
+    "repository": "Water Resources Research",
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-2017-reynolds-creek-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The two water worlds hypothesis: Addressing multiple working hypotheses and proposing a way forward",
+    "type": "paper",
+    "doi": "10.1002/eco.1843",
+    "url": "https://doi.org/10.1002/eco.1843",
+    "repository": "Ecohydrology",
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-2017-reynolds-creek-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Validation of SMAP surface soil moisture products with core validation sites",
+    "type": "paper",
+    "doi": "10.1016/j.rse.2017.01.021",
+    "url": "https://doi.org/10.1016/j.rse.2017.01.021",
+    "repository": "Remote Sensing of Environment",
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-2017-reynolds-creek-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Inference of Soil Hydrologic Parameters from Electronic Soil Moisture Records",
+    "type": "paper",
+    "doi": "10.3389/feart.2017.00025",
+    "url": "https://doi.org/10.3389/feart.2017.00025",
+    "repository": "Frontiers in Earth Science",
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-2017-reynolds-creek-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Boise State University",
+    "type": "paper",
+    "doi": "10.4324/9781315721606-17",
+    "url": "https://doi.org/10.4324/9781315721606-17",
+    "repository": "Graduate Study in Criminology and Criminal Justice",
+    "sites": [
+      "reynolds"
+    ],
+    "era": "czo",
+    "year": 2015,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/reynolds/publications/pub/lohse-2017-reynolds-creek-critical-zone-observatory-annual-report-2017/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "How mineralogy and slope aspect affect REE release and fractionation during shale weathering in the Susquehanna/Shale Hills Critical Zone Observatory",
+    "type": "paper",
+    "doi": "10.1016/j.chemgeo.2011.08.013",
+    "url": "https://doi.org/10.1016/j.chemgeo.2011.08.013",
+    "repository": "Chemical Geology",
+    "awards": [
+      "nsf-0725019"
+    ],
+    "sites": [
+      "luquillo",
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2011,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/shale-hills/publications/pub/duffy-and-brantley-2012-susquehannashale-hills-critical-zone-observatory-an/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The Hydropedograph Toolbox and its application",
+    "type": "paper",
+    "doi": "10.5194/hessd-9-14231-2012",
+    "url": "https://doi.org/10.5194/hessd-9-14231-2012",
+    "awards": [
+      "nsf-0725019"
+    ],
+    "sites": [
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2012,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/shale-hills/publications/pub/duffy-c-and-brantley-sl-2013-susquehannashale-hills-critical-zone-observato/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Observing and Simulating Spatial Variations of Forest Carbon Stocks in Complex Terrain",
+    "type": "paper",
+    "doi": "10.1029/2019jg005160",
+    "url": "https://doi.org/10.1029/2019jg005160",
+    "repository": "Journal of Geophysical Research: Biogeosciences",
+    "awards": [
+      "nsf-0725019",
+      "nsf-1239285",
+      "nsf-1331726"
+    ],
+    "sites": [
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W2997621023",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Soil Processes and Functions in Critical Zone Observatories: Hypotheses and Experimental Design",
+    "type": "paper",
+    "doi": "10.2136/vzj2010.0136",
+    "url": "https://doi.org/10.2136/vzj2010.0136",
+    "repository": "Vadose Zone Journal",
+    "sites": [
+      "luquillo",
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2011,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/shale-hills/publications/pub/duffy-and-brantley-2012-susquehannashale-hills-critical-zone-observatory-an/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Low rates of rock organic carbon oxidation and anthropogenic cycling of rhenium in a slowly denuding landscape",
+    "type": "paper",
+    "doi": "10.1002/esp.5543",
+    "url": "https://doi.org/10.1002/esp.5543",
+    "repository": "Earth Surface Processes and Landforms",
+    "awards": [
+      "nsf-1331726"
+    ],
+    "sites": [
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2023,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4313856281",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Preliminary estimates of regolith generation and mobility in the Susquehanna Shale Hills Critical Zone Observatory, Pennsylvania, using meteoric 10Be",
+    "type": "paper",
+    "doi": "10.1016/j.apgeochem.2011.03.053",
+    "url": "https://doi.org/10.1016/j.apgeochem.2011.03.053",
+    "repository": "Applied Geochemistry",
+    "sites": [
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2011,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/shale-hills/publications/pub/duffy-and-brantley-2011-susquehannashale-hills-critical-zone-observatory-an/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Seismic Ambient Noise Analyses Reveal Changing Temperature and Water Signals to 10s of Meters Depth in the Critical Zone",
+    "type": "paper",
+    "doi": "10.1029/2020jf005823",
+    "url": "https://doi.org/10.1029/2020jf005823",
+    "repository": "Journal of Geophysical Research: Earth Surface",
+    "awards": [
+      "nsf-1331726"
+    ],
+    "sites": [
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3120251961",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Temperature controls production but hydrology regulates export of dissolved organic carbon at the catchment scale",
+    "type": "paper",
+    "doi": "10.5194/hess-24-945-2020",
+    "url": "https://doi.org/10.5194/hess-24-945-2020",
+    "repository": "Hydrology and Earth System Sciences",
+    "awards": [
+      "nsf-0725019",
+      "nsf-1239285",
+      "nsf-1331726"
+    ],
+    "sites": [
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W2963066203",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Topographical shifts in fine root lifespan in a mixed, mesic temperate forest",
+    "type": "paper",
+    "doi": "10.1371/journal.pone.0254672",
+    "url": "https://doi.org/10.1371/journal.pone.0254672",
+    "repository": "PLOS ONE",
+    "awards": [
+      "nsf-0725019",
+      "nsf-1239285",
+      "nsf-1331726"
+    ],
+    "sites": [
+      "hub",
+      "shale-hills"
+    ],
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3181215285",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Using fixed-potential electrodes to quantify iron and manganese redox cycling in upland soils",
+    "type": "paper",
+    "doi": "10.1007/s10533-022-01012-9",
+    "url": "https://doi.org/10.1007/s10533-022-01012-9",
+    "repository": "Biogeochemistry",
+    "awards": [
+      "nsf-1331726"
+    ],
+    "sites": [
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2023,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4315705617",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Ideas and perspectives: Proposed best practices for collaboration at cross-disciplinary observatories",
+    "type": "paper",
+    "doi": "10.5194/bg-16-4661-2019",
+    "url": "https://doi.org/10.5194/bg-16-4661-2019",
+    "repository": "Biogeosciences",
+    "awards": [
+      "nsf-0725019",
+      "nsf-1239285",
+      "nsf-1331726"
+    ],
+    "sites": [
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W2996014712",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Streamflow Generation From Catchments of Contrasting Lithologies: The Role of Soil Properties, Topography, and Catchment Size",
+    "type": "paper",
+    "doi": "10.1029/2018wr023736",
+    "url": "https://doi.org/10.1029/2018wr023736",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-0725019",
+      "nsf-1239285",
+      "nsf-1331726"
+    ],
+    "sites": [
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W2973345608",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "The Limits of Homogenization: What Hydrological Dynamics can a Simple Model Represent at the Catchment Scale?",
+    "type": "paper",
+    "doi": "10.1029/2020wr029528",
+    "url": "https://doi.org/10.1029/2020wr029528",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-0725019",
+      "nsf-1239285",
+      "nsf-1331726"
+    ],
+    "sites": [
+      "dynamic-water",
+      "national",
+      "shale-hills",
+      "urban"
+    ],
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3153787980",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Toward catchment hydro‐biogeochemical theories",
+    "type": "paper",
+    "doi": "10.1002/wat2.1495",
+    "url": "https://doi.org/10.1002/wat2.1495",
+    "repository": "WIREs Water",
+    "awards": [
+      "nsf-1239285",
+      "nsf-1331726"
+    ],
+    "sites": [
+      "dynamic-water",
+      "national",
+      "shale-hills"
+    ],
+    "year": 2020,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3112444816",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Bark decomposition in white oak soil outperforms eastern hemlock soil, while bark type leads to consistent changes in soil microbial composition",
+    "type": "paper",
+    "doi": "10.1007/s10533-020-00701-7",
+    "url": "https://doi.org/10.1007/s10533-020-00701-7",
+    "repository": "Biogeochemistry",
+    "awards": [
+      "nsf-0725019",
+      "nsf-1239285",
+      "nsf-1331726"
+    ],
+    "sites": [
+      "hub",
+      "shale-hills"
+    ],
+    "year": 2020,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3088484484",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Developing boron isotopes to elucidate shale weathering in the critical zone",
+    "type": "paper",
+    "doi": "10.1016/j.chemgeo.2020.119900",
+    "url": "https://doi.org/10.1016/j.chemgeo.2020.119900",
+    "repository": "Chemical Geology",
+    "awards": [
+      "nsf-1239285",
+      "nsf-1331726"
+    ],
+    "sites": [
+      "dynamic-water",
+      "national",
+      "shale-hills"
+    ],
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3089657534",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Learning to Read the Chemistry of Regolith to Understand the Critical Zone",
+    "type": "paper",
+    "doi": "10.1146/annurev-earth-040809-152321",
+    "url": "https://doi.org/10.1146/annurev-earth-040809-152321",
+    "repository": "Annual Review of Earth and Planetary Sciences",
+    "sites": [
+      "luquillo",
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2011,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/shale-hills/publications/pub/duffy-and-brantley-2012-susquehannashale-hills-critical-zone-observatory-an/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Linking Stream Chemistry to Subsurface Redox Architecture",
+    "type": "paper",
+    "doi": "10.1029/2022wr033445",
+    "url": "https://doi.org/10.1029/2022wr033445",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-1239285",
+      "nsf-1331726"
+    ],
+    "sites": [
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2023,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4366590411",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Perspectives: Critical zone perspectives for managing changing forests",
+    "type": "paper",
+    "doi": "10.1016/j.foreco.2022.120627",
+    "url": "https://doi.org/10.1016/j.foreco.2022.120627",
+    "repository": "Forest Ecology and Management",
+    "awards": [
+      "nsf-1331726"
+    ],
+    "sites": [
+      "urban"
+    ],
+    "era": "cznet",
+    "year": 2023,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4309441547",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "On the controls of preferential flow in soils of different hillslope position and lithological origin",
+    "type": "paper",
+    "doi": "10.1002/hyp.13883",
+    "url": "https://doi.org/10.1002/hyp.13883",
+    "repository": "Hydrological Processes",
+    "awards": [
+      "nsf-0725019",
+      "nsf-1239285",
+      "nsf-1331726"
+    ],
+    "sites": [
+      "hub",
+      "shale-hills",
+      "urban"
+    ],
+    "year": 2020,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3049186508",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Approaches to Modeling Weathered Regolith",
+    "type": "paper",
+    "doi": "10.2138/rmg.2009.70.10",
+    "url": "https://doi.org/10.2138/rmg.2009.70.10",
+    "repository": "Reviews in Mineralogy and Geochemistry",
+    "sites": [
+      "national",
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2009,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/shale-hills/publications/pub/duffy-and-brantley-2009-susquehannashale-hills-critical-zone-observatory-an/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Fully-Coupled Modeling of Shallow Water Flow and Pollutant Transport on Unstructured Grids",
+    "type": "paper",
+    "doi": "10.1016/j.proenv.2012.01.200",
+    "url": "https://doi.org/10.1016/j.proenv.2012.01.200",
+    "repository": "Procedia Environmental Sciences",
+    "sites": [
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2012,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/shale-hills/publications/pub/duffy-c-and-brantley-sl-2013-susquehannashale-hills-critical-zone-observato/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Designing a road map for geoscience workflows",
+    "type": "paper",
+    "doi": "10.1029/2012eo240002",
+    "url": "https://doi.org/10.1029/2012eo240002",
+    "repository": "Eos, Transactions American Geophysical Union",
+    "sites": [
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2012,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/shale-hills/publications/pub/duffy-and-brantley-2012-susquehannashale-hills-critical-zone-observatory-an/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Simulating Preferential Flow by A Multi-dimensional Process-based HYDRUS Model",
+    "type": "paper",
+    "doi": "10.1002/essoar.10504687.1",
+    "url": "https://doi.org/10.1002/essoar.10504687.1",
+    "repository": "ESS Open Archive",
+    "awards": [
+      "nsf-0725019"
+    ],
+    "sites": [
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1002/essoar.10504687.1",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Application of ground penetrating radar for coarse root detection and quantification: a review",
+    "type": "paper",
+    "doi": "10.1007/s11104-012-1455-5",
+    "url": "https://doi.org/10.1007/s11104-012-1455-5",
+    "repository": "Plant and Soil",
+    "sites": [
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2012,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/shale-hills/publications/pub/duffy-and-brantley-2012-susquehannashale-hills-critical-zone-observatory-an/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Geophysical Investigations of Soil–Landscape Architecture and Its Impacts on Subsurface Flow",
+    "type": "paper",
+    "doi": "10.1016/b978-0-12-386941-8.00013-7",
+    "url": "https://doi.org/10.1016/b978-0-12-386941-8.00013-7",
+    "repository": "Hydropedology",
+    "sites": [
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2012,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/shale-hills/publications/pub/duffy-and-brantley-2012-susquehannashale-hills-critical-zone-observatory-an/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Hydropedology in the Ridge and Valley",
+    "type": "paper",
+    "doi": "10.1016/b978-0-12-386941-8.00012-5",
+    "url": "https://doi.org/10.1016/b978-0-12-386941-8.00012-5",
+    "repository": "Hydropedology",
+    "sites": [
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2012,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/shale-hills/publications/pub/duffy-and-brantley-2012-susquehannashale-hills-critical-zone-observatory-an/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Hydropedology: Towards new insights into interactive pedologic and hydrologic processes across scales",
+    "type": "paper",
+    "doi": "10.1016/j.jhydrol.2011.05.054",
+    "url": "https://doi.org/10.1016/j.jhydrol.2011.05.054",
+    "repository": "Journal of Hydrology",
+    "sites": [
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2011,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/shale-hills/publications/pub/duffy-and-brantley-2012-susquehannashale-hills-critical-zone-observatory-an/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Spatially distributed water-balance and meteorological data from the rain–snow transition, southern Sierra Nevada, California",
+    "type": "paper",
+    "doi": "10.5194/essd-10-1795-2018",
+    "url": "https://doi.org/10.5194/essd-10-1795-2018",
+    "repository": "Earth System Science Data",
+    "awards": [
+      "nsf-0725097",
+      "nsf-1239521",
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2018-southern-sierra-critical-zone-observatory-2017-2018-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Estimating evapotranspiration change due to forest treatment and fire at the basin scale in the Sierra Nevada, California",
+    "type": "paper",
+    "doi": "10.1002/eco.1978",
+    "url": "https://doi.org/10.1002/eco.1978",
+    "repository": "Ecohydrology",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2018-southern-sierra-critical-zone-observatory-2017-2018-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Long‐Term Variability of Soil Moisture in the Southern Sierra: Measurement and Prediction",
+    "type": "paper",
+    "doi": "10.2136/vzj2017.10.0178",
+    "url": "https://doi.org/10.2136/vzj2017.10.0178",
+    "repository": "Vadose Zone Journal",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2018-southern-sierra-critical-zone-observatory-2017-2018-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Competing droughts affect dust delivery to Sierra Nevada",
+    "type": "paper",
+    "doi": "10.1016/j.aeolia.2019.100545",
+    "url": "https://doi.org/10.1016/j.aeolia.2019.100545",
+    "repository": "Aeolian Research",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-et-al-2019-southern-sierra-critical-zone-observatory-2018-2019-annual/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Emerging Stress and Relative Resiliency of Giant Sequoia Groves Experiencing Multiyear Dry Periods in a Warming Climate",
+    "type": "paper",
+    "doi": "10.1002/2017jg004005",
+    "url": "https://doi.org/10.1002/2017jg004005",
+    "repository": "Journal of Geophysical Research: Biogeosciences",
+    "awards": [
+      "nsf-1239521"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2017-southern-sierra-critical-zone-observatory-2016-2017-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "High‐severity wildfire leads to multi‐decadal impacts on soil biogeochemistry in mixed‐conifer forests",
+    "type": "paper",
+    "doi": "10.1002/eap.2072",
+    "url": "https://doi.org/10.1002/eap.2072",
+    "repository": "Ecological Applications",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-et-al-2019-southern-sierra-critical-zone-observatory-2018-2019-annual/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Snowmelt response to simulated warming across a large elevation gradient, southern Sierra Nevada, California",
+    "type": "paper",
+    "doi": "10.5194/tc-11-2847-2017",
+    "url": "https://doi.org/10.5194/tc-11-2847-2017",
+    "repository": "The Cryosphere",
+    "awards": [
+      "nsf-0725097"
+    ],
+    "sites": [
+      "boulder",
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2018-southern-sierra-critical-zone-observatory-2017-2018-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Evapotranspiration response to multiyear dry periods in the semiarid western United States",
+    "type": "paper",
+    "doi": "10.1002/hyp.13322",
+    "url": "https://doi.org/10.1002/hyp.13322",
+    "repository": "Hydrological Processes",
+    "awards": [
+      "nsf-0725097",
+      "nsf-1239521",
+      "nsf-1331872",
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-et-al-2019-southern-sierra-critical-zone-observatory-2018-2019-annual/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Influence of Critical Zone Architecture and Snowpack on Streamflow Generation Processes: A Mountain‐Meadow Headwater System in a Mediterranean Climate",
+    "type": "paper",
+    "doi": "10.1029/2023wr034493",
+    "url": "https://doi.org/10.1029/2023wr034493",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2023,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4384028950",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "A top–down soil moisture and sap flux sampling design of a rain–snow transition mountain watershed",
+    "type": "paper",
+    "doi": "10.1002/hyp.13421",
+    "url": "https://doi.org/10.1002/hyp.13421",
+    "repository": "Hydrological Processes",
+    "awards": [
+      "nsf-0725097"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-et-al-2019-southern-sierra-critical-zone-observatory-2018-2019-annual/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Fire Reduces Fungal Species Richness and In Situ Mycorrhizal Colonization: A Meta-Analysis",
+    "type": "paper",
+    "doi": "10.4996/fireecology.130237746",
+    "url": "https://doi.org/10.4996/fireecology.130237746",
+    "repository": "Fire Ecology",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2017-southern-sierra-critical-zone-observatory-2016-2017-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Forest thinning impacts on the water balance of Sierra Nevada mixed‐conifer headwater basins",
+    "type": "paper",
+    "doi": "10.1002/2016wr019240",
+    "url": "https://doi.org/10.1002/2016wr019240",
+    "repository": "Water Resources Research",
+    "awards": [
+      "nsf-0725097"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W2626697426",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Fuels treatment and wildfire effects on runoff from Sierra Nevada mixed‐conifer forests",
+    "type": "paper",
+    "doi": "10.1002/eco.2151",
+    "url": "https://doi.org/10.1002/eco.2151",
+    "repository": "Ecohydrology",
+    "awards": [
+      "nsf-0725097"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W2981707807",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Porosity production in weathered rock: Where volumetric strain dominates over chemical mass loss",
+    "type": "paper",
+    "doi": "10.1126/sciadv.aao0834",
+    "url": "https://doi.org/10.1126/sciadv.aao0834",
+    "repository": "Science Advances",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1126/sciadv.aao0834",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Recent Patterns in Climate, Vegetation, and Forest Water Use in California Montane Watersheds",
+    "type": "paper",
+    "doi": "10.3390/f8080278",
+    "url": "https://doi.org/10.3390/f8080278",
+    "repository": "Forests",
+    "awards": [
+      "nsf-0725097"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2017-southern-sierra-critical-zone-observatory-2016-2017-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Tracking channel bed resiliency in forested mountain catchments using high temporal resolution channel bed movement",
+    "type": "paper",
+    "doi": "10.1016/j.geomorph.2017.10.026",
+    "url": "https://doi.org/10.1016/j.geomorph.2017.10.026",
+    "repository": "Geomorphology",
+    "awards": [
+      "nsf-0725097"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2018-southern-sierra-critical-zone-observatory-2017-2018-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Wildfire controls on evapotranspiration in California’s Sierra Nevada",
+    "type": "paper",
+    "doi": "10.1016/j.jhydrol.2020.125364",
+    "url": "https://doi.org/10.1016/j.jhydrol.2020.125364",
+    "repository": "Journal of Hydrology",
+    "awards": [
+      "nsf-0725097",
+      "nsf-1239521",
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3046280628",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Deep in the Sierra Nevada critical zone: saprock represents a large terrestrial organic carbon stock",
+    "type": "paper",
+    "doi": "10.1088/1748-9326/ac3bfe",
+    "url": "https://doi.org/10.1088/1748-9326/ac3bfe",
+    "repository": "Environmental Research Letters",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "geomicrobiology",
+      "sierra"
+    ],
+    "year": 2021,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1088/1748-9326/ac3bfe",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Determining How Critical Zone Structure Constrains Hydrogeochemical Behavior of Watersheds: Learning From an Elevation Gradient in California's Sierra Nevada",
+    "type": "paper",
+    "doi": "10.3389/frwa.2020.00023",
+    "url": "https://doi.org/10.3389/frwa.2020.00023",
+    "repository": "Frontiers in Water",
+    "awards": [
+      "nsf-0725097"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3080651581",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Assessing the effects of forest biomass reductions on forest health and streamflow",
+    "type": "paper",
+    "doi": "10.1002/hyp.14114",
+    "url": "https://doi.org/10.1002/hyp.14114",
+    "repository": "Hydrological Processes",
+    "awards": [
+      "nsf-0725097"
+    ],
+    "sites": [
+      "dynamic-water",
+      "sierra"
+    ],
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3135110007",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Detecting Rain–Snow-Transition Elevations in Mountain Basins Using Wireless Sensor Networks",
+    "type": "paper",
+    "doi": "10.1175/jhm-d-20-0028.1",
+    "url": "https://doi.org/10.1175/jhm-d-20-0028.1",
+    "repository": "Journal of Hydrometeorology",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1175/jhm-d-20-0028.1",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Enhancing carbon storage through proactively managing fire-prone coniferous mountain forests",
+    "type": "paper",
+    "doi": "10.1016/j.ecolmodel.2025.111332",
+    "url": "https://doi.org/10.1016/j.ecolmodel.2025.111332",
+    "repository": "Ecological Modelling",
+    "awards": [
+      "nsf-0725097",
+      "nsf-1239521",
+      "nsf-1331939"
+    ],
+    "sites": [
+      "geomicrobiology"
+    ],
+    "era": "cznet",
+    "year": 2025,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4414005780",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Evapotranspiration and Runoff Patterns Across California's Sierra Nevada",
+    "type": "paper",
+    "doi": "10.3389/frwa.2021.655485",
+    "url": "https://doi.org/10.3389/frwa.2021.655485",
+    "repository": "Frontiers in Water",
+    "awards": [
+      "nsf-0725097",
+      "nsf-1239521",
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3215200876",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Hydrologic Response of Sierra Nevada Mixed-Conifer Headwater Catchments to Vegetation Treatments and Wildfire in a Warming Climate",
+    "type": "paper",
+    "doi": "10.3389/ffgc.2020.539429",
+    "url": "https://doi.org/10.3389/ffgc.2020.539429",
+    "repository": "Frontiers in Forests and Global Change",
+    "awards": [
+      "nsf-0725097"
+    ],
+    "sites": [
+      "dynamic-water",
+      "sierra"
+    ],
+    "year": 2020,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.3389/ffgc.2020.539429",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Mechanisms Controlling Carbon Sinks in Semi‐Arid Mountain Ecosystems",
+    "type": "paper",
+    "doi": "10.1029/2021gb007186",
+    "url": "https://doi.org/10.1029/2021gb007186",
+    "repository": "Global Biogeochemical Cycles",
+    "awards": [
+      "nsf-0725097",
+      "nsf-1239521",
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2022,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4220748521",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Soil microbial communities associated with giant sequoia: How does the world's largest tree affect some of the world's smallest organisms?",
+    "type": "paper",
+    "doi": "10.1002/ece3.6392",
+    "url": "https://doi.org/10.1002/ece3.6392",
+    "repository": "Ecology and Evolution",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1002/ece3.6392",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Analysis of air mass trajectories to explain observed variability of tritium in precipitation at the Southern Sierra Critical Zone Observatory, California, USA",
+    "type": "paper",
+    "doi": "10.1016/j.jenvrad.2017.10.008",
+    "url": "https://doi.org/10.1016/j.jenvrad.2017.10.008",
+    "repository": "Journal of Environmental Radioactivity",
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2018-southern-sierra-critical-zone-observatory-2017-2018-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Elevational control of isotopic composition and application in understanding hydrologic processes in the mid Merced River catchment, Sierra Nevada, California, USA",
+    "type": "paper",
+    "doi": "10.5194/hess-28-2239-2024",
+    "url": "https://doi.org/10.5194/hess-28-2239-2024",
+    "repository": "Hydrology and Earth System Sciences",
+    "awards": [
+      "nsf-0725097",
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2024,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.5194/hess-28-2239-2024",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Evapotranspiration Mapping for Forest Management in California's Sierra Nevada",
+    "type": "paper",
+    "doi": "10.3389/ffgc.2020.00069",
+    "url": "https://doi.org/10.3389/ffgc.2020.00069",
+    "repository": "Frontiers in Forests and Global Change",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W3025593349",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Long-Term Monitoring of the Sierra Nevada Snowpack Using Wireless Sensor Networks",
+    "type": "paper",
+    "doi": "10.1109/jiot.2020.2970596",
+    "url": "https://doi.org/10.1109/jiot.2020.2970596",
+    "repository": "IEEE Internet of Things Journal",
+    "awards": [
+      "nsf-0725097"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2022,
+    "source": "crossref",
+    "source_url": "https://doi.org/10.1109/jiot.2020.2970596",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Water balance for gaged watersheds in the Central Sierra Nevada, California and Nevada, United States",
+    "type": "paper",
+    "doi": "10.3389/ffgc.2022.861711",
+    "url": "https://doi.org/10.3389/ffgc.2022.861711",
+    "repository": "Frontiers in Forests and Global Change",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2022,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W4286457093",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Distinct bioenergetic signatures in particulate versus mineral-associated soil organic matter",
+    "type": "paper",
+    "doi": "10.1016/j.geoderma.2018.05.024",
+    "url": "https://doi.org/10.1016/j.geoderma.2018.05.024",
+    "repository": "Geoderma",
+    "sites": [
+      "luquillo",
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2018-southern-sierra-critical-zone-observatory-2017-2018-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Management Implications of Snowpack Sensitivity to Temperature and Atmospheric Moisture Changes in Yosemite National Park, CA",
+    "type": "paper",
+    "doi": "10.1111/1752-1688.12647",
+    "url": "https://doi.org/10.1111/1752-1688.12647",
+    "repository": "JAWRA Journal of the American Water Resources Association",
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2018-southern-sierra-critical-zone-observatory-2017-2018-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "A Machine-Learning-Based Connectivity Model for Complex Terrain Large-Scale Low-Power Wireless Deployments",
+    "type": "paper",
+    "doi": "10.1109/tccn.2017.2741468",
+    "url": "https://doi.org/10.1109/tccn.2017.2741468",
+    "repository": "IEEE Transactions on Cognitive Communications and Networking",
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2017,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2018-southern-sierra-critical-zone-observatory-2017-2018-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Public Perceptions of California's Exceptional Drought",
+    "type": "paper",
+    "doi": "10.1111/1752-1688.12791",
+    "url": "https://doi.org/10.1111/1752-1688.12791",
+    "repository": "JAWRA Journal of the American Water Resources Association",
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-et-al-2019-southern-sierra-critical-zone-observatory-2018-2019-annual/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Estimating land surface variables and sensitivity analysis for CLM and VIC simulations using remote sensing products",
+    "type": "paper",
+    "doi": "10.1016/j.scitotenv.2018.03.138",
+    "url": "https://doi.org/10.1016/j.scitotenv.2018.03.138",
+    "repository": "Science of The Total Environment",
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2018-southern-sierra-critical-zone-observatory-2017-2018-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Rising synchrony controls western North American ecosystems",
+    "type": "paper",
+    "doi": "10.1111/gcb.14128",
+    "url": "https://doi.org/10.1111/gcb.14128",
+    "repository": "Global Change Biology",
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2017-southern-sierra-critical-zone-observatory-2016-2017-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "UC groundwater research: A survey",
+    "type": "paper",
+    "doi": "10.3733/ca.2018a0008",
+    "url": "https://doi.org/10.3733/ca.2018a0008",
+    "repository": "California Agriculture",
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2018,
+    "source": "czo-archive",
+    "source_url": "https://czo-archive.criticalzone.org/sierra/publications/pub/bales-2018-southern-sierra-critical-zone-observatory-2017-2018-annual-repor/",
+    "date_added": "2026-12-13"
+  },
+  {
+    "title": "Impacts of Transient Critical Zone Evolution on Landslide Susceptibility and Hazard Across the Utuado Batholith, Puerto Rico",
+    "type": "paper",
+    "doi": "10.1029/2025jf008847",
+    "url": "https://doi.org/10.1029/2025jf008847",
+    "repository": "Journal of Geophysical Research: Earth Surface",
+    "awards": [
+      "nsf-2012616"
+    ],
+    "sites": [
+      "urban"
+    ],
+    "era": "cznet",
+    "year": 2026,
+    "source": "openalex",
+    "source_url": "https://openalex.org/W7213545347",
+    "date_added": "2026-12-13"
   }
 ]
