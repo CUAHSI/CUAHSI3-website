@@ -45951,5 +45951,257 @@
     "source": "openalex",
     "source_url": "https://openalex.org/W7213545347",
     "date_added": "2026-12-13"
+  },
+  {
+    "title": "Examining subsurface response to an extreme precipitation event using HYDRUS‐1D",
+    "type": "paper",
+    "doi": "10.1002/vzj2.20189",
+    "url": "https://doi.org/10.1002/vzj2.20189",
+    "repository": "Vadose Zone Journal",
+    "awards": [
+      "nsf-1331828"
+    ],
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2022,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331828",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "Water within, moving through, and shaping the Earth's surface: Introducing a special issue on water in the critical zone",
+    "type": "paper",
+    "doi": "10.1002/hyp.13638",
+    "url": "https://doi.org/10.1002/hyp.13638",
+    "repository": "Hydrological Processes",
+    "awards": [
+      "nsf-1331828"
+    ],
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331828",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "From on high: Geochemistry of alpine springs, Niwot Ridge, Colorado Front Range, USA",
+    "type": "paper",
+    "doi": "10.1002/hyp.13436",
+    "url": "https://doi.org/10.1002/hyp.13436",
+    "repository": "Hydrological Processes",
+    "awards": [
+      "nsf-1331828"
+    ],
+    "sites": [
+      "boulder"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331828",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "Estimating Root Zone Soil Moisture Across the Eastern United States with Passive Microwave Satellite Data and a Simple Hydrologic Model",
+    "type": "paper",
+    "doi": "10.3390/rs11172013",
+    "url": "https://doi.org/10.3390/rs11172013",
+    "repository": "Remote Sensing",
+    "awards": [
+      "nsf-1331726"
+    ],
+    "sites": [
+      "shale-hills"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331726",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "Do fuel treatments decrease forest mortality or increase streamflow? A case study from the Sierra Nevada (USA)",
+    "type": "paper",
+    "doi": "10.1002/eco.2254",
+    "url": "https://doi.org/10.1002/eco.2254",
+    "repository": "Ecohydrology",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331939",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "Information content of snow hydrological signatures based on streamflow, precipitation and air temperature",
+    "type": "paper",
+    "doi": "10.1002/hyp.13762",
+    "url": "https://doi.org/10.1002/hyp.13762",
+    "repository": "Hydrological Processes",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2020,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331939",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "The sensitivity of modeled snow accumulation and melt to precipitation phase methods across a climatic gradient",
+    "type": "paper",
+    "doi": "10.5194/hess-23-3765-2019",
+    "url": "https://doi.org/10.5194/hess-23-3765-2019",
+    "repository": "Hydrology and Earth System Sciences",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331939",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "How realistic are water‐balance closure assumptions? A demonstration from the southern sierra critical zone observatory and kings river experimental watersheds",
+    "type": "paper",
+    "doi": "10.1002/hyp.14199",
+    "url": "https://doi.org/10.1002/hyp.14199",
+    "repository": "Hydrological Processes",
+    "awards": [
+      "nsf-1331939"
+    ],
+    "sites": [
+      "sierra"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331939",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "Introduction to the Special Issue on Tropical Forests: Management and Ecology in the Anthropocene",
+    "type": "paper",
+    "doi": "10.3390/f10010048",
+    "url": "https://doi.org/10.3390/f10010048",
+    "repository": "Forests",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2019,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331841",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "Measurement report: Impact of African aerosol particles on cloud evolution in a tropical montane cloud forest in the Caribbean",
+    "type": "paper",
+    "doi": "10.5194/acp-21-18011-2021",
+    "url": "https://doi.org/10.5194/acp-21-18011-2021",
+    "repository": "Atmospheric Chemistry and Physics",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331841",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "Quaternary record of terrestrial environmental change in response to climatic forcing and anthropogenic perturbations, in Puerto Rico",
+    "type": "paper",
+    "doi": "10.1016/j.quascirev.2020.106770",
+    "url": "https://doi.org/10.1016/j.quascirev.2020.106770",
+    "repository": "Quaternary Science Reviews",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331841",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "Forest Structure and Composition Are Critical to Hurricane Mortality",
+    "type": "paper",
+    "doi": "10.3390/f13020202",
+    "url": "https://doi.org/10.3390/f13020202",
+    "repository": "Forests",
+    "awards": [
+      "nsf-1331841"
+    ],
+    "sites": [
+      "luquillo"
+    ],
+    "era": "czo",
+    "year": 2022,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331841",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "U-series and Sr isotopes as tracers of mineral weathering and water routing from the deep Critical Zone to streamflow in a high-elevation volcanic catchment",
+    "type": "paper",
+    "doi": "10.1016/j.chemgeo.2021.120156",
+    "url": "https://doi.org/10.1016/j.chemgeo.2021.120156",
+    "repository": "Chemical Geology",
+    "awards": [
+      "nsf-1331408"
+    ],
+    "sites": [
+      "catalina-jemez"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331408",
+    "date_added": "2026-12-14"
+  },
+  {
+    "title": "Slope‐Aspect Induced Climate Differences Influence How Water Is Exchanged Between the Land and Atmosphere",
+    "type": "paper",
+    "doi": "10.1029/2020jg006027",
+    "url": "https://doi.org/10.1029/2020jg006027",
+    "repository": "Journal of Geophysical Research: Biogeosciences",
+    "awards": [
+      "nsf-1331940"
+    ],
+    "sites": [
+      "eel"
+    ],
+    "era": "czo",
+    "year": 2021,
+    "source": "par",
+    "source_url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1331940",
+    "date_added": "2026-12-14"
   }
 ]
