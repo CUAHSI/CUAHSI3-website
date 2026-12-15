@@ -156,7 +156,6 @@ as mobile-first utilities, with the same breakpoints the old helpers had:
   URLs used in NSF reporting and newsletter back issues.
 - **The `slug` frontmatter field drives URLs, not the filename.** Renaming a content
   file never changes its URL.
-- **`/member-portal` is unlinked from the nav** on purpose.
 
 ## Design tokens
 
@@ -178,4 +177,6 @@ reading style `.newsletter-prose`. Every page was converted section by section (
 `app.vue` wraps every page with `AppHeader`, `NuxtPage` and `AppFooter`. Pages contain
 no nav or footer markup. Nav has five items: About, Data & Computing, Learn & Train,
 Community, Hire CUAHSI. Each but Hire CUAHSI opens a panel of its pages; the list is `siteMenu` in
-`composables/useSiteMenu.ts`, the one place to change a menu entry.
+`composables/useSiteMenu.ts`, the one place to change a menu entry. `footerLinks` there (Support CUAHSI, Contact, Member
+Portal) is the row at the foot of every page and under the phone menu. `/member-portal` is linked from that row and under
+About (Jordan, 15 December 2026); it was once listed here as unlinked on purpose. It has no access control: org issue 219.
