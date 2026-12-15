@@ -30,6 +30,8 @@ Because the CVU is built on a reciprocal teaching model, only students from part
 
 ## For faculty
 
+**Now recruiting instructors for Fall 2027.** To express interest in teaching a CVU module, or to learn more, contact [Julia Masterman](/about/team/julia-masterman) at [jmasterman@cuahsi.org](mailto:jmasterman@cuahsi.org).
+
 Faculty at U.S. universities are eligible to propose and teach CVU modules as part of their regular teaching responsibilities. CUAHSI solicits module proposals annually, with applications typically due in mid-March for the following fall.
 
 **Faculty requirements:**
