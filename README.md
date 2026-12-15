@@ -56,7 +56,7 @@ Five top-level nav sections:
 /hire-cuahsi         Fee-for-service work — consulting, DevOps, data wrangling, integrations
 ```
 
-Plus unlisted (not in nav, reachable by direct URL):
+Plus the footer row on every page (Support CUAHSI, Contact, Member Portal; Member Portal also under About):
 ```
 /contact             Triaged contact routing — technical / membership / paid work / press
 /support             Donation page (Zeffy embed)
@@ -65,7 +65,7 @@ Plus unlisted (not in nav, reachable by direct URL):
 
 **`/highlights/`** still resolves — it's a permanent redirect to `/about/impact/`. Highlights was folded into About in an IA pass; the old URL is kept alive for existing links and NSF reporting references.
 
-⚠️ **`/member-portal` has no real access control.** It renders a directory of 229 real people's names and email addresses. It's deliberately not linked from the nav, but it is publicly reachable at that URL right now. Before this goes to production, this route needs to be gated at the edge — e.g. Cloudflare Access — since a client-side password check cannot actually protect statically-generated pages (the data ships in the build regardless of any JS gate). Don't add more sensitive content to this route until that's in place.
+⚠️ **`/member-portal` has no real access control.** It renders a directory of member representatives' names and institutions (228 people on 15 December 2026; their email addresses are taken out at parse time, see footgun 12, but are still in `content/members/reps.json` in this public repository). Since 15 December 2026 it is linked from the footer and the About menu. Sign-in with ORCID, and who keeps access, are in org issue 219. Before this goes to production, this route needs to be gated at the edge — e.g. Cloudflare Access — since a client-side password check cannot actually protect statically-generated pages (the data ships in the build regardless of any JS gate). Don't add more sensitive content to this route until that's in place.
 
 ---
 
@@ -225,7 +225,7 @@ The three flagship recurring programs (CVU, Snow Field School, Summer Institute)
 ```json
 { "first_name", "last_name", "institution", "email" }
 ```
-Flat array, 229 records. Powers `/member-portal`.
+Flat array, 228 records on 15 December 2026. Powers `/member-portal`.
 
 > **Note:** `full-team.json` and `reps.json` are bare JSON arrays. Nuxt Content will print a `JSON array is not supported... moving into body key` warning on startup — this is expected and harmless. Both pages already unwrap it correctly: `Array.isArray(data.body) ? data.body : []`.
 

@@ -11,6 +11,7 @@ export const siteMenu: MenuSection[] = [
     { label: 'Team', to: '/about/team', text: "CUAHSI's staff and how to reach them" },
     { label: 'Governance', to: '/about/governance', text: 'Board of Directors, committees and bylaws' },
     { label: 'Membership', to: '/about/membership', text: 'Our member institutions and how to join' },
+    { label: 'Member Portal', to: '/member-portal', text: 'Directory and resources for member representatives' },
     { label: 'Impact', to: '/about/impact', text: "Outcomes from CUAHSI's programs and infrastructure" },
     { label: 'Documents & policies', to: '/about/documents', text: 'Policies, annual reports and meeting minutes' },
   ] },
@@ -42,13 +43,14 @@ export const siteMenu: MenuSection[] = [
   { label: 'Hire CUAHSI', to: '/hire-cuahsi', entries: [] },
 ]
 
-// Links kept out of the five sections. The old header had Member Portal as a button and in its phone menu; it stays in
-// the phone menu only (the rules call /member-portal unlinked from the nav on purpose: Jordan's call, roadmap "decisions").
+// Links kept out of the five sections, at the foot of every page and under the phone menu. Member Portal is also under About
+// (Jordan, 15 December 2026: linked at every width, after the redesign had left it in the phone menu only). Support CUAHSI
+// stays first: the header shows it beside search on desktop.
 export const footerLinks = [
   { label: 'Support CUAHSI', to: '/support' },
   { label: 'Contact', to: '/contact' },
+  { label: 'Member Portal', to: '/member-portal' },
 ]
-export const phoneMenuLinks = [...footerLinks, { label: 'Member Portal', to: '/member-portal' }]
 
 // Route paths may end in a slash (/about/ on the built site); menu entries do not.
 const bare = (path: string) => path.length > 1 ? path.replace(/\/$/, '') : path

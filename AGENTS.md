@@ -111,7 +111,7 @@ Short forms. The full text of each, with reasons and how `verify.sh` enforces it
    Before offering a follow-up, look for the smaller way. If a request grows past what was asked, stop and say the new total.
 6. **Do not "fix" deliberate oddities.** Tidying them breaks live URLs: `content/research/` renders at
    `/about/impact/`; `pages/highlights/` holds redirect stubs to `/about/impact`; the `slug` frontmatter
-   field drives URLs, not the filename; `/member-portal` is unlinked from the nav on purpose. In full in
+   field drives URLs, not the filename. In full in
    `.claude/rules/site-code.md`.
 7. **Never guess what the repo contains.** Open the file. Do not describe a component,
    a config value or a fix as present because a document says so. If you did not check,

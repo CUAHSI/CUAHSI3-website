@@ -5,7 +5,7 @@
 // focus leaving that section, a click on a link, or moving to another page closes it. Hover does nothing,
 // so touch and keyboard work the same way. Below 1200px one button opens every section as a list that
 // opens one section at a time.
-import { siteMenu, footerLinks, phoneMenuLinks, isInSection, isPage } from '~/composables/useSiteMenu'
+import { siteMenu, footerLinks, isInSection, isPage } from '~/composables/useSiteMenu'
 
 const support = footerLinks[0] // Support CUAHSI, beside search on desktop
 
@@ -145,7 +145,7 @@ watch(() => route.path, () => { closeAll() })
           </div>
         </div>
         <div class="flex flex-wrap gap-x-[20px] gap-y-[6px] px-[12px] pt-[14px] text-[15px] text-steel">
-          <NuxtLink v-for="l in phoneMenuLinks" :key="l.to" :to="l.to">{{ l.label }}</NuxtLink>
+          <NuxtLink v-for="l in footerLinks" :key="l.to" :to="l.to">{{ l.label }}</NuxtLink>
         </div>
       </nav>
     </div>
