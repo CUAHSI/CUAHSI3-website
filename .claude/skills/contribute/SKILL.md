@@ -50,7 +50,10 @@ Done when the PR is open, its description is filled in, and the requester has th
    `gh pr create --repo CUAHSI/CUAHSI3-website --base main --head <branch>`.
 6. The description is the "Content" form in `.github/pull_request_template.md`, every line filled. Name the
    requester under "Requested by" and say where each fact came from (C2). A content request issue it finishes
-   gets `Closes #N`.
+   gets `Closes #N`. Once the PR has its number, `gh pr edit <N> --repo CUAHSI/CUAHSI3-website --body-file .agent/pr-body.md`
+   so each page under "Look at on the deploy preview" is a link to it on the preview,
+   `https://deploy-preview-<N>--cuahsi3-website.netlify.app/<path>`. On the fork route the links open only once a website
+   owner has approved the preview (step 7).
 7. Give the requester the PR link and say what happens next: the checks run, a website owner reviews and
    merges. On the organisation route a deploy preview link appears on the PR within minutes, to see the page
    before it goes live; on the fork route a website owner first approves the preview (and perhaps the checks),

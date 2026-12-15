@@ -11,7 +11,8 @@ One request is one PR (rule 3); several small requests that are ready together m
 2. `./scripts/verify.sh` passes. CI does the build, the link check and the smoke test.
 3. Commit, push and open the PR (rule 4 says when that needs a yes). The description is the content form in
    `.github/pull_request_template.md`. A PR that finishes a content request says `Closes #N`; the owner's merge closes it.
-   Give the owner the link. That is all.
+   Once the PR has its number, `gh pr edit <N> --repo CUAHSI/CUAHSI3-website --body-file .agent/pr-body.md` so each page under "Look at on the deploy
+   preview" (and each route in the visual review table, if the PR has the code form too) is a link to it on the preview, `https://deploy-preview-<N>--cuahsi3-website.netlify.app/<path>`. Give the owner the link. That is all.
 4. Changes asked for in review, and the author's follow-ups while it is open, are commits on the same branch.
 
 No log file, no reviewer, no screenshots, no roadmap line. If the request needs code (a field, a page change), put the small

@@ -13,7 +13,7 @@ Requested by: <!-- AGENTS.md, top -->
 - Calls that are mine, for you to change (C7):
 - Duplicate check (C4): what matched
 - `public/` files, and the item each belongs to:
-- Look at on the deploy preview:
+- Look at on the deploy preview: <!-- each page as a link: https://deploy-preview-<N>--cuahsi3-website.netlify.app/<path>, N = this PR's number; fill in with gh pr edit once the PR is open -->
 - Questions for a website owner, and what an owner already approved (unpublishing, redirect, has_profile):
 - verify.sh warnings, if any:
 - Corrections during the work:
@@ -34,7 +34,7 @@ Questions for a website owner: <!-- rule 8, schema, scope, redirects. "None" if 
 
 Reviewer's findings, unchanged, and what I did about each:
 
-What I could not check. Please look (phone = 390px, desktop = 1280px):
+What I could not check. Please look (phone = 390px, desktop = 1280px): <!-- each route as a link: https://deploy-preview-<N>--cuahsi3-website.netlify.app/<path>, N = this PR's number; fill in with gh pr edit once the PR is open -->
 
 | Route | Width | Look at / click | Expected |
 |---|---|---|---|
