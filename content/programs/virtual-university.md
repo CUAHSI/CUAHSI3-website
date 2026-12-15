@@ -8,7 +8,7 @@ season: Fall (September–December)
 audience: [graduate-students, faculty]
 contact: jmasterman@cuahsi.org
 partners: []
-funding: NSF EAR-1849458
+funding: NSF EAR-2535162
 tags: [graduate-education, inter-institutional, online, hydrology]
 excerpt: A multi-institution online graduate program offering 4-week modules on specialized hydrology topics — allowing students to take courses taught by leading faculty at other universities and earn credit at their home institution.
 published: true
