@@ -41,11 +41,15 @@ Faculty at U.S. universities are eligible to propose and teach CVU modules as pa
 - Hold virtual office hours for students from other institutions
 - Participate in at least one preparation call before the program starts
 
-**CUAHSI particularly welcomes modules in:**
-- Critical Zone Science
-- Food, Energy, and Water Systems (FEWS)
-- Remote Sensing
-- Hydrogeophysics
+A module can be on any topic in the hydrologic sciences. The strongest ones teach a method or a subfield that few campuses can offer on their own. Some that have drawn students from many universities, 2017 to 2025:
+- Snow Hydrology: Focus on Modeling
+- Applying GIS for Terrain and Watershed Analysis in Hydrology
+- Ecohydrology of Groundwater Dependent Ecosystems
+- Hydrologic Data Visualization
+- Advances in Drone-based Remote Sensing for Hydrologic Applications
+- Uncertainty Quantification, Sensitivity Analyses, and Inverse Methods in Hydrology
+
+Topics growing in water research that would make good new modules include machine learning and AI in hydrology, wildfire and post-fire hydrology, PFAS and other emerging contaminants, digital twins of water systems, and satellite hydrology.
 
 ## For students
 
