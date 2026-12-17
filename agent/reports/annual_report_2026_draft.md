@@ -46,6 +46,12 @@ Any opinions, findings and conclusions or recommendations expressed in this mate
 
 [CHECK: the 2025 report listed NSF-2103780 and NSF-2322510 too. No 2026 item on the website credits either. Keep, drop, or ask Maureen's successor (Henok Tedla) for the full active-award list.]
 
+### Cover
+
+![Two people kneel at the edge of a snow pit in a sunny clearing, one holding up a clear sample tube, with young pines and a snow-covered cabin behind them.](../../public/story-images/2026-snow-field-school.jpg)
+
+*Cover: working in a snow pit at the 2026 Snow Measurement Field School, Snow Mountain Ranch, Granby, Colorado, January 6, 2026. Photo: Julia Masterman.*
+
 ### 1. Letter from the President
 
 Dear CUAHSI community members,
@@ -63,6 +69,10 @@ Thank you to our members, our Board of Directors, our partners and our staff. CU
 Regards,
 Jordan S. Read, PhD
 President and Chief Executive Officer
+
+![Portrait of Jordan Read, CEO of CUAHSI.](../../public/newsletter-images/2026-november/ceo-jordan-read.jpg)
+
+*Jordan Read, President and CEO. [TO ADD: photo credit; this file is 240 pixels square, so a larger original is needed for print.]*
 
 [CHECK: the 2025 letter was signed "President & Chief Executive Officer" under the heading "Letter from the President." Keep both, or retitle "Letter from the CEO"?]
 
@@ -87,9 +97,11 @@ Milestones since then:[^milestones]
 - **2024:** HydroShare moves to the cloud.
 - **2025:** a new NSF Cooperative Agreement (2026 to 2028), and five new awards from CIROH.
 
-Through the year, community members wrote 25th anniversary reflections for the e-newsletter: Rick Hooper on a challenge for today's hydrologic scientists, Hoori Ajami on convening the community in a new era of water science, and JP Gannon.[^reflections]
+![CUAHSI 25th Anniversary Milestones: a winding river graphic with dated entries from 2001 to 2025.](../../public/news-images/25th-anniversary-milestones.jpg)
 
-[TO ADD: photo for the anniversary box. The milestones timeline PDF (`/documents/news/25th-Milestone-Rev-4a.pdf`) may serve as the graphic.]
+*The 25th anniversary milestones timeline, as published in September 2026. Could replace the milestone list in layout.*
+
+Through the year, community members wrote 25th anniversary reflections for the e-newsletter: Rick Hooper on a challenge for today's hydrologic scientists, Hoori Ajami on convening the community in a new era of water science, and JP Gannon.[^reflections]
 
 ### 3. HydroShare data infrastructure operations
 
@@ -123,9 +135,17 @@ In the second quarter CUAHSI released a redesigned HydroShare Discover interface
 
 With DataONE, CUAHSI ran DataONE's FAIR checks on 10,046 HydroShare resources, 7,681 of them publicly visible and 2,233 published. Published resources passed more of the Findable and Accessible checks than resources that were only visible. Interoperable and Reusable stayed low for both, about 20 to 25%. The median share of checks passed by published resources rose from 44% before July 2022 to 48% from 2023 on, after CUAHSI began reviewing publication requests by hand. Kimberlee Wong presented the results at the AGU Annual Meeting in December.[^hs-fair]
 
+![Kimberlee Wong talks with a visitor beside her HydroShare poster in the AGU poster hall.](../../public/story-images/2026-hydroshare-fair-poster-agu.jpg)
+
+*Kimberlee Wong presents the HydroShare FAIR poster at the AGU Annual Meeting, December 7, 2026. Photo: Emily Clark.*
+
 #### AI agents as HydroShare users
 
 CUAHSI's download records show self-identified AI agents pulling data from HydroShare: 29 downloads between March and December 2025, and [TO ADD: full-year 2026 count] in 2026 (936 by the end of August). The number of distinct agent families active each month grew from one to seven by August [TO ADD: December figure]. CUAHSI is using the signal to decide where to invest: machine-readable metadata, direct programmatic access, and resource pages built from schemas. It also paused a new R client after finding no clear evidence of demand.[^hs-ai]
+
+![Bar charts of HydroShare downloads by self-identified AI agents each month, March 2025 to September 2026, and the number of distinct agents each month.](../../public/story-images/2026-hydroshare-ai-agent-downloads.png)
+
+*Downloads by self-identified AI agents, March 2025 to September 2026. CUAHSI figure. [TO ADD: redraw through December 2026 for the full-year report.]*
 
 #### Making large datasets easier to use: STREAM
 
@@ -166,11 +186,19 @@ The Fall 2026 CUAHSI Virtual University (CVU) ran September 8 to December 3. Eig
 
 This year every module was asked to include a data competency component, and seven of the eight did. The CVU has reached more than 450 students at 28 universities since 2017.[^cvu][^townhall]
 
+![Courtney Di Vittorio stands beside a projection screen showing the CUAHSI Virtual University's program structure.](../../public/news-images/261210-agu-instructor-lunch-presentation.jpg)
+
+*Courtney Di Vittorio presents the CUAHSI Virtual University to instructors at AGU 2026, December 10. Photo: Julia Masterman.*
+
 [TO ADD: final 2026 enrollment, in the 2025 report's form (students and institutions). The website has 48 students enrolled in September.]
 
 #### Water Prediction Innovators Summer Institute
 
 The 11th Summer Institute ran June 8 to July 22, 2026, a collaboration of CUAHSI, The University of Alabama, the Alabama Water Institute and NOAA's Office of Water Prediction. Twenty-four graduate student fellows from 21 U.S. institutions formed research teams under seven Theme Leaders, on topics from precipitation forecasting to flood risk communication. Fellows presented their work at a Capstone in Tuscaloosa on July 22 to representatives of the NOAA Office of Water Prediction, CIROH and The University of Alabama. The results are in the 2026 final report on HydroShare.[^wpi]
+
+![About forty people wearing name badges stand together on a wooden museum floor, photographed from a balcony above.](../../public/story-images/2026-water-prediction-summer-institute.jpg)
+
+*Summer Institute participants on the opening day, June 8, 2026. Photo: Julia Masterman.*
 
 A paper that grew out of three Summer Institutes (2021 to 2023), "Machine Learning for a Heterogeneous Water Modeling Framework," received the American Water Resources Association's 2026 Kenneth J. Lanfear Award for Outstanding Technology Paper. Several of its authors are Summer Institute alumni who now work as assistant professors, at NASA and NOAA, as postdocs and at engineering firms.[^lanfear]
 
@@ -179,6 +207,10 @@ A paper that grew out of three Summer Institutes (2021 to 2023), "Machine Learni
 #### HydroLearn
 
 HydroLearn is an open collection of learning modules for hydrology and water resources engineering. In May and June, a HydroLearn and CIROH workshop and hackathon combined three days in Salt Lake City during the CIROH Developers Conference (May 27 to 29) with an eight-day virtual hackathon. Twenty-two fellows (research scientists, postdocs and graduate students) turned their research into 11 peer-reviewed modules that show tools built by the CIROH community.[^hydrolearn]
+
+![Participants with laptops talk around round tables in a meeting room.](../../public/story-images/260701-hydrolearn-ciroh-hackathon.jpg)
+
+*The HydroLearn and CIROH workshop at the CIROH Developers Conference, Salt Lake City, May 2026. [TO ADD: photo credit.]*
 
 #### Data Publishing Program
 
@@ -221,17 +253,37 @@ CUAHSI's cyberseminars are free and archived, and the archive holds more than 20
 
 **The first Water Science Exchange.** On November 12 to 14 CUAHSI held its first Water Science Exchange, "Water in Working Landscapes," at the University of Missouri in Columbia. Sixty-eight attendees took part in plenary sessions, a panel, a forum on AI in the water sciences, a poster session, 13 hands-on workshops and three field tours. Noel Aloysius and his team at the University of Missouri hosted. Almost 20% of registrants were new to CUAHSI.[^wse][^engagement]
 
+![Two photos side by side: participants on laptops in a workshop classroom, and a forum discussion at round tables.](../../public/newsletter-images/2026-december/water-science-exchange-2026.jpg)
+
+*The Human-Centered AI in Water Sciences workshop and the Special Topics Forum on AI in Water Sciences at the first Water Science Exchange, University of Missouri, November 2026. Photos: Jordan Read.*
+
 **Virtual Open Houses.** CUAHSI held Virtual Open Houses on June 24 and October 29, with updates from staff and group discussions. The fall session took up AI in the water sciences and CUAHSI's resources for instructors.[^voh]
 
 **Campus visits.** In 2026 CUAHSI set out to reach universities with little or no prior connection to it. After an internal Engagement Summit in Madison, Wisconsin (April 22 and 23), staff published a menu of talks, workshops and consultations any department can request. Visits this year included Hamilton College, the University of Florida, the University of Iowa, Iowa State University and the University of Nebraska-Lincoln. Staff also reached new departments through university librarians, which led to an introduction to HydroShare for the University of Pennsylvania.[^campus][^offerings]
 
+![A speaker stands at the front of a curved lecture hall beside a projected slide, while students with laptops listen.](../../public/story-images/2026-campus-outreach-engagement-summit.jpg)
+
+*A CUAHSI session at Hamilton College, February 10, 2026. Photo: Abner Bogan.*
+
 **Near-surface geophysics.** After a strategic partnership meeting in March with EarthScope, NHERI, CTEMPS and OpenTopography, CUAHSI helped plan the 2026 Near-Surface Geophysics Community Input Workshop (August 25 and 26, Albuquerque), sponsored by the NSF National Geophysical Facility. Ninety-four people attended. The five organizations have since formed a partnership to centralize support for near-surface geophysics, which has had no unified center.[^nsg]
+
+![Workshop attendees talk around a table covered with paper and sticky notes during a breakout session.](../../public/story-images/2026-near-surface-geophysics-workshop.jpg)
+
+*A breakout session at the Near-Surface Geophysics Community Input Workshop, Albuquerque, August 2026. Photo: Beth Pratt-Sitaula.*
 
 **AGU Annual Meeting 2026.** At the AGU Annual Meeting in San Francisco (December 7 to 11), CUAHSI marked its 25th year with a town hall, "CUAHSI Turns 25: Shaping the Future of Water Science Infrastructure and Education." Matching its engagement records to the meeting program, CUAHSI found 3,530 people it has worked with on the program, among them 41 past CUAHSI grant recipients, 78 Snow School participants and 130 Summer Institute fellows.[^townhall] About 150 people joined the Community Gathering that evening, about 35 the Summer Institute Gathering, and about 12 instructors the CVU and HydroLearn lunch the next day.[^agu-gathering][^agu-si][^agu-lunch] Staff presented five talks and posters, described in Section 5.
 
+![Jordan Read speaks from a podium beside a large screen showing a slide titled 1984 to 2001: rebuilding a field.](../../public/story-images/2026-cuahsi-turns-25-town-hall.jpg)
+
+*Jordan Read opens the town hall "CUAHSI Turns 25" at the AGU Annual Meeting, December 9, 2026. Photo: Danielle Tijerina-Kreuzer.*
+
+![A crowd of conference attendees mingles in a brick-walled restaurant hung with university banners while a speaker addresses them.](../../public/news-images/261209-agu-community-gathering.jpg)
+
+*About 150 people at CUAHSI's Community Gathering at AGU 2026, San Francisco, December 9. Photo: Julia Masterman.*
+
 **CIROH Science Meeting.** Five CUAHSI staff attended the CIROH Science Meeting in Tuscaloosa (September 14 to 17), and four presented, on data amplification, hydrologic process synthesis, the NextGen hydrofabric, HydroShare in CIROH research and new HydroLearn modules.[^ciroh-sm]
 
-[TO ADD: photos for each subsection. Credited candidates on the website: town hall (Danielle Tijerina-Kreuzer), Community Gathering, Summer Institute Gathering and instructor lunch (Julia Masterman), Water Science Exchange (J. Read).]
+[Photos left out for space, all on the website with credits: the Summer Institute Gathering and the instructor lunch attendees at AGU (Julia Masterman), the Summer Institute Capstone group (August e-newsletter), the Hamilton College group, the University of Florida workshop, and the National Model Evaluation Hackathon figure.]
 
 ### 5. Cyberinfrastructure and data innovation
 
@@ -239,7 +291,15 @@ CUAHSI's research team works with the community on new ways to handle water data
 
 **Community hydrofabrics.** A hydrofabric is the connected set of catchments, rivers and points of interest a water model runs on; NOAA's next-generation National Water Model runs on the NextGen hydrofabric. Today a correction to it usually arrives as an annotated screenshot that maintainers apply by hand. CUAHSI and partners at Utah State University, Brigham Young University and the University of Alabama built a reproducible pipeline that versions the source data, rebuilds the hydrofabric, and checks every contribution automatically, so reviewers can see what changed, where and why. Tony Castronova presented it at AGU.[^hydrofabric]
 
+![Tony Castronova at a podium beside a screen showing the title slide of his talk on community-driven hydrofabrics.](../../public/story-images/2026-community-hydrofabrics-agu.jpg)
+
+*Tony Castronova presents community hydrofabrics at the AGU Annual Meeting, December 10, 2026. Photo: Irene Garousi-Nejad.*
+
 **HAND-FIM-in-a-Box.** Flood inundation mapping is now an operational service at national scale, mostly built on the Height Above Nearest Drainage (HAND) method. HAND-FIM-in-a-Box packages NOAA's operational method in a container, reads only the data a scenario needs from the cloud, defines an experiment in one JSON file, and offers a web API. On a reach of the North Fork Kentucky River it ran 11.3 times faster and used 89% less memory than the baseline, and around Jackson, Kentucky it generated 92,848 flood maps in about 1.5 hours. Danielle Tijerina-Kreuzer presented it at AGU.[^fim]
+
+![Street map of Jackson, Kentucky, with the North Fork Kentucky River's mapped flood extent shaded blue.](../../public/story-images/2026-hand-fim-jackson-kentucky.jpg)
+
+*A flood inundation map for the North Fork Kentucky River at Jackson, Kentucky, during the July 2022 flood, made with HAND-FIM-in-a-Box. Image: Danielle Tijerina-Kreuzer.*
 
 **National Model Evaluation Hackathon.** In March, Danielle Tijerina-Kreuzer, Irene Garousi-Nejad and Tony Castronova co-organized a hackathon at Princeton University with researchers at Princeton and the University of Arizona, to co-design an open framework for evaluating hydrologic models against observations. The notebooks are on GitHub.[^hackathon]
 
@@ -261,6 +321,8 @@ CUAHSI houses the Coordinating Hub of the NSF Critical Zone Collaborative Networ
 
 **Preserving two decades of Critical Zone research.** NSF funded Critical Zone Observatories from 2007 to 2020, and CZNet followed. Their websites and data catalog are being retired, by August 2027 at the latest, when the CZNet Hub award ends.[^cz-page][^award-cznet] CUAHSI is developing a Critical Zone guide on its website, coming soon, that shows where the observatories' and the network's data and papers live today. It already lists [TO ADD: count at layout; 2,917 on December 16] datasets, papers and software entries, most of them in HydroShare.[^cz-products]
 
+[TO ADD: a photo for this section. The website has no 2026 Critical Zone photo, only the CZNet logo. A field photo from a former observatory, or a screenshot of the guide once it opens, would work.]
+
 ### 7. Grants and fellowships: outcomes
 
 CUAHSI's grant and fellowship programs ended in 2025.[^ar2025] Past recipients' work continued to pay off in 2026:
@@ -276,6 +338,8 @@ Announced at the Annual Membership Meeting on December 1:[^mm-awards]
 - **CUAHSI Community Service Award:** Dr. Anne Jefferson, University of Vermont
 - **CUAHSI Education & Engagement Award:** Dr. Emad Habib, University of Louisiana at Lafayette
 
+[TO ADD: portraits of Anne Jefferson and Emad Habib. The website has none.]
+
 [CHECK: the slide spells the second name "Emad Habib"; Jordan's note said "Ahmad Habib." The draft follows the slide.]
 
 ### 8. Membership
@@ -283,6 +347,8 @@ Announced at the Annual Membership Meeting on December 1:[^mm-awards]
 CUAHSI's members are U.S. universities, nonprofit affiliates and international affiliates who support a shared water science community, take part in its governance, and receive member discounts on CUAHSI events.[^ar2025]
 
 CUAHSI has 100 member institutions: 85 university members, 6 primarily undergraduate institutions, 5 non-profit affiliates and 4 international affiliates.[^members]
+
+[TO ADD: a map of the 100 member institutions would suit this page better than a photo. The website has a map of the 33 founding members (June e-newsletter), which could go in the 25 years box instead.]
 
 The University of Calgary joined as an International Member Institution in 2026.[^calgary]
 
@@ -438,6 +504,10 @@ With thanks to departing Directors Safeeq Khan, University of California, Merced
 
 CUAHSI welcomed six new staff in 2026: Danielle Tijerina-Kreuzer, Research Scientist, and Barbara Walker, Grants Administration Specialist (February); Brianna Kearns, Events and Training Support Fellow, Zahraa Alhmood, Research Software Developer, and Callie Porter-Borden, Software Engineer (May); and Henok Tedla, Controller (June).[^newstaff-feb][^newstaff-may][^henok]
 
+![Portraits of new staff Brianna Kearns, Zahraa Alhmood and Callie Porter-Borden.](../../public/newsletter-images/2026-may/new-staff-2026.jpg)
+
+*Three of the six staff who joined in 2026, from the May e-newsletter. [TO ADD: portraits of Danielle Tijerina-Kreuzer, Barbara Walker and Henok Tedla (all on the website) to make one row of six.]*
+
 CUAHSI staff as of December 2026:[^team]
 
 - Jordan Read, Chief Executive Officer
@@ -499,7 +569,7 @@ Placeholders in the draft, gathered:
 4. **Board and officers** (Section 10): the website shows a legacy snapshot; Architzel's affiliation disagrees between sources; Amy Burgin appears as both a current and a new director.
 5. **Staff departures and titles** (Section 11).
 6. **Award list** (front matter): whether NSF-2103780 and NSF-2322510 still belong.
-7. **Photos** for every section, and photo credits. Of the 2026 items on the website, the town hall, AGU gatherings, instructor lunch, Water Science Exchange and new staff have photos.
+7. **Photos** still missing: Critical Zone, the award recipients, a member map, a print-size CEO portrait, and credits for the CEO portrait and the HydroLearn photo. The rest are placed, with credits from the website.
 8. **The letter's middle paragraph** on what CUAHSI will do next, in Jordan's words.
 9. **Report title.** The past PDFs are titled "CUAHSI Annual Report"; confirm the 2026 title.
 
