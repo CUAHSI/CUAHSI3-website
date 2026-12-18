@@ -9,6 +9,12 @@ people_mentioned: [tony-castronova]
 partners: [Clemson University, University of Iowa, Tulane University]
 funding: NSF OAC-2320979 (CUAHSI subaward AWD-00000460)
 awards: [nsf-2320979-clemson-subaward]
+image:
+  src: /story-images/2026-watersofthack-hess-paper.jpg
+  alt: "Diagram of the WaterSoft Python package in three parts, one for each year of WaterSoftHack. 2024, data analytics: the HydroSuite web libraries HydroRTC, HydroLang and HydroCompute for communication, data and computing. 2025, machine learning: data acquisition and cleaning, data imputation, ARIMA models, neural networks, transformers and hyperparameter optimization. 2026, cloud and edge computing: a stack from physical servers through virtualization and orchestration to cloud services and client devices."
+  caption: "The WaterSoft Python package: what each year of WaterSoftHack taught."
+  credit: "Figure 4 from Panthi et al. (2026), HESS, CC BY 4.0"
+  fit: contain
 published: true
 excerpt: A new paper in Hydrology and Earth System Sciences describes WaterSoftHack, a two-week cybertraining program in data science, machine learning and cloud and edge computing for water science, and what three years of Fellows gained from it.
 ---
