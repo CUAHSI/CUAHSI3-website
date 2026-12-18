@@ -56,6 +56,13 @@
     "text": "The work is supported by a CUAHSI subaward from the University of Pittsburgh under NSF award {number}, \"Collaborative Research: Frameworks: Building a Collaboration Infrastructure: CyberWater2 -- A Sustainable Data/Model Integration Framework\" (January 2023 to December 2027)."
   },
   {
+    "id": "nsf-2320979-clemson-subaward",
+    "funder": "NSF",
+    "number": "2320979",
+    "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2320979",
+    "text": "The work is supported by a CUAHSI subaward (AWD-00000460) from Clemson University under NSF award {number}, \"Collaborative Research: CyberTraining: Implementation: Small: Inclusive Cyberinfrastructure and Machine Learning Training to Advance Water Science Research\" (January 2024 to December 2027)."
+  },
+  {
     "id": "ciroh-a22-0306-s004",
     "funder": "NOAA (via CIROH)",
     "number": "NA22NWS4320003",
