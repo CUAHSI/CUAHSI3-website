@@ -6,7 +6,8 @@ const { data: program } = await useAsyncData(`program-${slug}`, () =>
 )
 const notFound = computed(() => !program.value)
 useHead({ title: computed(() => program.value ? program.value.title : 'Not found') })
-const photo = computed(() => programPhotos[slug])
+// no banner for a picture marked card-only (banner: false): its page shows it in the text
+const photo = computed(() => programPhotos[slug]?.banner === false ? undefined : programPhotos[slug])
 </script>
 <template>
   <div class="font-dm text-deep">
@@ -23,10 +24,10 @@ const photo = computed(() => programPhotos[slug])
           <span v-for="a in program.audience" :key="a" class="bg-white rounded-full px-[12px] py-[5px] text-[14px] text-steel">{{ a.replace(/-/g,' ') }}</span>
         </div>
       </OwTitle>
-      <!-- The program's photo, from its impact story (composables/useProgramPhotos.ts), where there is one -->
+      <!-- The program's picture (composables/useProgramPhotos.ts), where there is one and it is not card-only -->
       <figure v-if="photo" class="mx-auto site-container max-w-site m-[0_auto_40px]">
-        <div class="relative aspect-[4/3] sm:aspect-[2/1] min-[900px]:aspect-[5/2] overflow-hidden rounded-[22px] min-[900px]:rounded-[28px]">
-          <img :src="photo.src" :alt="photo.alt" class="absolute inset-0 w-full h-full object-cover" :style="`object-position:${photo.position}`">
+        <div class="relative aspect-[4/3] sm:aspect-[2/1] min-[900px]:aspect-[5/2] overflow-hidden rounded-[22px] min-[900px]:rounded-[28px]" :class="{ 'bg-white': photo.fit === 'contain' }">
+          <img :src="photo.src" :alt="photo.alt" class="absolute inset-0 w-full h-full" :class="photo.fit === 'contain' ? 'object-contain' : 'object-cover'" :style="`object-position:${photo.position}`">
         </div>
         <figcaption class="m-[10px_0_0_8px] text-[14px] leading-[1.5] text-steel">{{ photo.caption }} · {{ photo.credit }}</figcaption>
       </figure>
