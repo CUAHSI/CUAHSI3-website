@@ -4,6 +4,12 @@ useHead({ title: 'Learn & Train' })
 const { data: programs } = await useAsyncData('lt-programs', () =>
   queryContent('programs').where({ published: true }).sort({ title: 1 }).find()
 )
+// The program cards in the order Jordan set (19 December 2026); a program not listed follows, by title
+const programOrder = ['summer-institute', 'virtual-university', 'snow-field-school', 'skills-certificate-pilot', 'watersofthack']
+const orderedPrograms = computed(() => {
+  const rank = (slug: string) => { const i = programOrder.indexOf(slug); return i === -1 ? programOrder.length : i }
+  return [...(programs.value ?? [])].sort((a, b) => rank(a.slug) - rank(b.slug))
+})
 
 const extras = [
   { tag: 'ONLINE MODULES', name: 'HydroLearn', desc: '60+ peer-reviewed learning modules on water science and water resources, free and open-access.', cta: 'Explore HydroLearn', to: 'https://www.hydrolearn.org', external: true },
@@ -56,8 +62,8 @@ const extras = [
         <NuxtLink to="/learn-train/archive" class="bg-white rounded-full px-[18px] py-[10px] text-[15px] font-medium hover:bg-pool">Full workshop archive →</NuxtLink>
       </div>
       <div class="grid grid-cols-[1fr] gap-[16px] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)]">
-        <NuxtLink v-for="p in programs" :key="p.slug" :to="`/learn-train/programs/${p.slug}`" class="group bg-white flex flex-col rounded-[22px] overflow-hidden">
-          <!-- A photo from the program's own impact story, where there is one (programs have no image field yet) -->
+        <NuxtLink v-for="p in orderedPrograms" :key="p.slug" :to="`/learn-train/programs/${p.slug}`" class="group bg-white flex flex-col rounded-[22px] overflow-hidden">
+          <!-- The program's picture (composables/useProgramPhotos.ts), where there is one (programs have no image field yet) -->
           <div v-if="programPhotos[p.slug]" class="relative h-[190px] overflow-hidden">
             <img :src="programPhotos[p.slug].src" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" :style="`object-position:${programPhotos[p.slug].position}`">
             <!-- The credit is visible but kept out of the link's name (the program page gives it with the caption) -->
