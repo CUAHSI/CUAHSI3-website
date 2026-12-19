@@ -4,7 +4,7 @@ slug: skills-certificate-pilot
 abbreviation: Fall 2026 Pilot
 status: pilot
 frequency: One pilot cohort, Fall 2026
-season: November 3 to December 4, 2026 (4 weeks, virtual)
+season: November 3 to December 3, 2026 (4 weeks, virtual)
 audience: [graduate-students, postdocs, early-career-researchers, professionals]
 contact: lplatt@cuahsi.org
 partners: [NASA, NOAA, USGS]
