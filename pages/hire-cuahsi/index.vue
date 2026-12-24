@@ -79,28 +79,33 @@ function clearInstitution() {
 
 const selectedService = ref('Software & infrastructure')
 
-// Four services (Jordan, 24 December 2026): DevOps and software engineering merged into one card at the higher rate; agentic
-// workflows and integrity audits added at $195. Each rate includes the service fee (composables/useServiceFee.ts). Ranges are
-// hours times the rate: software 40 to 400 hours, agentic 40 to 250, data 15 to 120, events 40 to 200.
-const serviceDefs = [
+// Four services (Jordan, 24 December 2026): DevOps and software engineering merged into one card; agentic workflows and
+// integrity audits added. Hourly ranges: software $175 to $198, agentic $176 to $207, data $115 to $136, events $69 to $82.
+// Each rate includes the service fee (composables/useServiceFee.ts). Project ranges are hours times the low and high rates,
+// high ends to the nearest $1,000: software 40 to 400 hours, agentic 40 to 250, data 15 to 120, events 40 to 200.
+// rate to rateMax: each service's hourly range; where a job falls depends on the staff assigned (Jordan, 24 December 2026)
+type ServiceDef = { tag: string; accent: string; title: string; qualifier?: string; desc: string; bullets: string[]; rate: number; rateMax?: number; range: string; label: string }
+const serviceDefs: ServiceDef[] = [
   {
     tag: 'SOFTWARE & INFRASTRUCTURE',
     accent: 'oklch(0.55 0.13 245)',
     title: 'Software engineering & computing environments',
     desc: 'Get running on the model versions, environments and datasets your research needs, or extend CUAHSI platforms and connect your systems to our data services. Our software engineers and cloud DevOps engineer do the work.',
     bullets: ['NOAA NextGen Water Model setup & configuration', 'Large datasets such as NOAA AORC and USGS CONUS404, with the cloud compute to use them', 'HydroShare or JupyterHub extensions; WaterOneFlow and WaterML integrations'],
-    rate: 189,
-    range: '$7,500 – $75,000 per project',
+    rate: 175,
+    rateMax: 198,
+    range: '$7,000 – $79,000 per project',
     label: 'Software & infrastructure',
   },
   {
-    tag: 'AGENTIC WORKFLOWS',
+    tag: 'AGENTIC WORKFLOWS & AUDITS',
     accent: 'oklch(0.52 0.13 290)',
     title: 'Agentic workflows & integrity audits',
-    desc: 'We build AI agent workflows that do repeatable research work, with the checks that show their output holds up. We also audit work independently: we interrogate a paper, dataset, model or code base, yours or one you rely on, whether or not AI helped make it.',
-    bullets: ['Agent pipelines for data harvesting, quality control and reporting', 'Integrity audits: each claim traced to its source, each result reproduced, citations and data provenance checked', 'Review steps and logs your team can run and audit after we hand over'],
-    rate: 195,
-    range: '$7,500 – $50,000 per project',
+    desc: 'We build AI agent workflows for repeatable research and operations work. We also review work delivered by consultants and vendors, including work produced with AI, so you have an independent check before you rely on it.',
+    bullets: ['Independent evaluation of delivered work: consultant models and tools, vendor data products, AI-generated code and reports', 'Integrity audits: claims traced to their sources, results reproduced where possible, data provenance checked', 'Agent pipelines for data harvesting, quality control and reporting, with logs your team can audit'],
+    rate: 176,
+    rateMax: 207,
+    range: '$7,000 – $52,000 per project',
     label: 'Agentic workflows & integrity audits',
   },
   {
@@ -109,8 +114,9 @@ const serviceDefs = [
     title: 'Data wrangling, munging & publication formatting',
     desc: 'Hands-on help cleaning, restructuring, and formatting datasets so they meet funder sharing requirements and are genuinely ready to publish.',
     bullets: ['Format conversion & schema alignment', 'Metadata & FAIR-compliance review', 'QC on large observational records'],
-    rate: 128,
-    range: '$2,000 – $15,000 per dataset',
+    rate: 115,
+    rateMax: 136,
+    range: '$1,750 – $16,000 per dataset',
     label: 'Data wrangling',
   },
   {
@@ -119,8 +125,9 @@ const serviceDefs = [
     title: 'Training workshop setup & logistics',
     desc: 'End-to-end support running a workshop or training event — recruiting participants, handling registration, and managing day-of logistics.',
     bullets: ['Participant recruiting & outreach', 'Registration & communications', 'On-site or virtual event logistics', 'Venue, travel and participant costs are billed at cost, on top of staff time'],
-    rate: 77,
-    range: '$3,000 – $15,000 per workshop',
+    rate: 69,
+    rateMax: 82,
+    range: '$2,800 – $16,000 per workshop',
     label: 'Events & logistics',
   },
 ]
@@ -225,7 +232,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
             </li>
           </ul>
           <div class="flex items-center justify-between mt-auto pt-[16px] border-t border-t-[rgba(18,48,63,.12)]">
-            <span class="text-[22px] font-medium [font-variant-numeric:tabular-nums]">${{ displayRate(s.rate) }}/hr</span>
+            <span class="text-[22px] font-medium [font-variant-numeric:tabular-nums]">${{ displayRate(s.rate) }}<template v-if="s.rateMax">–${{ displayRate(s.rateMax) }}</template>/hr</span>
             <span class="text-[14px] text-steel">{{ s.range }}</span>
           </div>
         </div>
@@ -235,7 +242,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
       <div class="rounded-[22px] bg-white p-[26px_28px] mt-[14px]">
         <h2 class="m-[0_0_10px] text-[24px] font-medium leading-[1.2] tracking-[-.01em]">How our rates are built</h2>
         <p class="m-[0_0_16px] text-[17px] leading-[1.6] text-[#24414F] max-w-[44em]">
-          Each rate is our cost for the staff time, plus a service fee. Our cost is the same for everyone: salary, fringe benefits and overhead. The service fee is {{ percent(SERVICE_FEE) }}. Member institutions get {{ percent(MEMBER_FEE_DISCOUNT) }} off the service fee, so they pay a {{ percent(MEMBER_SERVICE_FEE) }} fee. The discount is on the fee only, not on our cost.
+          Each rate is our cost for the staff time, plus a service fee. Our cost is the same for every client: salary, fringe benefits and overhead. Rates are a range because that cost depends on the staff assigned to the work. The service fee is {{ percent(SERVICE_FEE) }}. Member institutions get {{ percent(MEMBER_FEE_DISCOUNT) }} off the service fee, so they pay a {{ percent(MEMBER_SERVICE_FEE) }} fee. The discount is on the fee only, not on our cost.
         </p>
         <div class="overflow-x-auto">
           <table class="w-full max-w-[640px] border-collapse text-[16px] [font-variant-numeric:tabular-nums]">
