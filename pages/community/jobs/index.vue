@@ -3,7 +3,7 @@ const rights = "CUAHSI job board. Reuse of this compilation of listings without 
 useHead({
   title: 'Job board',
   meta: [
-    { name: 'description', content: 'Find and share water science job opportunities — postdocs, permanent positions, fellowships, and internships — through the CUAHSI community job board.' },
+    { name: 'description', content: 'Find and share water science job opportunities (postdocs, permanent positions, fellowships, and internships) through the CUAHSI community job board.' },
     // the same statement as the notice at the bottom of the page, for anyone or anything that reads page metadata
     { name: 'copyright', content: rights },
     { name: 'dcterms.rights', content: rights }
@@ -164,7 +164,7 @@ watch(sectorFilters, list => { if (!list.includes(activeSector.value)) activeSec
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Community', to: '/community' }, { label: 'Job board' }]">
       <template #title>Job board</template>
       <template #lead>
-        Find and share water science opportunities — postdocs, permanent positions, fellowships,
+        Find and share water science opportunities: postdocs, permanent positions, fellowships,
         and internships. Postings remain active for 60 days. Open to the full water science community.
       </template>
       <a href="https://cuahsi.jotform.com/222235514170142" target="_blank" rel="noopener"
@@ -243,7 +243,7 @@ watch(sectorFilters, list => { if (!list.includes(activeSector.value)) activeSec
         <div>
           <p class="m-[0_0_6px] text-[20px] font-medium">Have a position to share?</p>
           <p class="m-0 text-[16px] text-[#33505F] leading-[1.55]">
-            CUAHSI welcomes job postings relevant to the water science community — faculty positions,
+            CUAHSI welcomes job postings relevant to the water science community: faculty positions,
             postdocs, fellowships, internships, and industry roles. Postings are free and remain active for 60 days.
           </p>
         </div>

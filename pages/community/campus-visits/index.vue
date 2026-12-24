@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({
   title: 'Bring CUAHSI to your campus',
-  meta: [{ name: 'description', content: 'CUAHSI staff are available for free seminars, hands-on workshops, and consultations at universities, colleges, and research institutions — in person or virtual.' }]
+  meta: [{ name: 'description', content: 'CUAHSI staff are available for free seminars, hands-on workshops, and consultations at universities, colleges, and research institutions, in person or virtual.' }]
 })
 
 const offerings = [
@@ -10,7 +10,7 @@ const offerings = [
     duration: '1 hour',
     format: 'Seminar or webinar',
     title: 'Introduction to CUAHSI',
-    desc: 'An overview of CUAHSI programs, data tools, and services — what HydroShare is, what training programs exist, how to get involved, and what membership means. Tailored to your department and audience.',
+    desc: 'An overview of CUAHSI programs, data tools, and services: what HydroShare is, what training programs exist, how to get involved, and what membership means. Tailored to your department and audience.',
     goodFor: ['Department seminars', 'New grad student orientation', 'Faculty meetings', 'Virtual delivery'],
   },
   {
@@ -42,7 +42,7 @@ const offerings = [
     duration: '1–2 hours',
     format: 'Faculty or leadership meeting',
     title: 'Integrating CUAHSI learning resources into your curriculum',
-    desc: 'A conversation for faculty, department chairs, and deans about how CUAHSI learning resources can strengthen existing course offerings — with no new infrastructure required. Topics include: how the CUAHSI Virtual University works and how students earn credit at their home institution; using HydroLearn modules in existing hydrology and water resources courses; hosting or drawing on instructional materials through the Water Learning Commons; and setting up JupyterHub for classroom use so students can run data and code examples without local environment or package installation headaches.',
+    desc: 'A conversation for faculty, department chairs, and deans about how CUAHSI learning resources can strengthen existing course offerings, with no new infrastructure required. Topics include: how the CUAHSI Virtual University works and how students earn credit at their home institution; using HydroLearn modules in existing hydrology and water resources courses; hosting or drawing on instructional materials through the Water Learning Commons; and setting up JupyterHub for classroom use so students can run data and code examples without local environment or package installation headaches.',
     goodFor: ['Faculty', 'Department chairs', 'Deans and curriculum committees', 'Program coordinators'],
   },
 ]
@@ -69,7 +69,7 @@ const targets = [
       <template #title>Bring CUAHSI to your campus</template>
       <template #lead>
         CUAHSI staff are available for free seminars, hands-on workshops, and consultations at
-        universities, colleges, and research institutions — in person or virtual.
+        universities, colleges, and research institutions, in person or virtual.
       </template>
       <p class="m-[0_0_22px] text-[17px] text-steel leading-[1.6] max-w-[40em]">
         These visits introduce water scientists and students to CUAHSI programs and tools, support
@@ -101,7 +101,7 @@ const targets = [
       <section>
         <h2 class="m-[0_0_10px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Menu of options</h2>
         <p class="m-[0_0_22px] text-[17px] text-steel leading-[1.55] max-w-[40em]">
-          Most visits combine elements — a seminar followed by a hands-on session, or a lab consultation
+          Most visits combine elements: a seminar followed by a hands-on session, or a lab consultation
           after a department talk. We tailor content to your audience and needs.
         </p>
         <div class="grid grid-cols-[1fr] min-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] gap-[14px]">

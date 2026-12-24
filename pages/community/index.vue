@@ -92,7 +92,7 @@ const waysin = [
     icon: 'campus' as const,
     tile: 'bg-[#E1F0E9] text-[#14573F]',
     title: 'Bring CUAHSI to your campus',
-    desc: 'CUAHSI staff are available for free seminars, hands-on workshops, and consultations at universities and colleges — tailored to your audience, in person or virtual.',
+    desc: 'CUAHSI staff are available for free seminars, hands-on workshops, and consultations at universities and colleges, tailored to your audience, in person or virtual.',
     cta: 'See what we offer',
     href: '/community/campus-visits',
     internal: true,

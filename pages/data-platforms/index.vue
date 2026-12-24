@@ -30,7 +30,7 @@ const tools = [
     impactTag: 'jupyterhub',
     image: { src: '/site-images/tool-jupyterhub-notebook.jpg', alt: "A notebook open in CUAHSI JupyterHub: Accessing USGS water data using the dataRetrieval R package, with a photo of a USGS streamgage and a diagram of the package, and the notebook's outline in the side panel." },
     kicker: 'CLOUD COMPUTE',
-    tagline: 'Cloud notebooks for water science analysis — no local setup, ready in seconds.',
+    tagline: 'Cloud notebooks for water science analysis. No local setup, ready in seconds.',
     points: ['Pre-built water science environments', 'Large-memory options for big runs', 'Share notebooks as HydroShare resources'],
     tags: ['Python', 'R', 'Cloud'],
     cta: 'Launch compute',
@@ -41,7 +41,7 @@ const tools = [
     impactTag: 'water-data-services',
     image: { src: '/site-images/tool-his-hydroclient.jpg', alt: 'The HydroClient map after a search around Logan, Utah: clusters of monitoring sites across the valley and mountains.' },
     kicker: 'TIME-SERIES DATA',
-    tagline: 'Discover and access national time-series water data — map-based search, standardized WaterOneFlow/WaterML services, and export to common formats.',
+    tagline: 'Discover and access national time-series water data: map-based search, standardized WaterOneFlow/WaterML services, and export to common formats.',
     points: ['Map-based discovery by location, variable, and date range', 'WaterOneFlow web services with standardized WaterML output', 'Connects to national observation networks'],
     tags: ['WaterML', 'Time series', 'WaterOneFlow', 'Map', 'Discovery'],
     cta: 'Explore HIS',
@@ -53,7 +53,7 @@ const tools = [
     impactTag: 'matlab',
     image: { src: '/site-images/tool-matlab-online.jpg', alt: 'A MATLAB live script that downloads a HydroShare resource, reads its GeoTIFF (Logan.tf), resamples it and draws a 3D surface plot of elevation, open in MATLAB Online.' },
     kicker: 'SOFTWARE ACCESS',
-    tagline: 'Free browser-based access to MATLAB — no install, toolboxes included.',
+    tagline: 'Free browser-based access to MATLAB. No install, toolboxes included.',
     points: ['Browser-based, nothing to install', 'Common toolboxes included', 'Free to use'],
     tags: ['License', 'Free'],
     cta: 'Learn more',
@@ -66,7 +66,7 @@ const tools = [
   <div class="font-dm text-deep">
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Data & Computing' }]">
       <template #title>Tools for water science.</template>
-      <template #lead>CUAHSI operates open infrastructure for the water science community — from data publication and cloud computing to national data discovery.</template>
+      <template #lead>CUAHSI operates open infrastructure for the water science community, from data publication and cloud computing to national data discovery.</template>
       <div class="flex gap-[8px] flex-wrap items-center">
         <span class="text-[15px] text-steel mr-[4px]">Also here:</span>
         <NuxtLink to="/data-platforms/portals" class="bg-white rounded-full px-[16px] py-[9px] text-[15px] font-medium hover:bg-pool">Water data portals</NuxtLink>
@@ -104,7 +104,7 @@ const tools = [
           <div class="relative rounded-[20px] overflow-hidden h-[260px] min-[900px]:h-[340px] bg-[repeating-linear-gradient(135deg,#e7eef3_0_14px,#dfe8ee_14px_28px)]">
             <!-- A screenshot of the service, top left (logo and heading) kept in view; the placeholder label until one exists -->
             <img v-if="t.image" :src="t.image.src" :alt="t.image.alt" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-left-top">
-            <span v-else class="absolute left-[14px] bottom-[14px] text-[12px] text-steel bg-white px-[10px] py-[5px] rounded-full">SCREENSHOT — {{ t.name.toUpperCase() }}</span>
+            <span v-else class="absolute left-[14px] bottom-[14px] text-[12px] text-steel bg-white px-[10px] py-[5px] rounded-full">SCREENSHOT: {{ t.name.toUpperCase() }}</span>
           </div>
           <div v-if="relatedImpact(t.impactTag).length" class="grid grid-cols-[1fr] gap-[10px] min-[641px]:grid-cols-[1fr_1fr] mt-[10px]">
             <NuxtLink v-for="h in relatedImpact(t.impactTag)" :key="h.slug" :to="`/about/impact/${h.slug}`"

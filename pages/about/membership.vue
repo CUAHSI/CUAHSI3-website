@@ -50,7 +50,7 @@ function categoryLabel(key: string) {
           <ul class="flex flex-col gap-[12px] list-none p-0 m-0">
             <li class="flex items-start gap-3 text-[16px] leading-[1.55]">
               <span class="rounded-full flex-none mt-[9px] w-[7px] h-[7px] bg-water"></span>
-              <span><strong class="font-semibold">Priority support</strong> on HydroShare, JupyterHub, and MATLAB Online — faster turnaround on feature requests, storage upgrades, and account needs.</span>
+              <span><strong class="font-semibold">Priority support</strong> on HydroShare, JupyterHub, and MATLAB Online: faster turnaround on feature requests, storage upgrades, and account needs.</span>
             </li>
             <li class="flex items-start gap-3 text-[16px] leading-[1.55]">
               <span class="rounded-full flex-none mt-[9px] w-[7px] h-[7px] bg-water"></span>

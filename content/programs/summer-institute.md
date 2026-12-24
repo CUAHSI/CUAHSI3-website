@@ -31,7 +31,7 @@ To apply as a student fellow, applicants provide:
 
 ## How it works
 
-Students work in small teams mentored by university faculty and operational water prediction professionals. Each team pursues a self-contained research project aligned with CIROH's research themes — though there may be some overlap with a student's individual dissertation work, projects are designed to stand alone. The program culminates in a capstone presentation and a final project report; most project teams have gone on to publish their work in peer-reviewed journals.
+Students work in small teams mentored by university faculty and operational water prediction professionals. Each team pursues a self-contained research project aligned with CIROH's research themes. Though there may be some overlap with a student's individual dissertation work, projects are designed to stand alone. The program culminates in a capstone presentation and a final project report; most project teams have gone on to publish their work in peer-reviewed journals.
 
 [![Map of the institutions whose students and researchers have taken part in the Summer Institute since 2015, joined by blue lines, with lines converging on Tuscaloosa, Alabama, the host, drawn as a large square. Each institution is a dark dot sized by its fellows, ringed in orange where theme leads or course coordinators came from. Lines join a theme lead's institution to the institutions of the fellows who worked with that lead, heavier with more pairings. After the University of Alabama, the largest dots are UT Austin, BYU, Penn State, Iowa, San Diego State, Purdue and Utah State; Oregon State, Boise State, Kansas, Illinois, George Mason, Virginia Tech, City College of New York, UT Arlington, Florida and Tulane are also labelled. Alaska, Hawaii and Puerto Rico sit off the map's edge, and a column at the right lists institutions outside the US: Uppsala, Hohai, Yonsei, Dankook and Australian National.](/program-images/summer-institute-map.png)](/program-images/summer-institute-map-full.png)
 
@@ -46,10 +46,10 @@ Students work in small teams mentored by university faculty and operational wate
 
 ## Program timeline
 
-- **November–January** — application period
-- **March** — fellows notified of acceptance
-- **April–May** — informational webinars
-- **June–July** — seven-week residential program at the University of Alabama, Tuscaloosa, AL
+- **November–January**: application period
+- **March**: fellows notified of acceptance
+- **April–May**: informational webinars
+- **June–July**: seven-week residential program at the University of Alabama, Tuscaloosa, AL
 
 ## Eligibility
 
@@ -59,7 +59,7 @@ Applications are evaluated on student background, knowledge, training, and colla
 
 ## Track record
 
-In 2025 the program celebrated its 10th anniversary. The University of Alabama and Alabama Water Institute released a retrospective video — [*10 Years, 1 Mission: How Elite Water Scientists Built the National Water Model*](https://www.youtube.com/watch?v=pELjrFr_o_I) — documenting the program's decade of impact. Technical reports from each cohort are available:
+In 2025 the program celebrated its 10th anniversary. The University of Alabama and Alabama Water Institute released a retrospective video, [*10 Years, 1 Mission: How Elite Water Scientists Built the National Water Model*](https://www.youtube.com/watch?v=pELjrFr_o_I), documenting the program's decade of impact. Technical reports from each cohort are available:
 
 [2016](https://www.cuahsi.org/uploads/library/doc/161020_2016-Summer-Institute-Final-Report.pdf) · [2017](https://www.cuahsi.org/uploads/library/doc/CUAHSI_2017SI_TR14V102_DOI.pdf) · [2018](https://www.cuahsi.org/uploads/library/doc/CUAHSI_2018SI_TechnicalReport_0918FINAL%20(1).pdf) · [2019](https://www.cuahsi.org/uploads/library/doc/CUAHSI_2019_SI_Technical_Report%20(1).pdf) · [2022](https://www.cuahsi.org/uploads/library/doc/SI2022_Report_v1.2.pdf) · [2023](https://www.cuahsi.org/uploads/library/doc/SI2023_Report.pdf) · [2024](https://www.cuahsi.org/uploads/pages/doc/202407_Summer_Institute_Final_Report_v2.0.pdf) · [2025](https://www.cuahsi.org/uploads/pages/img/250728_SI_Final_Report.pdf) · [2026](https://www.hydroshare.org/resource/7b2b22d88a914bb79b3f48e5ea3ecaaf/)
 

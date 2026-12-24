@@ -123,7 +123,7 @@ const serviceDefs: ServiceDef[] = [
     tag: 'EVENTS & LOGISTICS',
     accent: 'oklch(0.54 0.12 150)',
     title: 'Training workshop setup & logistics',
-    desc: 'End-to-end support running a workshop or training event — recruiting participants, handling registration, and managing day-of logistics.',
+    desc: 'End-to-end support running a workshop or training event: recruiting participants, handling registration, and managing day-of logistics.',
     bullets: ['Participant recruiting & outreach', 'Registration & communications', 'On-site or virtual event logistics', 'Venue, travel and participant costs are billed at cost, on top of staff time'],
     rate: 69,
     rateMax: 82,
@@ -171,7 +171,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
 
           <!-- Confirmed state -->
           <div v-if="matchedInstitution" class="flex items-center justify-between gap-2">
-            <p class="m-0 text-[14px] font-medium text-[#15803D]">✓ {{ matchedInstitution.name }} — member institution</p>
+            <p class="m-0 text-[14px] font-medium text-[#15803D]">✓ {{ matchedInstitution.name }} is a member institution</p>
             <button ref="changeButton" @click="clearInstitution" class="text-[14px] font-medium text-steel cursor-pointer underline hover:text-water">Change</button>
           </div>
 
@@ -208,7 +208,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
       <!-- Issue 4: eligibility banner — free campus visits vs. paid work -->
       <div class="bg-pool rounded-[22px] p-[16px_24px] mb-[32px] flex items-center gap-[10px] flex-wrap">
         <span class="text-[16px] text-[#33505F]">
-          <strong class="font-semibold text-deep">Member university?</strong> Many training and consultation needs are covered free by a campus visit — check that first.
+          <strong class="font-semibold text-deep">Member university?</strong> Many training and consultation needs are covered free by a campus visit, so check that first.
         </span>
         <NuxtLink to="/community/campus-visits" class="text-[16px] font-semibold text-deep hover:underline">Campus visits →</NuxtLink>
       </div>
@@ -282,7 +282,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
       <div class="rounded-[22px] bg-white p-[26px_28px] mt-[14px]">
         <h2 class="m-[0_0_10px] text-[24px] font-medium leading-[1.2] tracking-[-.01em]">Writing a grant proposal that involves CUAHSI?</h2>
         <p class="m-[0_0_14px] text-[17px] leading-[1.6] text-[#24414F] max-w-[44em]">
-          The services above are exactly what most proposals should budget for CUAHSI as a consultant or contractor line item — whether you already have funds in hand or are writing them into a proposal now. That's the most common and straightforward way to bring us onto a project, in either case.
+          The services above are exactly what most proposals should budget for CUAHSI as a consultant or contractor line item, whether you already have funds in hand or are writing them into a proposal now. That's the most common and straightforward way to bring us onto a project, in either case.
         </p>
         <p class="m-[0_0_14px] text-[17px] leading-[1.6] text-[#24414F] max-w-[44em]">
           Two narrower situations call for something different:
@@ -290,7 +290,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
         <div class="grid grid-cols-[1fr] gap-[14px] min-[641px]:grid-cols-[1fr_1fr]">
           <div class="bg-ground rounded-[18px] p-[18px_20px]">
             <p class="m-[0_0_6px] text-[17px] font-semibold">Letters of Collaboration</p>
-            <p class="m-0 text-[15px] leading-[1.55] text-steel">If your proposal asks CUAHSI to commit to something we already have dedicated funding to support, we can provide a letter of collaboration at no cost — there's no fee-for-service need here, since the work is already funded on our end.</p>
+            <p class="m-0 text-[15px] leading-[1.55] text-steel">If your proposal asks CUAHSI to commit to something we already have dedicated funding to support, we can provide a letter of collaboration at no cost. There's no fee-for-service need here, since the work is already funded on our end.</p>
           </div>
           <div class="bg-ground rounded-[18px] p-[18px_20px]">
             <p class="m-[0_0_6px] text-[17px] font-semibold">Named collaborator on your grant</p>
@@ -298,7 +298,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
           </div>
         </div>
         <p class="m-[14px_0_0] text-[15px] leading-[1.6] text-steel">
-          Not sure which fits your proposal? <NuxtLink to="/contact" class="text-water font-medium">Ask us</NuxtLink> — most of the time, the answer is simply to line-item us above.
+          Not sure which fits your proposal? <NuxtLink to="/contact" class="text-water font-medium">Ask us</NuxtLink>. Most of the time, the answer is simply to line-item us above.
         </p>
       </div>
 
@@ -306,7 +306,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
       <div class="quote-panel bg-deep rounded-[28px] mt-[14px]">
         <span class="inline-block bg-[rgba(255,255,255,.12)] rounded-full px-[12px] py-[4px] text-[14px] font-semibold text-pool">Get a quote</span>
         <h2 class="m-[16px_0_20px] text-[30px] min-[900px]:text-[36px] font-medium leading-[1.1] tracking-[-.02em] text-white">
-          Tell us what you need — {{ selectedService }} and other work welcome.
+          Tell us what you need. {{ selectedService }} and other work welcome.
         </h2>
         <p class="m-[0_0_24px] text-[17px] leading-[1.55] text-[#B9D3E3] max-w-[36em]">
           Send us a short note with what you need, your organization, a rough budget range and when you need it.

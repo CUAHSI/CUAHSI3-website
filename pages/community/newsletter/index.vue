@@ -18,7 +18,7 @@ function fmtDate(d: string) {
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Community', to: '/community' }, { label: 'Newsletter' }]">
       <template #title>e-Newsletter archive</template>
       <template #lead>
-        The monthly digest — assembled from <NuxtLink to="/community/news" class="text-water font-medium">News</NuxtLink>
+        The monthly digest, assembled from <NuxtLink to="/community/news" class="text-water font-medium">News</NuxtLink>
         and <NuxtLink to="/about/impact" class="text-water font-medium">Impact</NuxtLink> entries plus a short editor's note.
         <a href="https://cuahsi.us3.list-manage.com/subscribe?u=aad7e9257f329c1a46ebbd412&id=e9b95979ca" target="_blank" rel="noopener" class="text-water font-medium">Subscribe ↗</a>
       </template>

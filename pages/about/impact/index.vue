@@ -43,7 +43,7 @@ function fmtDate(d: string) { return new Date(d).toLocaleDateString('en-US', { m
   <div class="font-dm text-deep">
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'About', to: '/about' }, { label: 'Impact' }]">
       <template #title>What the community is building, measuring, and discovering.</template>
-      <template #lead>Selected outcomes from CUAHSI programs — spanning research advances, infrastructure development, training impact, and community engagement.</template>
+      <template #lead>Selected outcomes from CUAHSI programs, spanning research advances, infrastructure development, training impact, and community engagement.</template>
     </OwTitle>
 
     <StatsBand />

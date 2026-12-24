@@ -53,8 +53,8 @@ const pathways = [
 
 const homeTools = [
   { name: 'HydroShare', image: { src: '/site-images/tool-hydroshare-home.jpg', alt: 'The HydroShare home page: "HydroShare is CUAHSI\'s online collaboration environment for sharing data, models, and code", above a photo of a rainbow over forested hills and the heading "Fulfill your Data Management Plan and Formally Publish your Data".' }, kicker: 'DATA REPOSITORY', tagline: 'Publish, share, and collaborate on water data and models with a citable DOI.', tags: ['Repository', 'DOI', 'Open data'], cta: 'Open HydroShare', href: 'https://www.hydroshare.org' },
-  { name: 'CUAHSI JupyterHub', image: { src: '/site-images/tool-jupyterhub-notebook.jpg', alt: "A notebook open in CUAHSI JupyterHub: Accessing USGS water data using the dataRetrieval R package, with a photo of a USGS streamgage and a diagram of the package, and the notebook's outline in the side panel." }, kicker: 'CLOUD COMPUTE', tagline: 'Cloud notebooks for water science analysis — no local setup, ready in seconds.', tags: ['Python', 'R', 'Cloud'], cta: 'Launch compute', href: 'https://jupyterhub.cuahsi.org' },
-  { name: 'Hydrologic Information System', image: { src: '/site-images/tool-his-hydroclient.jpg', alt: 'The HydroClient map after a search around Logan, Utah: clusters of monitoring sites across the valley and mountains.' }, kicker: 'TIME-SERIES DATA', tagline: 'Discover and access national time-series water data — map-based search plus standardized WaterOneFlow/WaterML services.', tags: ['WaterML', 'Time series', 'Map'], cta: 'Explore HIS', href: 'https://data.cuahsi.org/' },
+  { name: 'CUAHSI JupyterHub', image: { src: '/site-images/tool-jupyterhub-notebook.jpg', alt: "A notebook open in CUAHSI JupyterHub: Accessing USGS water data using the dataRetrieval R package, with a photo of a USGS streamgage and a diagram of the package, and the notebook's outline in the side panel." }, kicker: 'CLOUD COMPUTE', tagline: 'Cloud notebooks for water science analysis. No local setup, ready in seconds.', tags: ['Python', 'R', 'Cloud'], cta: 'Launch compute', href: 'https://jupyterhub.cuahsi.org' },
+  { name: 'Hydrologic Information System', image: { src: '/site-images/tool-his-hydroclient.jpg', alt: 'The HydroClient map after a search around Logan, Utah: clusters of monitoring sites across the valley and mountains.' }, kicker: 'TIME-SERIES DATA', tagline: 'Discover and access national time-series water data: map-based search plus standardized WaterOneFlow/WaterML services.', tags: ['WaterML', 'Time series', 'Map'], cta: 'Explore HIS', href: 'https://data.cuahsi.org/' },
 ]
 
 const featured = computed(() => highlights.value?.find(h => h.image) ?? highlights.value?.[0])
@@ -221,7 +221,7 @@ const sideHighlights = computed(() => (highlights.value ?? []).filter(h => h !==
       <div class="bg-pool rounded-[28px] p-[28px] min-[900px]:p-[44px] grid grid-cols-[1fr] gap-[22px] items-center min-[900px]:grid-cols-[minmax(0,1fr)_auto]">
         <div>
           <h2 class="m-0 font-medium text-[clamp(26px,2.8vw,36px)] leading-[1.1] tracking-[-.02em]">Water science news, monthly.</h2>
-          <p class="m-[10px_0_0] text-[16px] leading-[1.55] text-[#33505F] max-w-[440px]">Programs, funding opportunities, community spotlights, and research updates — no spam, unsubscribe anytime.</p>
+          <p class="m-[10px_0_0] text-[16px] leading-[1.55] text-[#33505F] max-w-[440px]">Programs, funding opportunities, community spotlights, and research updates. No spam, unsubscribe anytime.</p>
         </div>
         <a href="https://cuahsi.us3.list-manage.com/subscribe?u=aad7e9257f329c1a46ebbd412&id=e9b95979ca" target="_blank" rel="noopener"
           class="justify-self-start inline-block bg-deep text-white rounded-full px-[24px] py-[14px] text-[16px] font-medium hover:bg-water whitespace-nowrap">Subscribe <span aria-hidden="true">↗</span></a>

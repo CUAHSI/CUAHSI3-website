@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({
   title: 'Contact',
-  meta: [{ name: 'description', content: 'Get in touch with CUAHSI — technical help, membership questions, paid work inquiries, or press.' }]
+  meta: [{ name: 'description', content: 'Get in touch with CUAHSI for technical help, membership questions, paid work inquiries, or press.' }]
 })
 
 const routes = [
@@ -10,7 +10,7 @@ const routes = [
     accent: 'oklch(0.55 0.13 245)',
     id: 'technical',
     title: 'Help with accounts, data and tools',
-    desc: 'HydroShare, JupyterHub, Hydrologic Information System, MATLAB Online — account issues, data questions, or something not working as expected.',
+    desc: 'HydroShare, JupyterHub, Hydrologic Information System, MATLAB Online: account issues, data questions, or something not working as expected.',
     who: 'Answered by CUAHSI engineering & support staff',
     time: 'Typical response: 1–2 business days',
     email: 'help@cuahsi.org',
@@ -53,7 +53,7 @@ const routes = [
   <div class="font-dm text-deep">
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Contact' }]">
       <template #title>Get in touch.</template>
-      <template #lead>Pick the option below that matches what you need — it routes to the right team and the fastest response.</template>
+      <template #lead>Pick the option below that matches what you need. It routes to the right team and the fastest response.</template>
     </OwTitle>
 
     <!-- Routing cards -->
