@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { SERVICE_FEE, MEMBER_FEE_DISCOUNT, MEMBER_SERVICE_FEE, MEMBER_SAVING_OF_TOTAL, memberRate, percent } from '~/composables/useServiceFee'
+
 useHead({
   title: 'Hire CUAHSI',
-  meta: [{ name: 'description', content: 'Computing environment setup, data wrangling, workshop logistics, and custom software integrations from CUAHSI staff — for grantees, agencies, and partners.' }]
+  meta: [{ name: 'description', content: 'Software engineering and computing environments, agentic workflows and integrity audits, data wrangling, and workshop logistics from CUAHSI staff, for grantees, agencies and partners.' }]
 })
 
 // Issue 9: institution lookup replaces the plain toggle.
@@ -75,18 +77,36 @@ function clearInstitution() {
   nextTick(() => lookupInput.value?.focus())
 }
 
-const selectedService = ref('DevOps & infrastructure')
+const selectedService = ref('Software & infrastructure')
 
-const serviceDefs = [
+// Four services (Jordan, 24 December 2026): DevOps and software engineering merged into one card; agentic workflows and
+// integrity audits added. Hourly ranges: software $175 to $198, agentic $176 to $207, data $115 to $136, events $69 to $82.
+// Each rate includes the service fee (composables/useServiceFee.ts). Project ranges are hours times the low and high rates,
+// high ends to the nearest $1,000: software 40 to 400 hours, agentic 40 to 250, data 15 to 120, events 40 to 200.
+// rate to rateMax: each service's hourly range; where a job falls depends on the staff assigned (Jordan, 24 December 2026)
+type ServiceDef = { tag: string; accent: string; title: string; qualifier?: string; desc: string; bullets: string[]; rate: number; rateMax?: number; range: string; label: string }
+const serviceDefs: ServiceDef[] = [
   {
-    tag: 'DEVOPS & INFRASTRUCTURE',
+    tag: 'SOFTWARE & INFRASTRUCTURE',
     accent: 'oklch(0.55 0.13 245)',
-    title: 'DevOps & computing environment setup',
-    desc: 'Get running on the specific model versions, environments, and datasets your research needs — including large-domain modeling frameworks and multi-terabyte datasets with real compute and storage demands.',
-    bullets: ['NOAA NextGen Water Model setup & configuration', 'Large dataset access: NOAA AORC, USGS CONUS404', 'Cloud compute environment provisioning'],
+    title: 'Software engineering & computing environments',
+    desc: 'Get running on the model versions, environments and datasets your research needs, or extend CUAHSI platforms and connect your systems to our data services. Our software engineers and cloud DevOps engineer do the work.',
+    bullets: ['NOAA NextGen Water Model setup & configuration', 'Large datasets such as NOAA AORC and USGS CONUS404, with the cloud compute to use them', 'HydroShare or JupyterHub extensions; WaterOneFlow and WaterML integrations'],
     rate: 175,
-    range: '$4,000 – $25,000 per engagement',
-    label: 'DevOps & infrastructure',
+    rateMax: 198,
+    range: '$7,000 – $79,000 per project',
+    label: 'Software & infrastructure',
+  },
+  {
+    tag: 'AGENTIC WORKFLOWS & AUDITS',
+    accent: 'oklch(0.52 0.13 290)',
+    title: 'Agentic workflows & integrity audits',
+    desc: 'We build AI agent workflows for repeatable research and operations work. We also review work delivered by consultants and vendors, including work produced with AI, so you have an independent check before you rely on it.',
+    bullets: ['Independent evaluation of delivered work: consultant models and tools, vendor data products, AI-generated code and reports', 'Integrity audits: claims traced to their sources, results reproduced where possible, data provenance checked', 'Agent pipelines for data harvesting, quality control and reporting, with logs your team can audit'],
+    rate: 176,
+    rateMax: 207,
+    range: '$7,000 – $52,000 per project',
+    label: 'Agentic workflows & integrity audits',
   },
   {
     tag: 'DATA WRANGLING',
@@ -94,8 +114,9 @@ const serviceDefs = [
     title: 'Data wrangling, munging & publication formatting',
     desc: 'Hands-on help cleaning, restructuring, and formatting datasets so they meet funder sharing requirements and are genuinely ready to publish.',
     bullets: ['Format conversion & schema alignment', 'Metadata & FAIR-compliance review', 'QC on large observational records'],
-    rate: 128,
-    range: '$800 – $8,000 per dataset',
+    rate: 115,
+    rateMax: 136,
+    range: '$1,750 – $16,000 per dataset',
     label: 'Data wrangling',
   },
   {
@@ -103,26 +124,23 @@ const serviceDefs = [
     accent: 'oklch(0.54 0.12 150)',
     title: 'Training workshop setup & logistics',
     desc: 'End-to-end support running a workshop or training event — recruiting participants, handling registration, and managing day-of logistics.',
-    bullets: ['Participant recruiting & outreach', 'Registration & communications', 'On-site or virtual event logistics'],
-    rate: 77,
-    range: '$1,200 – $6,000 per workshop',
+    bullets: ['Participant recruiting & outreach', 'Registration & communications', 'On-site or virtual event logistics', 'Venue, travel and participant costs are billed at cost, on top of staff time'],
+    rate: 69,
+    rateMax: 82,
+    range: '$2,800 – $16,000 per workshop',
     label: 'Events & logistics',
-  },
-  {
-    tag: 'SOFTWARE ENGINEERING',
-    accent: 'oklch(0.52 0.13 290)',
-    title: 'Custom software integrations',
-    desc: 'Extend CUAHSI platforms or connect your systems to our data services, drawing on our software engineering team and cloud DevOps engineer.',
-    bullets: ['WaterOneFlow / WaterML integrations', 'HydroShare or JupyterHub extensions', 'Rate depends on staff assigned to the project'],
-    rate: 189,
-    range: '$5,000 – $40,000 per project',
-    label: 'Software engineering',
   },
 ]
 
+// The listed rates include the service fee; a confirmed member pays the member's fee instead (composables/useServiceFee.ts)
 function displayRate(rate: number) {
-  return isMemberConfirmed.value ? Math.round(rate * 0.958) : rate
+  return isMemberConfirmed.value ? memberRate(rate) : rate
 }
+
+// The $100 example of how a rate is built (Jordan, 24 December 2026: the parts by name, no per-role salary figures)
+const exampleCost = 100
+const exampleFee = Math.round(exampleCost * SERVICE_FEE)
+const exampleMemberFee = Math.round(exampleCost * MEMBER_SERVICE_FEE)
 
 function selectService(label: string) {
   selectedService.value = label
@@ -136,7 +154,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
   <div class="font-dm text-deep">
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Hire CUAHSI' }]">
       <template #title>Put our staff on your project.</template>
-      <template #lead>DevOps, data wrangling, workshop logistics, and software integration work from our science and engineering staff — for grantees, agencies, and partners. Revenue sustains the free tools and data CUAHSI provides the whole community.</template>
+      <template #lead>Software and infrastructure, agentic workflows and integrity audits, data wrangling, and workshop logistics from our science and engineering staff, for grantees, agencies and partners. Revenue sustains the free tools and data CUAHSI provides the whole community.</template>
     </OwTitle>
 
     <!-- Intro + institution lookup -->
@@ -178,10 +196,10 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
             </p>
           </div>
 
-          <!-- No-JS / plain toggle fallback -->
+          <!-- No-JS / plain toggle fallback. Static text only: the browser keeps a noscript's contents as raw text when scripts run, so an interpolation here is a hydration mismatch (seen 24 December 2026) -->
           <noscript>
             <div class="flex items-center gap-3 mt-2">
-              <span class="text-[14px] text-steel">Member university? Rates are automatically discounted 4.2% once confirmed by our team.</span>
+              <span class="text-[14px] text-steel">Member university? Members get a discount on the service fee in our rates, once our team confirms membership. How rates are built is set out below.</span>
             </div>
           </noscript>
         </div>
@@ -214,10 +232,50 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
             </li>
           </ul>
           <div class="flex items-center justify-between mt-auto pt-[16px] border-t border-t-[rgba(18,48,63,.12)]">
-            <span class="text-[22px] font-medium [font-variant-numeric:tabular-nums]">${{ displayRate(s.rate) }}/hr</span>
+            <span class="text-[22px] font-medium [font-variant-numeric:tabular-nums]">${{ displayRate(s.rate) }}<template v-if="s.rateMax">–${{ displayRate(s.rateMax) }}</template>/hr</span>
             <span class="text-[14px] text-steel">{{ s.range }}</span>
           </div>
         </div>
+      </div>
+
+      <!-- How a rate is built: our cost, then the service fee, with the member discount on the fee only -->
+      <div class="rounded-[22px] bg-white p-[26px_28px] mt-[14px]">
+        <h2 class="m-[0_0_10px] text-[24px] font-medium leading-[1.2] tracking-[-.01em]">How our rates are built</h2>
+        <p class="m-[0_0_16px] text-[17px] leading-[1.6] text-[#24414F] max-w-[44em]">
+          Each rate is our cost for the staff time, plus a service fee. Our cost is the same for every client: salary, fringe benefits and overhead. Rates are a range because that cost depends on the staff assigned to the work. The service fee is {{ percent(SERVICE_FEE) }}. Member institutions get {{ percent(MEMBER_FEE_DISCOUNT) }} off the service fee, so they pay a {{ percent(MEMBER_SERVICE_FEE) }} fee. The discount is on the fee only, not on our cost.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full max-w-[640px] border-collapse text-[16px] [font-variant-numeric:tabular-nums]">
+            <caption class="text-left text-[15px] text-steel pb-[8px]">For each ${{ exampleCost }} of our cost</caption>
+            <thead>
+              <tr class="border-b border-b-[rgba(18,48,63,.2)]">
+                <th scope="col" class="text-left font-semibold p-[8px_12px_8px_0]"><span class="sr-only">Part of the rate</span></th>
+                <th scope="col" class="text-right font-semibold p-[8px_12px]">Nonmember</th>
+                <th scope="col" class="text-right font-semibold p-[8px_0_8px_12px]">Member</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-b-[rgba(18,48,63,.12)]">
+                <th scope="row" class="text-left font-normal p-[10px_12px_10px_0]">Our cost: salary, fringe benefits, overhead</th>
+                <td class="text-right p-[10px_12px]">${{ exampleCost }}</td>
+                <td class="text-right p-[10px_0_10px_12px]">${{ exampleCost }}</td>
+              </tr>
+              <tr class="border-b border-b-[rgba(18,48,63,.12)]">
+                <th scope="row" class="text-left font-normal p-[10px_12px_10px_0]">Service fee: {{ percent(SERVICE_FEE) }}, or {{ percent(MEMBER_SERVICE_FEE) }} for members ({{ percent(MEMBER_FEE_DISCOUNT) }} off the fee)</th>
+                <td class="text-right p-[10px_12px]">${{ exampleFee }}</td>
+                <td class="text-right p-[10px_0_10px_12px] text-[#15803D] font-medium">${{ exampleMemberFee }}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left font-semibold p-[10px_12px_10px_0]">You pay</th>
+                <td class="text-right font-semibold p-[10px_12px]">${{ exampleCost + exampleFee }}</td>
+                <td class="text-right font-semibold p-[10px_0_10px_12px]">${{ exampleCost + exampleMemberFee }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="m-[14px_0_0] text-[15px] leading-[1.6] text-steel">
+          A member saves ${{ exampleFee - exampleMemberFee }} on that ${{ exampleCost + exampleFee }}, about {{ percent(MEMBER_SAVING_OF_TOTAL) }} of the total. Find your institution above to see member rates on each service.
+        </p>
       </div>
 
       <!-- Writing a proposal -->

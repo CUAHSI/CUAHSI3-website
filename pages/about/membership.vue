@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { MEMBER_FEE_DISCOUNT, MEMBER_SAVING_OF_TOTAL, percent } from '~/composables/useServiceFee'
+
 useHead({ title: 'Membership' })
 
 // Member institutions: the registry (content/members/institutions.json), through composables/useMembers.ts. Listed by
@@ -56,7 +58,7 @@ function categoryLabel(key: string) {
             </li>
             <li class="flex items-start gap-3 text-[16px] leading-[1.55]">
               <span class="rounded-full flex-none mt-[9px] w-[7px] h-[7px] bg-water"></span>
-              <span><strong class="font-semibold">4.2% off</strong> hourly rates on <NuxtLink to="/hire-cuahsi" class="text-water">Hire CUAHSI</NuxtLink> fee-for-service work.</span>
+              <span><strong class="font-semibold">{{ percent(MEMBER_FEE_DISCOUNT) }} off the service fee</strong> on <NuxtLink to="/hire-cuahsi" class="text-water">Hire CUAHSI</NuxtLink> fee-for-service work, about {{ percent(MEMBER_SAVING_OF_TOTAL) }} off the total. The discount is on the fee only, not on our cost for the staff time.</span>
             </li>
             <li class="flex items-start gap-3 text-[16px] leading-[1.55]">
               <span class="rounded-full flex-none mt-[9px] w-[7px] h-[7px] bg-water"></span>
