@@ -3,7 +3,7 @@ import { SERVICE_FEE, MEMBER_FEE_DISCOUNT, MEMBER_SERVICE_FEE, MEMBER_SAVING_OF_
 
 useHead({
   title: 'Hire CUAHSI',
-  meta: [{ name: 'description', content: 'Computing environment setup, data wrangling, workshop logistics, and custom software integrations from CUAHSI staff — for grantees, agencies, and partners.' }]
+  meta: [{ name: 'description', content: 'Software engineering and computing environments, agentic workflows and integrity audits, data wrangling, and workshop logistics from CUAHSI staff, for grantees, agencies and partners.' }]
 })
 
 // Issue 9: institution lookup replaces the plain toggle.
@@ -77,18 +77,31 @@ function clearInstitution() {
   nextTick(() => lookupInput.value?.focus())
 }
 
-const selectedService = ref('DevOps & infrastructure')
+const selectedService = ref('Software & infrastructure')
 
+// Four services (Jordan, 24 December 2026): DevOps and software engineering merged into one card at the higher rate; agentic
+// workflows and integrity audits added at $195. Each rate includes the service fee (composables/useServiceFee.ts). Ranges are
+// hours times the rate: software 40 to 400 hours, agentic 40 to 250, data 15 to 120, events 40 to 200.
 const serviceDefs = [
   {
-    tag: 'DEVOPS & INFRASTRUCTURE',
+    tag: 'SOFTWARE & INFRASTRUCTURE',
     accent: 'oklch(0.55 0.13 245)',
-    title: 'DevOps & computing environment setup',
-    desc: 'Get running on the specific model versions, environments, and datasets your research needs — including large-domain modeling frameworks and multi-terabyte datasets with real compute and storage demands.',
-    bullets: ['NOAA NextGen Water Model setup & configuration', 'Large dataset access: NOAA AORC, USGS CONUS404', 'Cloud compute environment provisioning'],
-    rate: 175,
-    range: '$4,000 – $25,000 per engagement',
-    label: 'DevOps & infrastructure',
+    title: 'Software engineering & computing environments',
+    desc: 'Get running on the model versions, environments and datasets your research needs, or extend CUAHSI platforms and connect your systems to our data services. Our software engineers and cloud DevOps engineer do the work.',
+    bullets: ['NOAA NextGen Water Model setup & configuration', 'Large datasets such as NOAA AORC and USGS CONUS404, with the cloud compute to use them', 'HydroShare or JupyterHub extensions; WaterOneFlow and WaterML integrations'],
+    rate: 189,
+    range: '$7,500 – $75,000 per project',
+    label: 'Software & infrastructure',
+  },
+  {
+    tag: 'AGENTIC WORKFLOWS',
+    accent: 'oklch(0.52 0.13 290)',
+    title: 'Agentic workflows & integrity audits',
+    desc: 'We build AI agent workflows that do repeatable research work, with the checks that show their output holds up. We also audit work independently: we interrogate a paper, dataset, model or code base, yours or one you rely on, whether or not AI helped make it.',
+    bullets: ['Agent pipelines for data harvesting, quality control and reporting', 'Integrity audits: each claim traced to its source, each result reproduced, citations and data provenance checked', 'Review steps and logs your team can run and audit after we hand over'],
+    rate: 195,
+    range: '$7,500 – $50,000 per project',
+    label: 'Agentic workflows & integrity audits',
   },
   {
     tag: 'DATA WRANGLING',
@@ -97,7 +110,7 @@ const serviceDefs = [
     desc: 'Hands-on help cleaning, restructuring, and formatting datasets so they meet funder sharing requirements and are genuinely ready to publish.',
     bullets: ['Format conversion & schema alignment', 'Metadata & FAIR-compliance review', 'QC on large observational records'],
     rate: 128,
-    range: '$800 – $8,000 per dataset',
+    range: '$2,000 – $15,000 per dataset',
     label: 'Data wrangling',
   },
   {
@@ -105,20 +118,10 @@ const serviceDefs = [
     accent: 'oklch(0.54 0.12 150)',
     title: 'Training workshop setup & logistics',
     desc: 'End-to-end support running a workshop or training event — recruiting participants, handling registration, and managing day-of logistics.',
-    bullets: ['Participant recruiting & outreach', 'Registration & communications', 'On-site or virtual event logistics'],
+    bullets: ['Participant recruiting & outreach', 'Registration & communications', 'On-site or virtual event logistics', 'Venue, travel and participant costs are billed at cost, on top of staff time'],
     rate: 77,
-    range: '$1,200 – $6,000 per workshop',
+    range: '$3,000 – $15,000 per workshop',
     label: 'Events & logistics',
-  },
-  {
-    tag: 'SOFTWARE ENGINEERING',
-    accent: 'oklch(0.52 0.13 290)',
-    title: 'Custom software integrations',
-    desc: 'Extend CUAHSI platforms or connect your systems to our data services, drawing on our software engineering team and cloud DevOps engineer.',
-    bullets: ['WaterOneFlow / WaterML integrations', 'HydroShare or JupyterHub extensions', 'Rate depends on staff assigned to the project'],
-    rate: 189,
-    range: '$5,000 – $40,000 per project',
-    label: 'Software engineering',
   },
 ]
 
@@ -144,7 +147,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
   <div class="font-dm text-deep">
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Hire CUAHSI' }]">
       <template #title>Put our staff on your project.</template>
-      <template #lead>DevOps, data wrangling, workshop logistics, and software integration work from our science and engineering staff — for grantees, agencies, and partners. Revenue sustains the free tools and data CUAHSI provides the whole community.</template>
+      <template #lead>Software and infrastructure, agentic workflows and integrity audits, data wrangling, and workshop logistics from our science and engineering staff, for grantees, agencies and partners. Revenue sustains the free tools and data CUAHSI provides the whole community.</template>
     </OwTitle>
 
     <!-- Intro + institution lookup -->
