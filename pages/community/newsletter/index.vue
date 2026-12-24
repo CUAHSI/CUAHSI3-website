@@ -20,7 +20,6 @@ function fmtDate(d: string) {
       <template #lead>
         The monthly digest — assembled from <NuxtLink to="/community/news" class="text-water font-medium">News</NuxtLink>
         and <NuxtLink to="/about/impact" class="text-water font-medium">Impact</NuxtLink> entries plus a short editor's note.
-        Nothing is written for the newsletter alone.
         <a href="https://cuahsi.us3.list-manage.com/subscribe?u=aad7e9257f329c1a46ebbd412&id=e9b95979ca" target="_blank" rel="noopener" class="text-water font-medium">Subscribe ↗</a>
       </template>
     </OwTitle>

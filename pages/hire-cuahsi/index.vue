@@ -90,7 +90,7 @@ const serviceDefs: ServiceDef[] = [
     tag: 'SOFTWARE & INFRASTRUCTURE',
     accent: 'oklch(0.55 0.13 245)',
     title: 'Software engineering & computing environments',
-    desc: 'Get running on the model versions, environments and datasets your research needs, or extend CUAHSI platforms and connect your systems to our data services. Our software engineers and cloud DevOps engineer do the work.',
+    desc: 'Get running on the model versions, environments and datasets your research needs, or extend our systems and connect yours to our data services. Our software engineers and cloud DevOps engineer do the work.',
     bullets: ['NOAA NextGen Water Model setup & configuration', 'Large datasets such as NOAA AORC and USGS CONUS404, with the cloud compute to use them', 'HydroShare or JupyterHub extensions; WaterOneFlow and WaterML integrations'],
     rate: 175,
     rateMax: 198,
@@ -294,7 +294,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
           </div>
           <div class="bg-ground rounded-[18px] p-[18px_20px]">
             <p class="m-[0_0_6px] text-[17px] font-semibold">Named collaborator on your grant</p>
-            <p class="m-0 text-[15px] leading-[1.55] text-steel">This is <em>not</em> a lighter-weight option — naming a CUAHSI staff member as a collaborator requires staffing a PI, with more proposal prep and ongoing project oversight than a scoped engagement. We reserve this for projects where CUAHSI's intellectual leadership on genuinely new work is actually needed.</p>
+            <p class="m-0 text-[15px] leading-[1.55] text-steel">Naming a CUAHSI staff member as a collaborator takes more work than hiring us. It requires a PI on our staff, more proposal preparation and ongoing oversight. We reserve this for projects where CUAHSI's intellectual leadership on genuinely new work is actually needed.</p>
           </div>
         </div>
         <p class="m-[14px_0_0] text-[15px] leading-[1.6] text-steel">

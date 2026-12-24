@@ -106,8 +106,8 @@ const sideHighlights = computed(() => (highlights.value ?? []).filter(h => h !==
     <!-- Tools preview -->
     <section class="mx-auto site-container max-w-site mt-[64px]">
       <div class="flex justify-between items-end gap-6 mb-[22px] flex-wrap">
-        <h2 class="m-0 font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Tools built for water science.</h2>
-        <NuxtLink to="/data-platforms" class="bg-white rounded-full px-[18px] py-[10px] text-[15px] font-medium hover:bg-pool">See all platforms <span aria-hidden="true">→</span></NuxtLink>
+        <h2 class="m-0 font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Tools for water science.</h2>
+        <NuxtLink to="/data-platforms" class="bg-white rounded-full px-[18px] py-[10px] text-[15px] font-medium hover:bg-pool">See all tools <span aria-hidden="true">→</span></NuxtLink>
       </div>
       <div class="grid grid-cols-[1fr] gap-[16px] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)]">
         <div v-for="t in homeTools" :key="t.name" class="bg-white flex flex-col rounded-[22px] overflow-hidden">

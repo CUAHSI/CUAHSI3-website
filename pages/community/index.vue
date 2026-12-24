@@ -82,7 +82,7 @@ const waysin = [
   {
     icon: 'network' as const,
     tile: 'bg-[#F6E3DA] text-[#9A4524]',
-    title: 'Join a member institution',
+    title: 'Make your institution a member',
     desc: 'If your university or organization is not yet a CUAHSI member, institutional membership connects your community to shared infrastructure, training, and governance.',
     cta: 'Learn about membership',
     href: '/about/membership',

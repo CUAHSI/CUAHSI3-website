@@ -45,7 +45,7 @@ function fmtDate(d: string) {
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Learn & Train', to: '/learn-train' }, { label: 'Training & Workshop Archive' }]">
       <template #title>Every CUAHSI workshop, one place.</template>
       <template #lead>
-        A comprehensive record of CUAHSI-run workshops and field training — past and upcoming. Looking for our three flagship structured programs instead?
+        A comprehensive record of CUAHSI-run workshops and field training — past and upcoming. Looking for our recurring programs instead?
         <NuxtLink to="/learn-train#programs" class="text-water font-medium">See Programs →</NuxtLink>
       </template>
     </OwTitle>

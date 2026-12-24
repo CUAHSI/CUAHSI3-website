@@ -42,7 +42,7 @@ const offerings = [
     duration: '1–2 hours',
     format: 'Faculty or leadership meeting',
     title: 'Integrating CUAHSI learning resources into your curriculum',
-    desc: 'A conversation for faculty, department chairs, and deans about how CUAHSI learning resources can strengthen existing course offerings — with no new infrastructure required. Topics include: how the CUAHSI Virtual University works and how students earn credit at their home institution; using HydroLearn modules in existing hydrology and water resources courses; hosting or drawing on instructional materials through the Water Content Portal; and setting up JupyterHub for classroom use so students can run data and code examples without local environment or package installation headaches.',
+    desc: 'A conversation for faculty, department chairs, and deans about how CUAHSI learning resources can strengthen existing course offerings — with no new infrastructure required. Topics include: how the CUAHSI Virtual University works and how students earn credit at their home institution; using HydroLearn modules in existing hydrology and water resources courses; hosting or drawing on instructional materials through the Water Learning Commons; and setting up JupyterHub for classroom use so students can run data and code examples without local environment or package installation headaches.',
     goodFor: ['Faculty', 'Department chairs', 'Deans and curriculum committees', 'Program coordinators'],
   },
 ]
@@ -56,7 +56,7 @@ const recentVisits = [
 ]
 
 const targets = [
-  { label: 'Prospective member institutions', desc: 'Universities not yet in CUAHSI membership who work in water science — like departments we know through existing collaborations.' },
+  { label: 'Prospective member institutions', desc: 'Universities not yet in CUAHSI membership who work in water science.' },
   { label: 'New member institutions', desc: 'Recently joined members whose faculty and students may not yet know what CUAHSI offers.' },
   { label: 'Primarily undergraduate institutions', desc: 'PUIs where CUAHSI tools and training can have outsized impact on student research readiness at lower resource cost.' },
   { label: 'Professional society partners', desc: 'Discipline-adjacent communities at AGU, AWRA, ASCE, ESIP, and ecological science conferences where CUAHSI can build new connections.' },
@@ -80,10 +80,6 @@ const targets = [
         <a href="mailto:connect@cuahsi.org?subject=Campus visit request"
           class="text-[15px] font-medium px-[20px] py-[10px] bg-deep text-white rounded-full hover:bg-water">
           Request a visit
-        </a>
-        <a href="/cuahsi-campus-visit-flyer.pdf" target="_blank" rel="noopener"
-          class="text-[15px] font-medium px-[20px] py-[10px] bg-white rounded-full hover:text-water">
-          Download one-pager ↗
         </a>
       </div>
     </OwTitle>
@@ -156,7 +152,7 @@ const targets = [
             <p class="m-[0_0_10px] text-[19px] font-medium">Fee-for-service</p>
             <div v-for="item in [
               'Multi-day or recurring engagements',
-              'Custom software or platform integrations',
+              'Custom software and connections to your own systems',
               'Dedicated dataset curation and publishing',
               'Work scoped to a specific grant or contract'
             ]" :key="item" class="flex gap-[10px] text-[16px] p-[6px_0]">
@@ -174,7 +170,7 @@ const targets = [
         <h2 class="m-[0_0_10px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Who we especially want to reach</h2>
         <p class="m-[0_0_22px] text-[17px] text-steel leading-[1.55] max-w-[40em]">
           We are actively working to connect with institutions and communities that have not yet engaged
-          deeply with CUAHSI programs. We prioritize building new relationships in year one.
+          deeply with CUAHSI programs.
         </p>
         <div class="grid grid-cols-[1fr] min-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] gap-[10px]">
           <div v-for="t in targets" :key="t.label" class="flex gap-[12px] items-start p-[16px_20px] bg-white rounded-[22px]">
@@ -187,7 +183,7 @@ const targets = [
         </div>
       </section>
 
-      <!-- Request + Download CTA -->
+      <!-- Request a visit -->
       <section class="grid grid-cols-[1fr] min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[14px]">
         <div class="bg-pool rounded-[22px] p-[24px_26px]">
           <p class="m-[0_0_8px] text-[22px] font-medium">Request a visit</p>
@@ -210,25 +206,6 @@ const targets = [
           <a href="mailto:connect@cuahsi.org?subject=Campus visit request"
             class="inline-block text-[15px] font-medium px-[20px] py-[10px] bg-deep text-white rounded-full hover:bg-water">
             Email connect@cuahsi.org
-          </a>
-        </div>
-
-        <div class="bg-white rounded-[22px] p-[24px_26px] flex flex-col gap-[12px]">
-          <p class="m-0 text-[22px] font-medium">Share this with a colleague</p>
-          <p class="m-0 text-[16px] text-steel leading-[1.6]">
-            A one-page PDF summarizing what CUAHSI offers — designed for attaching to outreach emails,
-            sharing at conferences, and distributing to faculty who host our visits.
-          </p>
-          <div class="bg-ground rounded-[14px] p-[14px_16px] flex items-center gap-[12px] flex-1">
-            <span class="text-[28px]" aria-hidden="true">📄</span>
-            <div>
-              <p class="m-[0_0_1px] text-[15px] font-medium">CUAHSI Campus Engagement</p>
-              <p class="m-0 text-[13px] text-steel">One-page overview · PDF</p>
-            </div>
-          </div>
-          <a href="/cuahsi-campus-visit-flyer.pdf" target="_blank" rel="noopener"
-            class="inline-block text-[15px] font-medium px-[20px] py-[10px] bg-ground rounded-full w-[fit-content] hover:text-water">
-            Download PDF ↗
           </a>
         </div>
       </section>

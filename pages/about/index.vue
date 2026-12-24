@@ -20,7 +20,7 @@ const timeline = computed(() => [
   <div class="font-dm text-deep">
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'About' }]">
       <template #title>Advancing water science through shared infrastructure and community.</template>
-      <template #lead>The Consortium of Universities for the Advancement of Hydrologic Science, Inc. (CUAHSI) is a 501(c)(3) research organization representing {{ memberCount }} U.S. and international universities and water science organizations.</template>
+      <template #lead>The Consortium of Universities for the Advancement of Hydrologic Science, Inc. (CUAHSI) is a nonprofit founded in 2001, with {{ memberCount }} member universities and organizations.</template>
       <div class="flex gap-[10px] flex-wrap">
         <a href="https://www.cuahsi.org/uploads/pages/doc/2025-About-CUAHSI-Flyer-2.pdf" target="_blank" class="bg-white rounded-full px-[20px] py-[12px] text-[15px] font-medium hover:bg-pool">Download brochure →</a>
         <a href="https://www.cuahsi.org/uploads/pages/img/2025-Annual-Report_Final_reduced.pdf" target="_blank" class="bg-white rounded-full px-[20px] py-[12px] text-[15px] font-medium hover:bg-pool">2025 Annual Report →</a>
@@ -59,7 +59,7 @@ const timeline = computed(() => [
         </div>
         <div class="bg-white rounded-[22px] p-[24px] min-[900px]:p-[28px]">
           <h2 class="m-[0_0_10px] text-[15px] font-semibold text-steel">Vision</h2>
-          <p class="m-0 text-[19px] leading-[1.45]">A thriving water community — enabled by shared resources — developing an integrated understanding of water, earth, ecosystems, and society.</p>
+          <p class="m-0 text-[19px] leading-[1.45]">A thriving water community — enabled by shared resources — developing an integrated understanding of water, earth, ecosystems, and society to meet human and environmental needs.</p>
         </div>
         <div class="bg-white rounded-[22px] p-[24px] min-[900px]:p-[28px]">
           <h2 class="m-[0_0_10px] text-[15px] font-semibold text-steel">Values</h2>
@@ -74,10 +74,10 @@ const timeline = computed(() => [
       <!-- What we do -->
       <section id="what-we-do" class="mt-[64px] scroll-mt-[110px]">
         <h2 class="m-0 font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Three core capabilities.</h2>
-        <p class="m-[12px_0_24px] text-[17px] leading-[1.55] text-steel max-w-[40em]">CUAHSI fosters a diverse and dynamic water science community enabled by shared scientific infrastructure. Our programs are available to everyone — students, educators, agencies, and community scientists.</p>
+        <p class="m-[12px_0_24px] text-[17px] leading-[1.55] text-steel max-w-[40em]">CUAHSI connects water scientists across universities, trains the next generation, and builds the infrastructure their research depends on. Our programs are available to everyone — students, educators, agencies, and community scientists.</p>
         <div class="grid grid-cols-[1fr] gap-[12px] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)] min-[900px]:gap-[16px]">
           <div v-for="w in [
-            {title:'Data infrastructure',desc:'We operate HydroShare, the water science community platform for publishing, sharing, and collaborating on data, models, and code. We build software that makes it easier to find, manage, and publish data following FAIR principles.',cta:'Explore tools & platforms',to:'/data-platforms'},
+            {title:'Data infrastructure',desc:'We operate HydroShare, a repository where water scientists publish, share and work together on data, models and code. We build software that makes it easier to find, manage, and publish data following FAIR principles.',cta:'Explore our tools',to:'/data-platforms'},
             {title:'Training & community',desc:'We deliver field workshops, virtual university courses, cyberseminars, fellowships, and summer institutes that build skills and connect water scientists at every career stage.',cta:'Browse training',to:'/learn-train'},
             {title:'Cyberinfrastructure & data innovation',desc:'Our research team develops new software, standards, and frameworks that advance the way water data is collected, modeled, and shared — including cloud computing tools and model evaluation frameworks.',cta:'Browse highlights',to:'/highlights'},
           ]" :key="w.title" class="bg-white rounded-[22px] p-[24px] min-[900px]:p-[28px] flex flex-col">

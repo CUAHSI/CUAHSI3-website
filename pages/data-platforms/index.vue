@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({
   title: 'Data & Computing',
-  meta: [{ name: 'description', content: 'HydroShare, JupyterHub, and the water data tools built for the water science community.' }]
+  meta: [{ name: 'description', content: 'HydroShare, JupyterHub, and the water data tools from CUAHSI.' }]
 })
 
 // Query all impact entries once, filter per-tool by matching tag below
@@ -65,7 +65,7 @@ const tools = [
 <template>
   <div class="font-dm text-deep">
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Data & Computing' }]">
-      <template #title>Tools built for water science.</template>
+      <template #title>Tools for water science.</template>
       <template #lead>CUAHSI operates open infrastructure for the water science community — from data publication and cloud computing to national data discovery.</template>
       <div class="flex gap-[8px] flex-wrap items-center">
         <span class="text-[15px] text-steel mr-[4px]">Also here:</span>
@@ -129,7 +129,7 @@ const tools = [
       <div class="rounded-[28px] bg-white p-[28px] min-[900px]:p-[40px_48px] flex items-center justify-between gap-[28px] flex-wrap">
         <div>
           <h2 class="m-[0_0_10px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Not sure which tool fits your workflow?</h2>
-          <p class="m-0 text-[17px] leading-[1.55] text-steel max-w-[32em]">We can help you find the right platform for your data, compute needs, or research workflow.</p>
+          <p class="m-0 text-[17px] leading-[1.55] text-steel max-w-[32em]">We can help you find the right tool for your data, compute needs, or research workflow.</p>
         </div>
         <NuxtLink to="/contact#technical" class="flex-none bg-deep text-white rounded-full px-[24px] py-[15px] text-[16px] font-medium hover:bg-water">Technical help →</NuxtLink>
       </div>
