@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({
   title: 'News',
-  meta: [{ name: 'description', content: 'Announcements, platform updates, and time-sensitive news from CUAHSI.' }]
+  meta: [{ name: 'description', content: 'Announcements, service updates, and time-sensitive news from CUAHSI.' }]
 })
 
 const { data: allItems } = await useAsyncData('news', () =>
@@ -32,7 +32,7 @@ const tagColors: Record<string, { bg: string, text: string }> = {
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Community', to: '/community' }, { label: 'News' }]">
       <template #title>News</template>
       <template #lead>
-        Platform updates, announcements, and time-sensitive news from CUAHSI.
+        Service updates, announcements, and time-sensitive news from CUAHSI.
         For deeper program coverage, see the <NuxtLink to="/community/newsletter" class="text-water font-medium">monthly newsletter</NuxtLink>
         and <NuxtLink to="/highlights" class="text-water font-medium">program highlights</NuxtLink>.
       </template>

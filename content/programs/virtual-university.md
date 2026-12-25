@@ -10,7 +10,7 @@ contact: jmasterman@cuahsi.org
 partners: []
 funding: NSF EAR-2535162
 tags: [graduate-education, inter-institutional, online, hydrology]
-excerpt: A multi-institution online graduate program offering 4-week modules on specialized hydrology topics — allowing students to take courses taught by leading faculty at other universities and earn credit at their home institution.
+excerpt: A multi-institution online graduate program offering 4-week modules on specialized hydrology topics, allowing students to take courses taught by leading faculty at other universities and earn credit at their home institution.
 published: true
 ---
 
@@ -59,7 +59,7 @@ Students not at a participating university should speak with their advisor or fa
 
 ## Track record
 
-Since its founding in 2017, the CVU has enrolled 430+ students from 25 institutions. Nine modules were offered in Fall 2025 across topics including snow hydrology modeling, ecohydrology of groundwater-dependent ecosystems, geospatial data processing with Google Earth Engine, and uncertainty quantification. A Data Competency talk on FAIR data practices and reproducible workflows was delivered across six of the nine modules in 2025.
+Since the CVU began in 2017, more than 450 students have taken its modules, and 28 universities have taken part. Nine modules were offered in Fall 2025 across topics including snow hydrology modeling, ecohydrology of groundwater-dependent ecosystems, geospatial data processing with Google Earth Engine, and uncertainty quantification. A Data Competency talk on FAIR data practices and reproducible workflows was delivered across six of the nine modules in 2025.
 
 ## Contact
 

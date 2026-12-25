@@ -201,7 +201,7 @@ test('hire CUAHSI: the member lookup confirms a member, and offers membership fo
   await expect(match).toBeVisible()
   const name = (await match.innerText()).split(' · matches ')[0].trim() // without a matched other name, if one is shown
   await match.click()
-  await expect(page.getByText(`✓ ${name} — member institution`)).toBeVisible()
+  await expect(page.getByText(`✓ ${name} is a member institution`)).toBeVisible()
 })
 
 // PR 203 (Jordan, 13 December 2026: "university" showed only a subset): every match shows, not the first 8, and the list closes
@@ -235,9 +235,9 @@ test('hire CUAHSI: no dead quote form; the e-mail link carries the chosen servic
   await open(page, baseURL, '/hire-cuahsi')
   await expect(page.locator('main form')).toHaveCount(0)
   const mail = page.getByRole('link', { name: 'E-mail connect@cuahsi.org' })
-  // the heading names the service chosen: "Tell us what you need — <service> and other work welcome."
+  // the heading names the service chosen: "Tell us what you need. <service> and other work welcome."
   const heading = page.locator('main h2', { hasText: 'Tell us what you need' })
-  const serviceNamed = async () => ((await heading.innerText()).match(/Tell us what you need — (.+) and other work welcome/) ?? [])[1]
+  const serviceNamed = async () => ((await heading.innerText()).match(/Tell us what you need\. (.+) and other work welcome/) ?? [])[1]
   const before = await serviceNamed()
   const card = page.locator('main button[aria-pressed][aria-label^="Choose "]').nth(1)
   await card.click()

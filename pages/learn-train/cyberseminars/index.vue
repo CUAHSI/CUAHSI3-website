@@ -27,7 +27,7 @@ watch([selectedSeries, selectedTag], () => { expanded.value = null })
   <div class="font-dm text-deep">
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Learn & Train', to: '/learn-train' }, { label: 'Cyberseminars' }]">
       <template #title>350+ free recordings on water science.</template>
-      <template #lead>Virtual presentations, panels, and demos from leading water scientists — all free, all archived, many with full transcripts.</template>
+      <template #lead>Virtual presentations, panels, and demos from leading water scientists. All free, all archived, many with full transcripts.</template>
     </OwTitle>
 
     <!-- Filters -->

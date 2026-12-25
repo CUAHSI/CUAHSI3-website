@@ -10,7 +10,7 @@ const explore = [
 ]
 const tools = [
   { t: 'HydroShare', h: 'https://www.hydroshare.org' }, { t: 'JupyterHub', h: 'https://jupyterhub.cuahsi.org' },
-  { t: 'Water Services', h: 'https://data.cuahsi.org/' }, { t: 'MATLAB Online', h: 'https://matlab.cuahsi.org/' },
+  { t: 'Hydrologic Information System', h: 'https://data.cuahsi.org/' }, { t: 'MATLAB Online', h: 'https://matlab.cuahsi.org/' },
 ]
 const connect = [
   { t: 'Newsletter', h: '/community/newsletter' }, { t: 'Events', h: '/community/events' }, { t: 'Job board', h: '/community/jobs' },

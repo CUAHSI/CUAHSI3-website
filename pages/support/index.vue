@@ -29,7 +29,7 @@ useHead({
         </figure>
         <div class="bg-white rounded-[28px] p-[28px] min-[900px]:p-[32px_36px]">
           <h2 class="m-[0_0_12px] text-[28px] font-medium leading-[1.15] tracking-[-.02em]">Where your gift goes.</h2>
-          <p class="m-[0_0_16px] text-[17px] leading-[1.6] text-steel">Federal grants fund most of CUAHSI's work — but not all of it, and not always reliably. Donations fill that gap, supporting:</p>
+          <p class="m-[0_0_16px] text-[17px] leading-[1.6] text-steel">Federal grants fund most of CUAHSI's work, but not all of it, and not always reliably. Donations fill that gap, supporting:</p>
           <ul class="flex flex-col gap-[10px] list-none p-0 m-0">
             <li v-for="pt in [
               'Salaries for the full-time staff who keep CUAHSI running',
@@ -51,7 +51,7 @@ useHead({
         <div class="text-center mb-[24px]">
           <h2 class="m-[0_0_10px] text-[30px] font-medium tracking-[-.02em]">Donate to CUAHSI</h2>
           <p class="m-[0_auto] text-[16px] leading-[1.6] text-[#33505F] max-w-[36em]">
-            Donations are processed securely through Zeffy, at no cost to CUAHSI — 100% of your gift goes directly to our programs.
+            Donations are processed securely through Zeffy, at no cost to CUAHSI. 100% of your gift goes directly to our programs.
             Please review <a href="https://www.cuahsi.org/uploads/pages/img/Zeffy-Donor-Information.pdf" target="_blank" class="text-deep font-semibold underline">donor information</a> before completing your transaction.
           </p>
         </div>

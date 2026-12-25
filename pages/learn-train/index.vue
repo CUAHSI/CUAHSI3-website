@@ -12,7 +12,7 @@ const orderedPrograms = computed(() => {
 })
 
 const extras = [
-  { tag: 'ONLINE MODULES', name: 'HydroLearn', desc: '60+ peer-reviewed learning modules on water science and water resources, free and open-access.', cta: 'Explore HydroLearn', to: 'https://www.hydrolearn.org', external: true },
+  { tag: 'ONLINE MODULES', name: 'HydroLearn', desc: '100+ free online modules on hydrology and water.', cta: 'Explore HydroLearn', to: 'https://www.hydrolearn.org', external: true },
   { tag: 'FELLOWSHIPS', name: 'HydroInformatics Innovation Fellowship', desc: 'Seed funding for graduate students and postdocs developing innovative water informatics tools and datasets.', cta: 'See funding opportunities', to: '/community/jobs', external: false },
   { tag: 'WORKSHOPS', name: 'Campus Visits & Workshops', desc: 'Bring CUAHSI tools, training, and expertise to your institution through a structured engagement program.', cta: 'Learn about campus visits', to: '/community/campus-visits', external: false },
 ]
@@ -22,7 +22,7 @@ const extras = [
   <div class="font-dm text-deep">
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Learn & Train' }]">
       <template #title>Training for every stage of a water science career.</template>
-      <template #lead>From first-year graduate students to senior faculty, CUAHSI offers field schools, online courses, summer institutes, fellowships, and free recordings — open to all.</template>
+      <template #lead>From first-year graduate students to senior faculty, CUAHSI offers field schools, online courses, summer institutes, fellowships, and free recordings, open to all.</template>
     </OwTitle>
 
     <StatsBand />
@@ -38,7 +38,7 @@ const extras = [
         <div class="min-[900px]:p-[12px_8px]">
           <p class="m-0 inline-block bg-pool rounded-full px-[12px] py-[4px] text-[13px] font-semibold">Cyberseminar archive</p>
           <h2 class="m-[14px_0_12px] font-medium text-[clamp(28px,3.2vw,40px)] leading-[1.08] tracking-[-.025em]">350+ free recordings on water science.</h2>
-          <p class="m-[0_0_22px] text-[17px] leading-[1.55] text-steel">Virtual presentations, panels, and hands-on demos on timely topics — from USGS water data APIs to machine learning for streamflow forecasting. All free, all archived.</p>
+          <p class="m-[0_0_22px] text-[17px] leading-[1.55] text-steel">Virtual presentations, panels, and hands-on demos on timely topics, from USGS water data APIs to machine learning for streamflow forecasting. All free, all archived.</p>
           <NuxtLink to="/learn-train/cyberseminars" class="inline-block bg-deep text-white rounded-full px-[24px] py-[14px] text-[16px] font-medium hover:bg-water">Browse the archive →</NuxtLink>
         </div>
         <!-- The whole picture is a link to the archive, same as the button beside it (it used to be a dead picture with a play button) -->

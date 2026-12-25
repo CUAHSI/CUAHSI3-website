@@ -46,11 +46,11 @@ function categoryLabel(key: string) {
     <div class="mx-auto site-container max-w-site pb-[64px]">
       <div class="bg-white rounded-[28px] p-[28px] min-[900px]:p-[40px_48px] grid grid-cols-[1fr] gap-[32px] min-[900px]:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div>
-          <p class="m-[0_0_18px] text-[17px] leading-[1.55] text-steel">HydroShare, JupyterHub, and MATLAB Online are free and open to the whole water science community — but membership comes with tangible advantages layered on top:</p>
+          <p class="m-[0_0_18px] text-[17px] leading-[1.55] text-steel">HydroShare, JupyterHub, and MATLAB Online are free and open to the whole water science community. Members also get:</p>
           <ul class="flex flex-col gap-[12px] list-none p-0 m-0">
             <li class="flex items-start gap-3 text-[16px] leading-[1.55]">
               <span class="rounded-full flex-none mt-[9px] w-[7px] h-[7px] bg-water"></span>
-              <span><strong class="font-semibold">Priority support</strong> on HydroShare, JupyterHub, and MATLAB Online — faster turnaround on feature requests, storage upgrades, and account needs.</span>
+              <span><strong class="font-semibold">Priority support</strong> on HydroShare, JupyterHub, and MATLAB Online: faster turnaround on feature requests, storage upgrades, and account needs.</span>
             </li>
             <li class="flex items-start gap-3 text-[16px] leading-[1.55]">
               <span class="rounded-full flex-none mt-[9px] w-[7px] h-[7px] bg-water"></span>

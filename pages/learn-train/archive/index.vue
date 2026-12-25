@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({
   title: 'Training & Workshop Archive',
-  meta: [{ name: 'description', content: 'A comprehensive record of CUAHSI workshops and training sessions — past and upcoming.' }]
+  meta: [{ name: 'description', content: 'A comprehensive record of CUAHSI workshops and training sessions, past and upcoming.' }]
 })
 
 const { data: allEvents } = await useAsyncData('archive-events', () =>
@@ -45,7 +45,7 @@ function fmtDate(d: string) {
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Learn & Train', to: '/learn-train' }, { label: 'Training & Workshop Archive' }]">
       <template #title>Every CUAHSI workshop, one place.</template>
       <template #lead>
-        A comprehensive record of CUAHSI-run workshops and field training — past and upcoming. Looking for our three flagship structured programs instead?
+        A comprehensive record of CUAHSI-run workshops and field training, past and upcoming. Looking for our recurring programs instead?
         <NuxtLink to="/learn-train#programs" class="text-water font-medium">See Programs →</NuxtLink>
       </template>
     </OwTitle>
@@ -91,7 +91,7 @@ function fmtDate(d: string) {
       <div class="rounded-[22px] mt-[32px] bg-pool p-[18px_22px]">
         <p class="m-0 text-[15px] leading-[1.6] text-[#24414F]">
           This archive reflects workshops tracked in our current content system and will grow more complete over time.
-          For our long-running structured programs — the Virtual University, Snow Field School, and Summer Institute — see
+          For our long-running structured programs (the Virtual University, Snow Field School, and Summer Institute), see
           <NuxtLink to="/learn-train#programs" class="text-water font-medium">Programs</NuxtLink>, which covers their full history and track record.
         </p>
       </div>

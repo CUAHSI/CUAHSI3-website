@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({
   title: 'Contact',
-  meta: [{ name: 'description', content: 'Get in touch with CUAHSI — technical help, membership questions, paid work inquiries, or press.' }]
+  meta: [{ name: 'description', content: 'Get in touch with CUAHSI for technical help, membership questions, paid work inquiries, or press.' }]
 })
 
 const routes = [
@@ -9,8 +9,8 @@ const routes = [
     tag: 'TECHNICAL HELP',
     accent: 'oklch(0.55 0.13 245)',
     id: 'technical',
-    title: 'Platform issues, accounts & data',
-    desc: 'HydroShare, JupyterHub, HIS, Water Data Services, MATLAB Online — account issues, data questions, or something not working as expected.',
+    title: 'Help with accounts, data and tools',
+    desc: 'HydroShare, JupyterHub, Hydrologic Information System, MATLAB Online: account issues, data questions, or something not working as expected.',
     who: 'Answered by CUAHSI engineering & support staff',
     time: 'Typical response: 1–2 business days',
     email: 'help@cuahsi.org',
@@ -30,8 +30,8 @@ const routes = [
     tag: 'PAID WORK',
     accent: 'oklch(0.52 0.13 290)',
     id: 'paid-work',
-    title: 'Consulting, training & custom development',
-    desc: 'Looking to hire CUAHSI staff for consulting, custom training, software development, or data curation work.',
+    title: 'Hiring CUAHSI staff',
+    desc: 'Software, agentic workflows and integrity audits, data wrangling, or workshop logistics, as a scoped project.',
     who: 'Answered by CUAHSI communications staff',
     time: 'Typical response: 2–3 business days',
     cta: { text: 'Go to Hire CUAHSI →', to: '/hire-cuahsi' },
@@ -53,7 +53,7 @@ const routes = [
   <div class="font-dm text-deep">
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Contact' }]">
       <template #title>Get in touch.</template>
-      <template #lead>Pick the option below that matches what you need — it routes to the right team and the fastest response.</template>
+      <template #lead>Pick the option below that matches what you need. It routes to the right team and the fastest response.</template>
     </OwTitle>
 
     <!-- Routing cards -->

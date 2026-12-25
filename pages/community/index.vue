@@ -82,7 +82,7 @@ const waysin = [
   {
     icon: 'network' as const,
     tile: 'bg-[#F6E3DA] text-[#9A4524]',
-    title: 'Join a member institution',
+    title: 'Make your institution a member',
     desc: 'If your university or organization is not yet a CUAHSI member, institutional membership connects your community to shared infrastructure, training, and governance.',
     cta: 'Learn about membership',
     href: '/about/membership',
@@ -92,7 +92,7 @@ const waysin = [
     icon: 'campus' as const,
     tile: 'bg-[#E1F0E9] text-[#14573F]',
     title: 'Bring CUAHSI to your campus',
-    desc: 'CUAHSI staff are available for free seminars, hands-on workshops, and consultations at universities and colleges — tailored to your audience, in person or virtual.',
+    desc: 'CUAHSI staff are available for free seminars, hands-on workshops, and consultations at universities and colleges, tailored to your audience, in person or virtual.',
     cta: 'See what we offer',
     href: '/community/campus-visits',
     internal: true,
