@@ -59,7 +59,7 @@ const timeline = computed(() => [
         </div>
         <div class="bg-white rounded-[22px] p-[24px] min-[900px]:p-[28px]">
           <h2 class="m-[0_0_10px] text-[15px] font-semibold text-steel">Vision</h2>
-          <p class="m-0 text-[19px] leading-[1.45]">A thriving water community, enabled by shared resources, developing an integrated understanding of water, earth, ecosystems, and society to meet human and environmental needs.</p>
+          <p class="m-0 text-[19px] leading-[1.45]">A thriving water community – enabled by shared resources – developing an integrated understanding of water, earth, ecosystems, and society to meet human and environmental needs.</p>
         </div>
         <div class="bg-white rounded-[22px] p-[24px] min-[900px]:p-[28px]">
           <h2 class="m-[0_0_10px] text-[15px] font-semibold text-steel">Values</h2>
