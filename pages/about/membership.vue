@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MEMBER_FEE_DISCOUNT, MEMBER_SAVING_OF_TOTAL, percent } from '~/composables/useServiceFee'
+import { MEMBER_FEE_DISCOUNT, percent } from '~/composables/useServiceFee'
 
 useHead({ title: 'Membership' })
 
@@ -50,22 +50,17 @@ function categoryLabel(key: string) {
           <ul class="flex flex-col gap-[12px] list-none p-0 m-0">
             <li class="flex items-start gap-3 text-[16px] leading-[1.55]">
               <span class="rounded-full flex-none mt-[9px] w-[7px] h-[7px] bg-water"></span>
-              <span><strong class="font-semibold">Priority support</strong> on HydroShare, JupyterHub, and MATLAB Online: faster turnaround on feature requests, storage upgrades, and account needs.</span>
-            </li>
-            <li class="flex items-start gap-3 text-[16px] leading-[1.55]">
-              <span class="rounded-full flex-none mt-[9px] w-[7px] h-[7px] bg-water"></span>
               <span><strong class="font-semibold">20% off</strong> CUAHSI-run trainings and events where CUAHSI collects registration.</span>
             </li>
             <li class="flex items-start gap-3 text-[16px] leading-[1.55]">
               <span class="rounded-full flex-none mt-[9px] w-[7px] h-[7px] bg-water"></span>
-              <span><strong class="font-semibold">{{ percent(MEMBER_FEE_DISCOUNT) }} off the service fee</strong> on <NuxtLink to="/hire-cuahsi" class="text-water">Hire CUAHSI</NuxtLink> fee-for-service work, about {{ percent(MEMBER_SAVING_OF_TOTAL) }} off the total. The discount is on the fee only, not on our cost for the staff time.</span>
+              <span><strong class="font-semibold">{{ percent(MEMBER_FEE_DISCOUNT) }} off the service fee</strong> on <NuxtLink to="/hire-cuahsi" class="text-water">Hire CUAHSI</NuxtLink> fee-for-service work. The discount is on the fee only, not on the cost of the staff time.</span>
             </li>
             <li class="flex items-start gap-3 text-[16px] leading-[1.55]">
               <span class="rounded-full flex-none mt-[9px] w-[7px] h-[7px] bg-water"></span>
               <span><strong class="font-semibold">Representation in CUAHSI governance</strong> and priority access to new programs and pilots.</span>
             </li>
           </ul>
-          <p class="m-[18px_0_0] text-[16px] leading-[1.55] text-steel">Member universities can also start with a free <NuxtLink to="/community/campus-visits" class="text-water">campus visit</NuxtLink> before considering fee-for-service work.</p>
         </div>
         <div class="bg-pool rounded-[22px] p-[28px] flex flex-col justify-end self-stretch">
           <p class="m-0 text-[18px] leading-[1.5]">Over the last ten years, member institutions have received <strong class="font-medium text-[40px] leading-[1.2] tracking-[-.03em] block my-[6px]">more than $100,000</strong> in benefits and student grants through CUAHSI membership.</p>

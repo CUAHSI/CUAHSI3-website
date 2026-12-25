@@ -2,7 +2,8 @@
 // The Code of Conduct and its Investigation, Resolution, & Consequences Policy Guide, on one page. The wording is the legacy
 // pages' (snapshot of 6 November 2026, /about/policies-and-conduct/code-of-conduct-policy and .../investigation-resolution-and-consequences-policy-guide),
 // with the changes Jordan Read directed on 10 November 2026: "Executive Director" is now "CEO"; concerns go to the CEO or the Board
-// Chair, with the Board Chair-Elect as backup (the legacy text said "or any board member"). The reporting address, ethics@cuahsi.org, is
+// Chair, with the Board Chair-Elect as backup (the legacy text said "or any board member"); and, on 25 December 2026, the
+// Introduction quotes the adopted mission of the 2023 to 2028 strategic plan in place of an older one. The reporting address, ethics@cuahsi.org, is
 // the one in the legacy policy PDF (April 2024). The text is plain HTML in the template (it carries no data and nothing here is computed).
 useHead({
   title: 'Code of Conduct',
@@ -26,7 +27,7 @@ useHead({
         <li><a href="#coc-next-steps-investigating-and-resolving-conduct-concerns">Next Steps: Investigating and Resolving Conduct Concerns</a></li>
         </ul>
         <h3><strong>Introduction</strong></h3>
-        <p>The mission of the Consortium of Universities for the Advancement of Hydrologic Science, Inc. (CUAHSI) is to advance water science by strengthening interdisciplinary collaboration in the water science community, to empower the community by providing critical infrastructure, and promote education in the water sciences at all levels.</p>
+        <p>The mission of the Consortium of Universities for the Advancement of Hydrologic Science, Inc. (CUAHSI) is: "To empower the water community and advance science through collaboration, infrastructure, and education."</p>
         <p>In furtherance of this mission, the overarching objective of this Policy is to advance the excellence of CUAHSI and of the broader water science community through a commitment to:</p>
         <ul>
         <li>high-quality work that has credibility and integrity;</li>

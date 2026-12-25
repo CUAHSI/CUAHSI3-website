@@ -19,7 +19,7 @@ const timeline = computed(() => [
 <template>
   <div class="font-dm text-deep">
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'About' }]">
-      <template #title>Advancing water science through shared infrastructure and community.</template>
+      <template #title>Growing the collective impact of water science.</template>
       <template #lead>The Consortium of Universities for the Advancement of Hydrologic Science, Inc. (CUAHSI) is a nonprofit founded in 2001, with {{ memberCount }} member universities and organizations.</template>
       <div class="flex gap-[10px] flex-wrap">
         <a href="https://www.cuahsi.org/uploads/pages/doc/2025-About-CUAHSI-Flyer-2.pdf" target="_blank" class="bg-white rounded-full px-[20px] py-[12px] text-[15px] font-medium hover:bg-pool">Download brochure →</a>
@@ -73,13 +73,13 @@ const timeline = computed(() => [
 
       <!-- What we do -->
       <section id="what-we-do" class="mt-[64px] scroll-mt-[110px]">
-        <h2 class="m-0 font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Three core capabilities.</h2>
-        <p class="m-[12px_0_24px] text-[17px] leading-[1.55] text-steel max-w-[40em]">CUAHSI connects water scientists across universities, trains the next generation, and builds the infrastructure their research depends on. Our programs are available to everyone: students, educators, agencies, and community scientists.</p>
+        <h2 class="m-0 font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">What we do.</h2>
+        <p class="m-[12px_0_24px] text-[17px] leading-[1.55] text-steel max-w-[40em]">CUAHSI connects water scientists across universities, trains the next generation, and builds the infrastructure their research depends on. Our programs are built for people at universities and colleges, and many are open to anyone. We also partner with agencies and industry.</p>
         <div class="grid grid-cols-[1fr] gap-[12px] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[repeat(3,1fr)] min-[900px]:gap-[16px]">
           <div v-for="w in [
-            {title:'Data infrastructure',desc:'We operate HydroShare, a repository where water scientists publish, share and work together on data, models and code. We build software that makes it easier to find, manage, and publish data following FAIR principles.',cta:'Explore our tools',to:'/data-platforms'},
-            {title:'Training & community',desc:'We deliver field workshops, virtual university courses, cyberseminars, fellowships, and summer institutes that build skills and connect water scientists at every career stage.',cta:'Browse training',to:'/learn-train'},
-            {title:'Cyberinfrastructure & data innovation',desc:'Our research team develops new software, standards, and frameworks that advance the way water data is collected, modeled, and shared, including cloud computing tools and model evaluation frameworks.',cta:'Browse highlights',to:'/highlights'},
+            {title:'Connecting people',desc:'We bring water scientists together across universities, through the Water Science Exchange, campus visits and cyberseminars.',cta:'See our community',to:'/community'},
+            {title:'Building expertise',desc:'We teach through field courses, the Virtual University, the Summer Institute and HydroLearn, and we curate community datasets others can build on.',cta:'Browse training',to:'/learn-train'},
+            {title:'Running shared infrastructure',desc:'We run HydroShare, a repository where water scientists publish, share and work together on data, models and code, along with JupyterHub and agentic workflows. Our research team also develops new tools and approaches for water data and models.',cta:'Explore our tools',to:'/data-platforms'},
           ]" :key="w.title" class="bg-white rounded-[22px] p-[24px] min-[900px]:p-[28px] flex flex-col">
             <h3 class="m-[0_0_10px] font-medium text-[21px] leading-[1.2]">{{ w.title }}</h3>
             <p class="m-[0_0_16px] text-[16px] leading-[1.55] text-steel flex-1">{{ w.desc }}</p>

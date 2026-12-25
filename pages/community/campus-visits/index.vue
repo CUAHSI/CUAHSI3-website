@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({
   title: 'Bring CUAHSI to your campus',
-  meta: [{ name: 'description', content: 'CUAHSI staff are available for free seminars, hands-on workshops, and consultations at universities, colleges, and research institutions, in person or virtual.' }]
+  meta: [{ name: 'description', content: 'CUAHSI staff offer free seminars, hands-on workshops and consultations for member institutions and for institutions considering membership, in person or virtual.' }]
 })
 
 const offerings = [
@@ -68,8 +68,8 @@ const targets = [
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Community', to: '/community' }, { label: 'Campus visits' }]">
       <template #title>Bring CUAHSI to your campus</template>
       <template #lead>
-        CUAHSI staff are available for free seminars, hands-on workshops, and consultations at
-        universities, colleges, and research institutions, in person or virtual.
+        CUAHSI staff offer free seminars, hands-on workshops and consultations for member institutions
+        and for institutions considering membership, in person or virtual.
       </template>
       <p class="m-[0_0_22px] text-[17px] text-steel leading-[1.6] max-w-[40em]">
         These visits introduce water scientists and students to CUAHSI programs and tools, support
@@ -129,18 +129,19 @@ const targets = [
         </div>
       </section>
 
-      <!-- Included with membership vs. Fee-for-service -->
+      <!-- Included free vs. Fee-for-service -->
       <section>
         <h2 class="m-[0_0_10px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">What's included, and what isn't</h2>
         <p class="m-[0_0_22px] text-[17px] text-steel leading-[1.55] max-w-[40em]">
-          Campus visits above are free for member institutions. Larger, ongoing, or highly customized engagements
+          Campus visits are free for member institutions and for institutions considering membership.
+          Visits are scheduled as staff time allows. Larger, ongoing, or highly customized engagements
           are fee-for-service work through Hire CUAHSI.
         </p>
         <div class="grid grid-cols-[1fr] min-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] gap-[14px]">
           <div class="bg-white rounded-[22px] p-[22px_24px]">
-            <p class="m-[0_0_10px] text-[19px] font-medium">Included with membership</p>
+            <p class="m-[0_0_10px] text-[19px] font-medium">Included free</p>
             <div v-for="item in [
-              'One seminar, workshop, or consultation visit per year',
+              'A seminar, workshop, or consultation visit, as staff time allows',
               'Standard curriculum from the menu above',
               'Half-day to full-day formats, in-person or virtual',
               'Follow-up email support after the visit'
