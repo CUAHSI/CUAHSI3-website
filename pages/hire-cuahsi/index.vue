@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SERVICE_FEE, MEMBER_FEE_DISCOUNT, MEMBER_SERVICE_FEE, MEMBER_SAVING_OF_TOTAL, memberRate, percent } from '~/composables/useServiceFee'
+import { SERVICE_FEE, MEMBER_FEE_DISCOUNT, MEMBER_SERVICE_FEE, memberRate, percent } from '~/composables/useServiceFee'
 
 useHead({
   title: 'Hire CUAHSI',
@@ -165,7 +165,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
         </p>
         <!-- z-20: the match list opens over the service cards, whose stretched buttons are z-10 -->
         <div class="bg-ground rounded-[18px] p-[14px_16px] relative z-20">
-          <p class="m-[0_0_6px] text-[15px] font-semibold">Member institution rates</p>
+          <p class="m-[0_0_6px] text-[15px] font-semibold">Members get {{ percent(MEMBER_FEE_DISCOUNT) }} off the service fee</p>
 
           <p class="sr-only" role="status">{{ lookupStatus }}</p>
 
@@ -199,7 +199,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
           <!-- No-JS / plain toggle fallback. Static text only: the browser keeps a noscript's contents as raw text when scripts run, so an interpolation here is a hydration mismatch (seen 24 December 2026) -->
           <noscript>
             <div class="flex items-center gap-3 mt-2">
-              <span class="text-[14px] text-steel">Member university? Members get a discount on the service fee in our rates, once our team confirms membership. How rates are built is set out below.</span>
+              <span class="text-[14px] text-steel">Member university? Members get 20% off the service fee in our rates, once our team confirms membership. How rates are built is set out below.</span>
             </div>
           </noscript>
         </div>
@@ -242,7 +242,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
       <div class="rounded-[22px] bg-white p-[26px_28px] mt-[14px]">
         <h2 class="m-[0_0_10px] text-[24px] font-medium leading-[1.2] tracking-[-.01em]">How our rates are built</h2>
         <p class="m-[0_0_16px] text-[17px] leading-[1.6] text-[#24414F] max-w-[44em]">
-          Each rate is our cost for the staff time, plus a service fee. Our cost is the same for every client: salary, fringe benefits and overhead. Rates are a range because that cost depends on the staff assigned to the work. The service fee is {{ percent(SERVICE_FEE) }}. Member institutions get {{ percent(MEMBER_FEE_DISCOUNT) }} off the service fee, so they pay a {{ percent(MEMBER_SERVICE_FEE) }} fee. The discount is on the fee only, not on our cost.
+          Each rate is our cost for the staff time, plus a service fee. Our cost is the same for every client: salary, fringe benefits and overhead. Rates are a range because that cost depends on the staff assigned to the work. The service fee is {{ percent(SERVICE_FEE) }}. Member institutions get {{ percent(MEMBER_FEE_DISCOUNT) }} off the service fee. The discount is on the fee only, not on our cost.
         </p>
         <div class="overflow-x-auto">
           <table class="w-full max-w-[640px] border-collapse text-[16px] [font-variant-numeric:tabular-nums]">
@@ -261,7 +261,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
                 <td class="text-right p-[10px_0_10px_12px]">${{ exampleCost }}</td>
               </tr>
               <tr class="border-b border-b-[rgba(18,48,63,.12)]">
-                <th scope="row" class="text-left font-normal p-[10px_12px_10px_0]">Service fee: {{ percent(SERVICE_FEE) }}, or {{ percent(MEMBER_SERVICE_FEE) }} for members ({{ percent(MEMBER_FEE_DISCOUNT) }} off the fee)</th>
+                <th scope="row" class="text-left font-normal p-[10px_12px_10px_0]">Service fee: {{ percent(SERVICE_FEE) }}, with {{ percent(MEMBER_FEE_DISCOUNT) }} off for members</th>
                 <td class="text-right p-[10px_12px]">${{ exampleFee }}</td>
                 <td class="text-right p-[10px_0_10px_12px] text-[#15803D] font-medium">${{ exampleMemberFee }}</td>
               </tr>
@@ -274,7 +274,7 @@ const quoteMailto = computed(() => `mailto:connect@cuahsi.org?subject=${encodeUR
           </table>
         </div>
         <p class="m-[14px_0_0] text-[15px] leading-[1.6] text-steel">
-          A member saves ${{ exampleFee - exampleMemberFee }} on that ${{ exampleCost + exampleFee }}, about {{ percent(MEMBER_SAVING_OF_TOTAL) }} of the total. Find your institution above to see member rates on each service.
+          A member saves ${{ exampleFee - exampleMemberFee }}, which is {{ percent(MEMBER_FEE_DISCOUNT) }} of the ${{ exampleFee }} service fee. Find your institution above to see member rates on each service.
         </p>
       </div>
 
