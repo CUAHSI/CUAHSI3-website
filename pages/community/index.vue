@@ -68,8 +68,19 @@ function shortDate(d: string) {
   return eventDay(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 }
 
-// The six smaller ways. `tile` is the colour of the icon's tile (written out whole so Tailwind sees the classes).
+// The smaller ways. `tile` is the colour of the icon's tile (written out whole so Tailwind sees the classes). `wide` takes
+// a whole row, so the six below it still fill rows of three (and two).
 const waysin = [
+  {
+    icon: 'calendar' as const,
+    tile: 'bg-pool text-deep',
+    title: 'Water Science Exchange',
+    desc: 'Regional gatherings where water scientists from universities, government and industry meet in person and leave with new collaborators and new skills. The first was at the University of Missouri in November 2026. The next is April 11 to 13, 2027, at Oregon State University.',
+    cta: 'See the 2027 Exchange',
+    href: '/community/events/water-science-exchange-2027',
+    internal: true,
+    wide: true,
+  },
   {
     icon: 'learn' as const,
     tile: 'bg-pool text-deep',
@@ -92,7 +103,7 @@ const waysin = [
     icon: 'campus' as const,
     tile: 'bg-[#E1F0E9] text-[#14573F]',
     title: 'Bring CUAHSI to your campus',
-    desc: 'CUAHSI staff are available for free seminars, hands-on workshops, and consultations at universities and colleges, tailored to your audience, in person or virtual.',
+    desc: 'CUAHSI staff offer free seminars, hands-on workshops and consultations for member institutions and for institutions considering membership, in person or virtual.',
     cta: 'See what we offer',
     href: '/community/campus-visits',
     internal: true,
@@ -149,7 +160,7 @@ const waysin = [
         <figcaption class="text-[15px] text-steel">Scott H. Ensign, Ph.D., Assistant Director and Research Scientist, Stroud Water Research Center</figcaption>
       </figure>
 
-      <!-- Ways to get involved: two big cards with a live fact, then six smaller ones -->
+      <!-- Ways to get involved: two big cards with a live fact, the Water Science Exchange across a row, then six smaller ones -->
       <section>
         <h2 class="m-[0_0_18px] font-medium text-[28px] min-[900px]:text-[34px] leading-[1.1] tracking-[-.02em]">Pick a way in.</h2>
         <div class="grid grid-cols-[1fr] sm:grid-cols-[repeat(2,minmax(0,1fr))] min-[900px]:grid-cols-[repeat(6,minmax(0,1fr))] gap-[14px]">
@@ -180,7 +191,7 @@ const waysin = [
           <!-- The rest -->
           <div v-for="way in waysin" :key="way.title" class="contents">
             <NuxtLink v-if="way.internal" :to="way.href"
-              class="group flex flex-col min-[900px]:col-span-2 rounded-[22px] bg-white p-[22px_24px]">
+              class="group flex flex-col rounded-[22px] bg-white p-[22px_24px]" :class="way.wide ? 'sm:col-span-2 min-[900px]:col-span-6' : 'min-[900px]:col-span-2'">
               <span class="flex-none w-[44px] h-[44px] rounded-[12px] flex items-center justify-center m-[0_0_16px]" :class="way.tile"><WayIcon :name="way.icon" /></span>
               <span class="m-[0_0_8px] text-[19px] font-medium leading-[1.25] group-hover:text-water">{{ way.title }}</span>
               <span class="m-[0_0_14px] text-[15px] leading-[1.55] text-steel flex-1">{{ way.desc }}</span>

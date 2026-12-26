@@ -13,7 +13,7 @@ const orderedPrograms = computed(() => {
 
 const extras = [
   { tag: 'ONLINE MODULES', name: 'HydroLearn', desc: '100+ free online modules on hydrology and water.', cta: 'Explore HydroLearn', to: 'https://www.hydrolearn.org', external: true },
-  { tag: 'FELLOWSHIPS', name: 'HydroInformatics Innovation Fellowship', desc: 'Seed funding for graduate students and postdocs developing innovative water informatics tools and datasets.', cta: 'See funding opportunities', to: '/community/jobs', external: false },
+  { tag: 'TEACHING MATERIALS', name: 'Water Learning Commons', desc: 'Free, open teaching materials for water science that instructors can reuse and adapt.', cta: 'Explore the Commons', to: 'https://water-learning-commons.cuahsi.org/', external: true },
   { tag: 'WORKSHOPS', name: 'Campus Visits & Workshops', desc: 'Bring CUAHSI tools, training, and expertise to your institution through a structured engagement program.', cta: 'Learn about campus visits', to: '/community/campus-visits', external: false },
 ]
 </script>

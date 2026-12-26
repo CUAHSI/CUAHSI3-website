@@ -46,7 +46,7 @@ const tools = [
     tags: ['WaterML', 'Time series', 'WaterOneFlow', 'Map', 'Discovery'],
     cta: 'Explore HIS',
     href: 'https://data.cuahsi.org/',
-    deprecation: 'This service is being deprecated and replaced by a community-hosted, open-source sensor data management platform — free for member institutions running small sensor deployments. More details coming as the transition takes shape.',
+    deprecation: 'This service is being deprecated and replaced by a community-hosted, open-source sensor data management platform, free for our early adopter pilot group. More details coming as the transition takes shape.',
   },
   {
     name: 'MATLAB Online',

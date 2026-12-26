@@ -66,7 +66,7 @@ watch(() => route.path, () => { closeAll() })
     <div class="mx-auto flex items-center justify-between gap-4 site-container max-w-site h-[76px] min-[1200px]:h-[88px]">
 
       <NuxtLink to="/" class="flex-none" aria-label="CUAHSI home">
-        <img src="/site-images/cuahsi-logo.png" alt="CUAHSI, allied for water science" width="300" height="79" class="h-[34px] min-[1200px]:h-[38px] w-auto">
+        <img src="/site-images/cuahsi-logo.svg" alt="CUAHSI. Water science, brought together." width="300" height="83" class="h-[42px] min-[1200px]:h-[48px] w-auto">
       </NuxtLink>
 
       <!-- Desktop: the pill. Each section is one keyed element: its button and its panel (absolute, under the header) -->

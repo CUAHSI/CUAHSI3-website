@@ -1,8 +1,11 @@
 <script setup lang="ts">
 useHead({
-  title: 'CUAHSI — Advancing Water Science',
-  meta: [{ name: 'description', content: 'CUAHSI connects researchers, students, and institutions with the data, computing, and training that make water science open, reproducible, and shared.' }]
+  title: 'Water science, brought together',
+  meta: [{ name: 'description', content: 'CUAHSI is a nonprofit with member universities across the U.S. and abroad. Work with people at other universities, learn new methods, and find and publish water data.' }]
 })
+
+const { names: memberNames } = await useMembers()
+const memberCount = computed(() => memberNames.value.length)
 
 const { useCategoryColor } = await import('~/composables/useCategoryColor')
 
@@ -54,7 +57,7 @@ const pathways = [
 const homeTools = [
   { name: 'HydroShare', image: { src: '/site-images/tool-hydroshare-home.jpg', alt: 'The HydroShare home page: "HydroShare is CUAHSI\'s online collaboration environment for sharing data, models, and code", above a photo of a rainbow over forested hills and the heading "Fulfill your Data Management Plan and Formally Publish your Data".' }, kicker: 'DATA REPOSITORY', tagline: 'Publish, share, and collaborate on water data and models with a citable DOI.', tags: ['Repository', 'DOI', 'Open data'], cta: 'Open HydroShare', href: 'https://www.hydroshare.org' },
   { name: 'CUAHSI JupyterHub', image: { src: '/site-images/tool-jupyterhub-notebook.jpg', alt: "A notebook open in CUAHSI JupyterHub: Accessing USGS water data using the dataRetrieval R package, with a photo of a USGS streamgage and a diagram of the package, and the notebook's outline in the side panel." }, kicker: 'CLOUD COMPUTE', tagline: 'Cloud notebooks for water science analysis. No local setup, ready in seconds.', tags: ['Python', 'R', 'Cloud'], cta: 'Launch compute', href: 'https://jupyterhub.cuahsi.org' },
-  { name: 'Hydrologic Information System', image: { src: '/site-images/tool-his-hydroclient.jpg', alt: 'The HydroClient map after a search around Logan, Utah: clusters of monitoring sites across the valley and mountains.' }, kicker: 'TIME-SERIES DATA', tagline: 'Discover and access national time-series water data: map-based search plus standardized WaterOneFlow/WaterML services.', tags: ['WaterML', 'Time series', 'Map'], cta: 'Explore HIS', href: 'https://data.cuahsi.org/' },
+  { name: 'Hydrologic Information System', image: { src: '/site-images/tool-his-hydroclient.jpg', alt: 'The HydroClient map after a search around Logan, Utah: clusters of monitoring sites across the valley and mountains.' }, kicker: 'TIME-SERIES DATA', tagline: 'Discover and access national time-series water data: map-based search plus standardized WaterOneFlow/WaterML services. It will be replaced by a community-hosted, open-source sensor data management platform, free for our early adopter pilot group.', tags: ['WaterML', 'Time series', 'Map'], cta: 'Explore HIS', href: 'https://data.cuahsi.org/' },
 ]
 
 const featured = computed(() => highlights.value?.find(h => h.image) ?? highlights.value?.[0])
@@ -66,9 +69,9 @@ const sideHighlights = computed(() => (highlights.value ?? []).filter(h => h !==
     <!-- Title, lead and the field-course photo with the live gage card (Open Water, step 8) -->
     <section class="mx-auto site-container max-w-site pt-[28px] min-[900px]:pt-[44px] grid grid-cols-[1fr] gap-[28px] items-center min-[900px]:grid-cols-[minmax(0,1.04fr)_minmax(0,.96fr)] min-[900px]:gap-[48px]">
       <div>
-        <h1 class="m-0 font-medium text-[clamp(40px,5.4vw,66px)] leading-[1.02] tracking-[-.035em] [text-wrap:balance]">Advancing the science of water, together.</h1>
+        <h1 class="m-0 font-medium text-[clamp(40px,5.4vw,66px)] leading-[1.02] tracking-[-.035em] [text-wrap:balance]">Water science, brought together.</h1>
         <p class="m-[20px_0_0] text-[18px] min-[900px]:text-[19px] leading-[1.55] text-steel max-w-[520px]">
-          CUAHSI connects researchers, students, and institutions with the data, computing, and training that make water science open, reproducible, and shared.
+          CUAHSI is a nonprofit with {{ memberCount }} member universities and organizations. Through it you can work with people at other universities, learn methods your own department may not teach, find and publish data, and see where water careers lead.
         </p>
         <div class="flex gap-[12px] mt-[28px] flex-wrap">
           <NuxtLink to="/data-platforms" class="inline-block bg-deep text-white rounded-full px-[24px] py-[14px] text-[16px] font-medium hover:bg-water">Explore data &amp; tools <span aria-hidden="true">→</span></NuxtLink>
