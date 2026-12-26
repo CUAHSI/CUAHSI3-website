@@ -59,7 +59,6 @@ const targets = [
   { label: 'Prospective member institutions', desc: 'Universities not yet in CUAHSI membership who work in water science.' },
   { label: 'New member institutions', desc: 'Recently joined members whose faculty and students may not yet know what CUAHSI offers.' },
   { label: 'Primarily undergraduate institutions', desc: 'PUIs where CUAHSI tools and training can have outsized impact on student research readiness at lower resource cost.' },
-  { label: 'Professional society partners', desc: 'Discipline-adjacent communities at AGU, AWRA, ASCE, ESIP, and ecological science conferences where CUAHSI can build new connections.' },
 ]
 </script>
 
