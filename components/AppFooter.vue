@@ -28,7 +28,7 @@ const social = [
     <div class="mx-auto site-container max-w-site">
       <div class="bg-white rounded-[28px] p-[32px] min-[900px]:p-[40px_48px] grid grid-cols-[1fr] gap-[36px] sm:grid-cols-[repeat(2,1fr)] min-[900px]:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <img src="/site-images/cuahsi-logo.png" alt="CUAHSI. Water science, brought together." width="300" height="83" loading="lazy" class="h-[38px] w-auto mb-[18px]">
+          <img src="/site-images/cuahsi-logo.svg" alt="CUAHSI. Water science, brought together." width="300" height="83" loading="lazy" class="h-[46px] w-auto mb-[18px]">
           <p class="text-[15px] leading-[1.55] max-w-[280px] m-0 mb-[18px]">Water science, brought together.<br>Consortium of Universities for the Advancement of Hydrologic Science, Inc.</p>
           <div class="flex gap-[18px] text-[15px]">
             <a v-for="l in social" :key="l.h" :href="l.h" target="_blank" rel="noopener" class="text-deep hover:text-water">{{ l.t }}</a>
