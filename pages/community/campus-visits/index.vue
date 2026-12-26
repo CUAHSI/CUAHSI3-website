@@ -74,7 +74,7 @@ const targets = [
       <p class="m-[0_0_22px] text-[17px] text-steel leading-[1.6] max-w-[40em]">
         These visits introduce water scientists and students to CUAHSI programs and tools, support
         data-ready research practices, and help us connect with new communities. We welcome requests
-        from member institutions, prospective members, and the broader water science community.
+        from member institutions and prospective members.
       </p>
       <div class="flex gap-[10px] flex-wrap">
         <a href="mailto:connect@cuahsi.org?subject=Campus visit request"
@@ -190,7 +190,7 @@ const targets = [
           <p class="m-[0_0_8px] text-[22px] font-medium">Request a visit</p>
           <p class="m-[0_0_14px] text-[16px] text-[#33505F] leading-[1.6]">
             Email us with your institution, audience, preferred format, and available dates.
-            We respond within one week and can typically schedule within 3–4 weeks.
+            We respond within one week.
           </p>
           <p class="m-[0_0_6px] text-[15px] font-semibold">Include in your request:</p>
           <div class="flex flex-col gap-[4px] mb-[18px]">
