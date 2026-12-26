@@ -33,7 +33,6 @@ useHead({
           <ul class="flex flex-col gap-[10px] list-none p-0 m-0">
             <li v-for="pt in [
               'Salaries for the full-time staff who keep CUAHSI running',
-              'Research grants for students and early-career researchers',
               'Free data storage, management, and publishing through HydroShare',
               'Education through the CUAHSI Virtual University and HydroLearn',
               'Cyberseminars, workshops, and community meetings',
