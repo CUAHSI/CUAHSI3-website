@@ -91,7 +91,7 @@ The help desk is part of [Hack the Earth at AGU26](https://hackagu26.lovable.app
 
 ### Applications open for 2027 Water Prediction Innovators Summer Institute Theme Leaders and Student Fellows
 
-![CUAHSI](/newsletter-images/2026-december/cuahsi-logo.png) ![CIROH: Cooperative Institute for Research to Operations in Hydrology](/newsletter-images/2026-december/ciroh-logo.png) ![The University of Alabama, Alabama Water Institute](/newsletter-images/2026-december/university-of-alabama-awi-logo.png)
+![CUAHSI](/site-images/cuahsi-logo.svg) ![CIROH: Cooperative Institute for Research to Operations in Hydrology](/newsletter-images/2026-december/ciroh-logo.png) ![The University of Alabama, Alabama Water Institute](/newsletter-images/2026-december/university-of-alabama-awi-logo.png)
 
 **Program dates:** June 7 - July 21, 2027
 
