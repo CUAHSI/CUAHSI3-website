@@ -85,7 +85,7 @@ const waysin = [
     icon: 'learn' as const,
     tile: 'bg-pool text-deep',
     title: 'Apply for training or funding',
-    desc: 'Workshops, fellowships, the Virtual University, and travel grants are open to students and early-career researchers at any institution.',
+    desc: 'Workshops, the Virtual University, and travel grants are open to students and early-career researchers at any institution.',
     cta: 'Browse programs',
     href: '/learn-train',
     internal: true,
@@ -354,7 +354,7 @@ const waysin = [
         <div class="max-w-[40em]">
           <p class="m-[0_0_8px] text-[24px] font-medium">Support CUAHSI</p>
           <p class="m-0 text-[16px] text-[#33505F] leading-[1.6]">
-            CUAHSI is a nonprofit organization. Donations support programs, fellowships, and infrastructure
+            CUAHSI is a nonprofit organization. Donations support programs and infrastructure
             that benefit the entire water science community, including researchers and students at institutions
             that are not yet CUAHSI members.
           </p>

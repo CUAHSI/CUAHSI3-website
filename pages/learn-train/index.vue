@@ -22,7 +22,7 @@ const extras = [
   <div class="font-dm text-deep">
     <OwTitle :crumbs="[{ label: 'Home', to: '/' }, { label: 'Learn & Train' }]">
       <template #title>Training for every stage of a water science career.</template>
-      <template #lead>From first-year graduate students to senior faculty, CUAHSI offers field schools, online courses, summer institutes, fellowships, and free recordings, open to all.</template>
+      <template #lead>From first-year graduate students to senior faculty, CUAHSI offers field schools, online courses, summer institutes, and free recordings, open to all.</template>
     </OwTitle>
 
     <StatsBand />

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({
   title: 'Support CUAHSI',
-  meta: [{ name: 'description', content: 'Your donation helps CUAHSI sustain free data infrastructure, training, and fellowships for the water science community beyond what federal grants can fund.' }]
+  meta: [{ name: 'description', content: 'Your donation helps CUAHSI sustain free data infrastructure and training for the water science community beyond what federal grants can fund.' }]
 })
 </script>
 
@@ -33,7 +33,6 @@ useHead({
           <ul class="flex flex-col gap-[10px] list-none p-0 m-0">
             <li v-for="pt in [
               'Salaries for the full-time staff who keep CUAHSI running',
-              'Fellowships and research grants for students and early-career researchers',
               'Free data storage, management, and publishing through HydroShare',
               'Education through the CUAHSI Virtual University and HydroLearn',
               'Cyberseminars, workshops, and community meetings',

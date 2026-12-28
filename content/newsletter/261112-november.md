@@ -73,7 +73,7 @@ Not going to AGU but interested in getting involved or have questions first? Con
 
 ### Applications open for 2027 Water Prediction Innovators Summer Institute Theme Leaders and Student Fellows
 
-![CUAHSI](/newsletter-images/2026-november/cuahsi-logo.png) ![CIROH: Cooperative Institute for Research to Operations in Hydrology](/newsletter-images/2026-november/ciroh-logo.png) ![The University of Alabama, Alabama Water Institute](/newsletter-images/2026-november/alabama-water-institute-logo.png)
+![CUAHSI](/site-images/cuahsi-logo.svg) ![CIROH: Cooperative Institute for Research to Operations in Hydrology](/newsletter-images/2026-november/ciroh-logo.png) ![The University of Alabama, Alabama Water Institute](/newsletter-images/2026-november/alabama-water-institute-logo.png)
 
 **Program dates:** June 7 - July 21, 2027
 
