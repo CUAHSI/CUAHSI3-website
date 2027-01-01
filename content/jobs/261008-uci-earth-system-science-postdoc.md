@@ -10,7 +10,7 @@ url: https://recruit.ap.uci.edu/JPF10415
 source: newsletter
 tags: [postdoc, terrestrial-hydrology, remote-sensing, precipitation, soil-moisture]
 sector: academic
-published: true
+published: false
 ---
 
 The Department of Earth System Science at the University of California, Irvine seeks a postdoctoral scholar to investigate the global spatial organization of precipitation, soil moisture and vegetation using satellite observations and models.
